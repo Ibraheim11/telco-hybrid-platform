@@ -1,0 +1,90 @@
+{
+  "archive": {
+    "name": "Telecom_Churn_Generator_and_Datasets.zip",
+    "size_bytes": 13773302,
+    "sha256": "e6f71610f92bbdde8f311614a5a21935e0727fe9c58650935b65aa256c2045b2"
+  },
+  "assignment": {
+    "name": "Route_LLMOps_Assignment_05_Telecom_Hybrid_Platform_V2 (1).pdf",
+    "size_bytes": 119825,
+    "sha256": "6f0579bf4c1cb50c39f25eaceabe0722c91e8937a3c9a754c25c97898f29c5b5"
+  },
+  "members": {
+    "Telecom_Churn/scripts/generate_data.py": {
+      "size_bytes": 5478,
+      "sha256": "d635273f37f4fa36f61abe5c505a19d9fa89be8dba0fcdc07512afdc80dc94bb"
+    },
+    "Telecom_Churn/scripts/__init__.py": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Telecom_Churn/app/config.py": {
+      "size_bytes": 934,
+      "sha256": "468c50be95aa905cba913fcc67c3d3f3d5808c0196fb719c1f9d86f414b94768"
+    },
+    "Telecom_Churn/app/__init__.py": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Telecom_Churn/data/DATASET_CARD.md": {
+      "size_bytes": 2455,
+      "sha256": "039c71c20c6100fbf0ebe39a0ab41791e900654ae0d1d5673076307c19ec1329"
+    },
+    "Telecom_Churn/README.md": {
+      "size_bytes": 1303,
+      "sha256": "ebcaa4590f450876bfae3250ba4d45f24e18dd357f4d71dc26de710e91e4a84f"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-09.csv": {
+      "size_bytes": 4336786,
+      "sha256": "0d8848c6db2ea1765e3f19a23bfa8909fe5b1ed5cf9449c46039b9755eda04c8"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-10.csv": {
+      "size_bytes": 4336805,
+      "sha256": "0ed84c94132b082630fcd6dc567aeabd3765d1094618fc82456a5ae533a5dddb"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-11.csv": {
+      "size_bytes": 4336890,
+      "sha256": "e26ac42ab75c45ffdafd8158e95378d6855251018ae62e9be821ead6b712cd55"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-12.csv": {
+      "size_bytes": 4336399,
+      "sha256": "1bd171a2eb6df49499fcc2a6415399b40bd9682e546d6493d901bdac7fa93a01"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-13.csv": {
+      "size_bytes": 4336947,
+      "sha256": "abaf4cd697a2836d5fb67f19c17d5485241659961f595ceca283dfe48ac6162e"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-14.csv": {
+      "size_bytes": 4336347,
+      "sha256": "a82a1d14e44be4cb7f0aa9894c73cccc95c1bcd1470b49d4a86bcc3d15c5c82c"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-15.csv": {
+      "size_bytes": 4336374,
+      "sha256": "4bb70c0525f4d471accc9f65b1ef4c87b98d1cc0a6568627e4e41cc4e32ec2ff"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-16.csv": {
+      "size_bytes": 4336243,
+      "sha256": "d3a1bc91661b12776573b681c971a19252577f1e26299efb34827d6f26716bba"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-17.csv": {
+      "size_bytes": 4336995,
+      "sha256": "cc2076d049aa255cf3ec4d387e9966de04a25a5efa748cdb10018c6c03ec5fb8"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-18.csv": {
+      "size_bytes": 4336959,
+      "sha256": "be194cf505563e475acf9b7aeee5cfd620b3f32b5e786c56d47970e8ef508410"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-19.csv": {
+      "size_bytes": 4336374,
+      "sha256": "098e4015ef5d37a653d31410e23819f267a6c11d7fc88a892781d01c1fb837aa"
+    },
+    "Telecom_Churn/data/source/activity_2026-11-20.csv": {
+      "size_bytes": 4336560,
+      "sha256": "2e1c3e605b862846db9013c4b1683ef3d8391a4879022301a02bfc9243af0a51"
+    },
+    "Telecom_Churn/data/source/customer_profiles.csv": {
+      "size_bytes": 4980281,
+      "sha256": "7c44eab27a84c68518d7fd468e95a27a7b161e245b1bdfd31ed3b4d0fcc54fa7"
+    }
+  }
+}

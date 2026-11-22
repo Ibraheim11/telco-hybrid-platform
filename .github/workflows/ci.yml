@@ -1,0 +1,21 @@
+name: Foundation checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.7"
+          python-version: "3.11.18"
+      - run: uv sync --locked
+      - run: uv run --locked python -m pytest
+      - run: uv run --locked python -m ruff check .
+      - run: uv run --locked python -m black --check .
+      - name: Validate Compose without starting services
+        env:
+          POSTGRES_PASSWORD: ci-validation-only
+        run: docker compose config --quiet
