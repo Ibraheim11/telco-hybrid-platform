@@ -19,5 +19,5 @@ Future application code belongs in the top-level app directory.
 
 Source CSVs contain 120,000 profiles and 12 x 85,000 events, dated 2026-11-09
 through 2026-11-20. Keep them unchanged. Bronze/Silver/checkpoints/artifacts are
-separate, ignored runtime outputs. The full dataset validator is a later phase;
-Phase 1 verifies file provenance rather than implementing ingestion.
+separate, ignored runtime outputs. Phase 2 adds scripts/validate_dataset.py and
+immutable Bronze/Silver processing; the manifest still verifies source provenance.

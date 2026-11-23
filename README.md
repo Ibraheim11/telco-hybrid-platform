@@ -1,8 +1,9 @@
 # Telecom Customer Churn Hybrid Data & ML Platform
 
-Route Academy LLMOps Assignment 05 V2. **Phase 1 only:** repository, source
-provenance, Python tools, PostgreSQL DDL and a bounded PostgreSQL Compose service.
-No ingestion, dbt models, DAGs, Kafka/Spark jobs, training, scoring or API/UI exists yet.
+Route Academy LLMOps Assignment 05 V2. **Phases 1-2:** repository foundation,
+dataset validation, unchanged Bronze, real PySpark customer-day Silver Parquet,
+and atomic PostgreSQL raw ingestion. dbt Gold, Airflow, streaming, ML and API/UI
+remain future phases. Actual verification results are recorded in docs/validation.md.
 
 ## Inputs and layout
 
@@ -73,17 +74,119 @@ in a later phase. The SQL can be reapplied without dropping data. Entrypoint SQL
 runs automatically only for an empty PostgreSQL volume. Do not delete storage to
 reapply it. [Decisions](docs/decisions.md) documents grains, keys and deferred contracts.
 
+## Phase 2 batch workflow
+
+The default uv environment installs the small PostgreSQL driver and development
+tools. PySpark 3.5.3 is in the optional `batch` dependency group. The supported
+local execution route is the isolated Java 17/Python 3.11 batch container; Java
+does not need to be installed on Windows/WSL. No Pandas substitution is used.
+
+Validate all original CSVs from PowerShell (no Java/database required):
+
+```powershell
+uv run --locked python -m scripts.validate_dataset --expect-supplied
+```
+
+Omit `--expect-supplied` for small key-consistent fixtures or a different-sized
+dataset using the same contract. Validation streams records, stores uniqueness
+and customer-key indexes in temporary SQLite, and reports at most 30 example
+errors plus a full error count. Invalid inputs and conflicting event IDs abort
+before publication/ingestion. Identical event repeats are counted and deduplicated.
+
+Build once, then run fixture tests before a full batch. The base Compose still
+contains only PostgreSQL; the second file opts into a one-shot local Spark runner.
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.batch.yml --profile batch build batch
+docker compose up -d --wait postgres
+docker compose -f docker-compose.yml -f docker-compose.batch.yml --profile batch run batch python -m pytest -p no:cacheprovider
+# Only after checking host and WSL free memory:
+docker compose -f docker-compose.yml -f docker-compose.batch.yml --profile batch run batch python -m spark.batch_etl --expect-supplied --load
+docker compose stop postgres
+```
+
+Omit `--load` to publish only Bronze/Silver. The batch runner receives database
+settings from Compose; source code and source CSVs are mounted read-only, with
+only Bronze/Silver/runtime directories writable. Run containers are retained for
+inspection; no persistent volumes are removed. `runtime/` is ignored local output.
+
+The Spark runner is limited to 1 CPU and 1536 MiB with no additional swap; the JVM
+heap is 512 MiB, local[1], four shuffle partitions, 16 MiB input partitions, no
+automatic broadcast join and no Spark UI. PostgreSQL remains capped at 384 MiB.
+Check `docker stats --no-stream`, host free memory and WSL `free -b` before full
+execution. Do not assume that these limits prove the full workload fits safely.
+
+Bronze uses an input-SHA directory and verifies byte-identical copies. Silver
+uses an input/code fingerprint, unique attempt directories, and a completed.json
+manifest with Parquet checksums. Repeated successful runs verify/reuse existing
+outputs. Incomplete attempts are preserved and a new attempt is used; outputs
+are never overwritten or automatically deleted.
+
+Raw loading streams Parquet rows into PostgreSQL temporary staging tables with
+COPY, then inserts both tables in one transaction. Existing equal rows are no-ops;
+materially different values at an existing key cause rollback, preserving user data.
+Daily double measures allow max(1e-9 absolute, 1e-12 relative) summation roundoff;
+accepted differences preserve the existing value. Other fields compare exactly.
+Unrelated rows remain untouched. No DELETE, TRUNCATE or additive retry updates
+are used. Intentional source corrections require a separately approved migration.
+
+Snapshot = maximum historical activity_date. The inclusive 30-day window ends on
+that date. Daily averages in the future Gold phase use sums in that window divided
+by the number of distinct observed source dates in it, not active customer days
+and not an assumed 30-day complete history. For the supplied data this is 12.
+Missing historical days are not manufactured. Silver retains all observed
+customer-days; no live table is read. See docs/decisions.md for the exact contract.
+
 ## Verification and next phases
 
-The tests check restoration safety/collisions, instructor checksums, required
-directories and Compose limits. infra/verify.sql checks relational behavior in a
-transaction that rolls back its synthetic fixtures. CI runs tools and Compose
-validation; it does not contain instructor datasets or launch PostgreSQL.
+The tests retain all Phase 1 checks and add validation errors, duplicate handling,
+calendar-window semantics, Bronze hashes, real Spark aggregation/Parquet, and
+transactional database loading. Spark/PostgreSQL tests skip unless explicitly
+enabled with TELCO_TEST_SPARK=1 / TELCO_TEST_POSTGRES=1; the batch runner enables
+both. A skipped test is not a pass. Database fixtures use rollback-only isolated
+schemas and do not insert into production raw tables. infra/verify.sql remains
+available for the Phase 1 relational checks.
 
 See [validation results](docs/validation.md) for commands actually run and remaining
 limits. CI is prepared locally and has not run on GitHub. Git hooks are provided
 but not installed automatically; run `uv run --locked pre-commit install` when desired.
 
-Next: dataset validator and PySpark batch/Bronze/Silver; dbt Gold; separate training
+Next: dbt Gold; separate training
 DAG/model artifacts; real Kafka + Spark Structured Streaming; hybrid worker; API/UI;
 end-to-end evidence. Phase 1 does not claim these later assignment requirements pass.
+
+### Monitored integration runner (Windows host)
+
+Run the tracked runner from this repository, using the existing Docker image and
+PostgreSQL volume. It reads credentials through Compose; none belong in arguments
+or evidence. WSL uses its configured default distribution, without a hardcoded
+machine path or distribution name.
+
+```powershell
+uv run --locked python -m scripts.run_integration check
+# Start PostgreSQL and wait for its health check before tests:
+docker compose up -d --wait postgres
+uv run --locked python -m scripts.run_integration tests
+# Full data is optional and remains NOT TESTED until actually executed:
+uv run --locked python -m scripts.run_integration full
+docker compose stop postgres
+```
+
+`check` measures the full-data gate without starting containers. `full` requires
+at least 1,610,612,736 bytes available on Windows and 2,147,483,648 bytes in WSL,
+rechecks before each run, and executes one batch plus one rerun. `tests` has a
+separate fixture-only admission gate of 768 MiB host / 1 GiB WSL. Both modes
+stop their own batch container if host availability falls below 300 MiB or
+PostgreSQL becomes unhealthy. Container hard limits remain unchanged. Probes
+fail closed; this runner must run on Windows to measure physical host RAM rather
+than mistaking WSL RAM for host capacity.
+
+Every invocation gets a unique ignored `runtime/integration-<id>/` directory with
+gate decisions, logs, samples (Docker memory/PIDs and PostgreSQL health), exit and
+OOM evidence. Containers and attempts are retained. The runner neither starts
+nor stops PostgreSQL automatically. A denied gate is NOT RUN, never PASS.
+
+Silver completion uses a flushed/fsynced sibling temporary file and `os.replace`.
+Pending files never signal completion. Malformed markers are renamed to unique
+`completed-invalid-*.json` records for diagnosis before a new immutable attempt;
+changed completed Parquet is refused. Existing attempts are preserved.

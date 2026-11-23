@@ -1,0 +1,16 @@
+FROM python:3.11.18-slim-bookworm AS batch-base
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openjdk-17-jre-headless \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir uv==0.13.7
+FROM batch-base
+WORKDIR /opt/deps
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --group batch --link-mode copy
+ENV PATH="/opt/deps/.venv/bin:${PATH}" \
+    PYSPARK_PYTHON=/opt/deps/.venv/bin/python \
+    SPARK_LOCAL_IP=127.0.0.1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+WORKDIR /workspace
+CMD ["python", "-m", "spark.batch_etl"]

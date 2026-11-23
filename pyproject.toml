@@ -3,9 +3,10 @@ name = "telco-hybrid-platform"
 version = "0.1.0"
 description = "Route Academy Assignment 05 - repository foundation"
 requires-python = ">=3.11,<3.12"
-dependencies = []
+dependencies = ["psycopg[binary]>=3.2,<4"]
 
 [dependency-groups]
+batch = ["pyspark==3.5.3"]
 dev = [
   "pytest>=8.3,<10",
   "PyYAML>=6,<7",
@@ -17,10 +18,23 @@ dev = [
 [tool.uv]
 package = false
 
+# Published base metadata from Apache Spark v3.5.3 python/setup.py.
+# Avoid downloading the 317 MB sdist merely to resolve the optional batch group.
+# No PySpark extras are used in this phase; revisit this entry before adding extras.
+[[tool.uv.dependency-metadata]]
+name = "pyspark"
+version = "3.5.3"
+requires-python = ">=3.8"
+requires-dist = ["py4j==0.10.9.7"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra"
+markers = [
+  "spark: requires TELCO_TEST_SPARK=1 and Java/PySpark",
+  "postgres: requires TELCO_TEST_POSTGRES=1 and PostgreSQL settings",
+]
 
 [tool.ruff]
 target-version = "py311"
