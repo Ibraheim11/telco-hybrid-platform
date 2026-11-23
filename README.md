@@ -1,9 +1,10 @@
 # Telecom Customer Churn Hybrid Data & ML Platform
 
-Route Academy LLMOps Assignment 05 V2. **Phases 1-3:** repository foundation,
+Route Academy LLMOps Assignment 05 V2. **Phases 1-4:** repository foundation,
 dataset validation, unchanged Bronze, real PySpark customer-day Silver Parquet,
-atomic PostgreSQL raw ingestion, and historical dbt Gold features. Airflow,
-streaming, ML and API/UI remain future phases. Actual verification results are recorded in docs/validation.md.
+atomic PostgreSQL raw ingestion, historical dbt Gold features, and a fitted
+churn training/inference pipeline. Airflow, streaming, worker and API/UI remain
+future phases. Actual verification results are recorded in docs/validation.md.
 
 ## Inputs and layout
 
@@ -151,8 +152,7 @@ See [validation results](docs/validation.md) for commands actually run and remai
 limits. CI is prepared locally and has not run on GitHub. Git hooks are provided
 but not installed automatically; run `uv run --locked pre-commit install` when desired.
 
-Next: separate training
-DAG/model artifacts; real Kafka + Spark Structured Streaming; hybrid worker; API/UI;
+Next: separate training/batch DAG orchestration; real Kafka + Spark Structured Streaming; hybrid worker; API/UI;
 end-to-end evidence. Phase 1 does not claim these later assignment requirements pass.
 
 ### Monitored integration runner (Windows host)
@@ -235,3 +235,83 @@ An optional host installation is `uv sync --locked --group gold`. For direct hos
 use, export DBT_ENV_SECRET_POSTGRES_PASSWORD securely from your local environment
 and use `--project-dir dbt/telco --profiles-dir dbt/telco`; dbt does not auto-load
 .env. Container verification is the route exercised here.
+
+## Phase 4: subset ML training and fitted-artifact inference
+
+Gold is loaded in a read-only repeatable-read transaction. `ml.data` requires the
+15-column PostgreSQL contract, one unique positive customer ID per row, one date
+snapshot, finite/nonnegative numeric features, allowed categories and binary
+labels. The shared ordered `app.config.FEATURES` list has exactly 12 inputs;
+customer_id, snapshot_date and churned are never passed to preprocessing or the
+classifier. Inputs with missing/extra keys, nulls, unknown categories or numeric
+strings are rejected, not imputed or silently encoded.
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.ml.yml --profile ml build ml
+docker compose up -d --wait postgres
+# Windows host; existing fixture memory gate, monitoring and preserved DB hashes:
+uv run --locked python -m scripts.verify_ml
+docker compose stop postgres
+```
+
+The monitored workflow runs the Gold check, focused tests, training, independent
+reload CLI and regression tests. Logs, sample request, before/after database
+fingerprints and memory/health evidence go to unique ignored `runtime/ml-<id>/`
+directories. It refuses below the existing 768 MiB host / 1 GiB WSL admission gate
+and aborts below 300 MiB host available or on unhealthy PostgreSQL. The ML
+container is capped at 768 MiB, no extra swap, 1 CPU and 128 PIDs, with one native
+BLAS/OpenMP thread and no joblib parallel workers. Full-data gates are unchanged.
+
+Individual bounded commands (start PostgreSQL first for data/training):
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.ml.yml --profile ml run --no-deps ml python -m ml.check_gold
+docker compose -f docker-compose.yml -f docker-compose.ml.yml --profile ml run --no-deps ml python -m ml.train
+# Export a valid example, containing features only, to ignored runtime/:
+docker compose -f docker-compose.yml -f docker-compose.ml.yml --profile ml run --no-deps ml python -m ml.check_gold --example runtime/ml-request.json
+# No DB access or fitting is performed by this inference command:
+docker compose -f docker-compose.yml -f docker-compose.ml.yml --profile ml run --no-deps ml python -m ml.model_service --input runtime/ml-request.json
+```
+
+`--example` uses exclusive creation; choose a new filename for a repeat. The
+individual commands have container caps; use the monitored workflow for host
+memory/health checks. Optional host ML installation is
+`uv sync --locked --group ml`; the verified native-dependency environment is the
+isolated Linux ML image. Without this group, default pytest explicitly skips the
+ML test module rather than pretending its tests passed.
+
+Training uses seed 42 and a stratified 80/20 customer split, followed by up to
+three stratified training-only folds. It requires at least four rows per class
+and at least three per class in the training partition; smaller datasets fail
+clearly. The methods select five of nine numeric features: ANOVA Filter,
+logistic-regression RFE Wrapper, and L1-coefficient Embedded selection. Each fold
+fits its own StandardScaler and selector. All three categorical inputs remain;
+one-hot vocabularies are fixed by the source contract, not learned from test
+rows. Comparison uses identical folds and highest mean CV average precision,
+with deterministic Filter/Wrapper/Embedded tie order. Encoded columns and
+original selected features are recorded separately for every fold and final fit.
+
+The selected method is refitted on training rows only, then evaluated once on
+the isolated holdout. The classifier is balanced L2 logistic regression,
+liblinear, C=1, max_iter=1000. Prediction is 1 at p>=0.50. Risk bands remain
+separate and use the existing assignment/SQL spelling: Low below 0.30, Medium
+from 0.30 to below 0.70, High from 0.70. Metrics include accuracy, precision,
+recall, F1, ROC-AUC, trapezoidal PR-AUC, average precision and a [0,1] confusion
+matrix; undefined areas are null and undefined precision/recall/F1 use zero.
+
+`artifacts/churn_model.joblib`, `metrics.json` and `feature_selection.json` are
+ignored convenience mirrors of a versioned immutable bundle in
+`artifacts/runs/run-<id>/`. Each bundle has a checksum completion record. Atomic
+`artifacts/current.json` publication selects the coherent bundle; inference reads
+that manifest, checks all three hashes/metadata and loads the full fitted
+pipeline. Interrupted pending files/mirrors do not replace the previous committed
+bundle. Existing runs remain preserved. Missing/incompatible artifacts fail
+explicitly. Only load trusted artifacts produced locally: joblib is pickle-based,
+and checksums are integrity checks, not authentication of an untrusted file.
+
+The supplied Gold subset has only two observed dates. Its averages use global
+observed-date coverage, and recency 30 for no history is ambiguous with actual
+30-day recency. Random customer holdout results on this synthetic subset are
+integration evidence, not full-data, temporal or production model quality.
+Full-source ingestion, full-data Gold and full-dataset training remain NOT TESTED.
+Exact executed results and resource observations belong in docs/validation.md.

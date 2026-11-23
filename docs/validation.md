@@ -399,3 +399,35 @@ records memory/PIDs and PostgreSQL health while preserving old evidence.
 Commit-readiness: ready for a scoped Phase 3 commit after user approval, with
 subset-only verification disclosed. No commit, staging, push, merge or remote
 creation was performed; main and existing Git history are unchanged.
+
+# Phase 4 validation - 2026-11-23
+
+## Verified subset execution
+
+Gold subset: 200 customers at snapshot 2026-11-10, with 167 non-churn and 33 churn labels. Seed 42 generated 160 training and 40 held-out rows, using a stratified customer split. Three training-only CV folds compared Filter, Wrapper and Embedded feature selection. Mean CV average precision was 0.2820813241, 0.2855867424 and 0.2855867424 respectively. Wrapper won the documented deterministic tie order.
+
+Selected numeric features: tenure_months, monthly_fee, avg_daily_minutes, late_payments_30d and days_since_last_activity. The three categorical features were retained. Preprocessing and feature selection were fitted on training data only.
+
+Holdout: accuracy=0.625, precision=0.2142857143, recall=0.4285714286, F1=0.2857142857, ROC-AUC=0.5194805195, trapezoidal PR-AUC=0.1703866646, average precision=0.1958528351. Confusion matrix [[22,11],[4,3]]. Model threshold=0.50; risk boundaries are 0.30 and 0.70.
+
+## Execution and quality evidence
+
+Previous recorded focused ML tests: 43 passed. Previous ML-image regression: 98 passed, 6 Spark skips. Previous Spark regression: 61 passed with the ML module skipped. Previous dbt regression: 40 passed. Gold check, training, reload and monitored ML regression completed with exit code 0 and no OOM.
+
+After correcting candidate-publication ordering, targeted tests/test_ml.py was executed in Docker with a read-only workspace mount: 48 passed in 9.73 seconds, 0 failed. This was a targeted regression, not a full retraining.
+
+Model run: run-54b135dbf5c84012be772dd6e85d4d60.
+Model version: churn-7dec7912d70b418289a1e2f47db2493c.
+
+Artifact SHA-256 checks against current.json:
+- churn_model.joblib: 71dce7729c9ef7e745dce35f8a52eeb3f520b79ec7c32ab1dedb6b398d525ac8
+- metrics.json: 73a315f65ad9b5b9b50ee298df354e0672f402731335ababb1ea0c1032f9da6e
+- feature_selection.json: 2a47e483821fb5603a4c46f0c1e4b8c7e2e6897ba9a3e8608e63
+
+Saved database and source integrity evidence reported no unintended changes. The prior ML regression sampled peak memory was 129708851 bytes. Original runtime evidence remains ignored under runtime/.
+
+## Limits
+
+Only the 200-customer synthetic Gold subset was tested. Full-data ingestion, full-data Gold and full-data ML remain NOT TESTED. Predictive quality is weak on the small holdout and is not production or temporal-generalization evidence.
+
+The recency sentinel 30 conflates missing history with possible actual 30-day recency. The loader enforces selected compatibility checks including scikit-learn but does not enforce every recorded dependency version. Joblib must be loaded only from trusted local artifacts: hashes detect corruption, not malicious pickle content.

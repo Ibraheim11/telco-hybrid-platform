@@ -18,6 +18,12 @@ gold = [
     "dbt-core==1.9.10",
     "dbt-postgres==1.9.1",
 ]
+ml = [
+    "joblib==1.5.2",
+    "pandas==2.3.3",
+    "scikit-learn==1.7.2",
+    "threadpoolctl==3.6.0",
+]
 
 [tool.uv]
 package = false

@@ -154,3 +154,60 @@ Implementation references: [Postgres profiles](https://docs.getdbt.com/docs/loca
 [custom schemas](https://docs.getdbt.com/docs/build/custom-schemas),
 [native unit tests](https://docs.getdbt.com/docs/build/unit-tests), and
 [secret environment variables](https://docs.getdbt.com/reference/dbt-jinja-functions/env_var).
+
+## Phase 4 ML contracts and choices
+
+- Re-read assignment feature/artifact/ML checkpoint contracts and Phase 3 SQL,
+  schema and test evidence before implementation. Inspect actual Gold types and
+  category/label distributions; do not change raw, staging or Gold SQL/data.
+- Exactly 12 ordered input features come from app.config. The ID is used for
+  deterministic ordering/split audit only; snapshot is provenance; churned is y.
+  No one-hot encoding, scaling, selection or classifier sees these metadata
+  columns. Gold reads are read-only repeatable-read, with schema/label/uniqueness,
+  category, missingness and finite/nonnegative/integer numeric validation.
+- Gold's observed-date denominator and no-history recency sentinel are inherited
+  unchanged. Sentinel 30 conflates missing history and known 30-day inactivity;
+  no artificial date or learned imputation is added. Profiles are static supplied
+  attributes; a customer-random split is not evidence of temporal generalization.
+- Sort by ID, split 80/20 stratified with seed 42 before any learned fit. Require
+  >=4 per class overall and >=3 per class in training; otherwise fail rather than
+  fabricate samples or silently use a dummy/single-class classifier. Train-CV has
+  min(3, minority training count) shuffled stratified folds; every fit has at least
+  two samples per class at the supported minimum.
+- Compare five-of-nine numeric selection with fixed categorical handling:
+  Filter=finite ANOVA F score, Wrapper=RFE with balanced logistic regression
+  (step 2), Embedded=top five absolute L1 logistic coefficients, including stable
+  zero-coefficient ties if the small sample has too little signal. StandardScaler
+  and selectors live inside the training-fold pipeline. Constant-column filter
+  scores become zero. All categorical features are retained, with domain-fixed
+  allowed one-hot categories; this vocabulary is a schema, not a test-data fit.
+- Use identical folds and a balanced L2 logistic classifier for fair comparison.
+  Choose highest mean training-CV average precision; ties follow Filter, Wrapper,
+  Embedded order. Record per-fold scores and encoded/original feature mappings.
+  This method-selection CV score is not an unbiased generalization estimate.
+- Refit the winning pipeline only on training rows, evaluate one predeclared
+  holdout once and freeze threshold at 0.50. Do not tune methods or thresholds on
+  the holdout. Record confusion matrix and accuracy/precision/recall/F1, ROC-AUC,
+  trapezoidal PR-AUC and separate average precision. Report null areas without
+  both labels; undefined precision/recall/F1 use zero by explicit policy.
+- Risk category boundaries remain <0.30, [0.30,0.70), >=0.70. Return Low/Medium/High
+  to match existing PostgreSQL constraints and PDF examples; these are distinct
+  from the binary prediction threshold. No inference-time fit or DB write exists.
+- Metadata records seed, exact feature order, selection/split/customer IDs, Gold
+  snapshot/fingerprint, timestamp, unique model version and dependency versions.
+  A repeated training run may have different IDs/timestamps but identical fitted
+  predictions; binary artifact hashes are not claimed reproducible across runs.
+- Atomic coherent bundles: write/fsync immutable run files and completion hashes,
+  update convenience mirrors atomically, then replace current.json last. Inference
+  resolves only the committed immutable run. Interrupted attempts remain for
+  diagnosis; old committed runs are never deleted. Joblib inputs must be trusted
+  local publisher outputs; checksums do not make arbitrary pickle data safe.
+- ML dependencies are pinned in an optional ml group; the default environment
+  stays small. Linux ML image caps RAM at 768 MiB with no extra swap, 1 CPU,
+  128 PIDs; native thread pools are pinned to one and CV n_jobs=1. Existing host/
+  WSL gates and the 300 MiB abort floor remain unchanged. No full-data or later
+  phase service is invoked by this implementation.
+
+Selection/pipeline references: [leakage prevention](https://scikit-learn.org/stable/common_pitfalls.html),
+[feature selection](https://scikit-learn.org/stable/api/sklearn.feature_selection.html),
+and [average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html).
