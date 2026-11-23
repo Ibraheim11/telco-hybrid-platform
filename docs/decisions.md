@@ -8,7 +8,8 @@ The ZIP has no separate architecture image; page 2 provides the architecture flo
 
 - Python is restricted to 3.11, with 3.11.18 selected in .python-version.
   Phase 1 used development dependencies only. Phase 2 adds psycopg and optional
-  PySpark; Kafka, Airflow, dbt, FastAPI and ML packages remain deferred.
+  PySpark; Phase 3 adds isolated dbt dependencies. Kafka, Airflow, FastAPI and
+  ML packages remain deferred.
 - PostgreSQL 16.6 Bookworm is pinned to the digest actually validated locally,
   recorded in Compose and validation.md. This makes the selected image repeatable.
   This is a local assignment baseline, not an assertion of current security status.
@@ -100,3 +101,56 @@ The ZIP has no separate architecture image; page 2 provides the architecture flo
   and unspecified API response shapes in the ML/API phases.
 - Use staged batch/training/live service groups on the 8 GB host. Real Kafka and
   Spark Structured Streaming remain required; no substitutes are planned.
+
+## Phase 3 historical Gold contracts
+
+- Read all eight original assignment PDF pages before implementation. Page 5
+  supplies the exact 12 features; page 7 permits a key-consistent subset at the
+  checkpoint. There is no formula or inactive-customer sentinel specified in the
+  PDF; the choices below resolve those details consistently with Phase 2.
+- raw.daily_activity is already one customer-day, with summed measures/flags and
+  event_count. Staging is a pass-through view, not another event-level aggregation.
+  Existing raw tables, keys and data are unchanged. Gold never reads live_events.
+- dbt's target schema is analytics. Gold is the table
+  analytics.customer_churn_features; staging views use the default dbt custom
+  schema convention, analytics_staging. No global generate_schema_name override
+  is needed. Gold rebuilds replace only dbt-owned relations; raw is read-only.
+- Gold has exactly 15 columns: customer_id, snapshot_date, the 12 app.config
+  features and churned. IDs, snapshot and label are metadata/target, never derived
+  feature inputs. Contract-enforced PostgreSQL types and NOT NULL constraints
+  complement uniqueness, accepted-value and relationship data tests.
+- Snapshot is MAX(raw.daily_activity.activity_date). Include snapshot-29 through
+  snapshot, both endpoints, and divide each customer's window usage/data sums by
+  COUNT(DISTINCT activity_date) across the entire observed window. Never use
+  customer-specific active days, event_count or a constant 12/30 as denominator.
+- Left joins retain every customer. With no activity in the window, usage/data
+  averages and support/late counts are zero. Recency uses the latest activity in
+  all available history, even before the window, so known recency may exceed 30.
+  Customers with no history receive the explicit deterministic sentinel 30;
+  this sentinel denotes missing history, not an invented last-activity date.
+- No historical dates means no defensible snapshot. Gold constraints and the
+  historical_coverage_required test fail rather than substitute today's date.
+  No null source field is silently imputed; raw constraints already reject it.
+- Preserve profile SMALLINT/INTEGER/NUMERIC(12,2), float8 daily averages and BIGINT
+  summed support/late flags. No rounding, stringification or event-count weights.
+  Floating reconciliation uses tolerances, not exact floating sum equality.
+- Native dbt unit tests use isolated inline fixtures, not inserts into raw. They
+  cover inclusive boundaries, gaps, multiple-event day totals, old-only/no-history
+  customers and invariance of features when labels change. Data tests reconcile
+  actual customer values, totals, types, coverage and key/label integrity.
+- dbt-postgres 1.9.1 and dbt-core 1.9.10 are pinned in the optional gold group and
+  uv.lock. No dbt-utils package or new Python default dependency is needed.
+  profiles.yml contains environment references only; the DBT_ENV_SECRET_ prefix
+  keeps the password redacted in dbt logs. Git is installed in the dbt image for
+  dbt debug's prerequisite check.
+- Bounded dbt execution: one thread, 512 MiB RAM/no extra swap, 0.5 CPU, 128 PIDs;
+  PostgreSQL retains its 384 MiB cap. Session options cap statements at 60 seconds,
+  lock waits at five seconds, work_mem at 4 MiB, disable parallel query and JIT.
+  scripts.verify_gold uses the existing fixture admission gate and 300 MiB abort
+  floor, preserves raw fingerprints and compares repeated Gold builds. It does
+  not run full-source Spark or change the established full-data gates.
+
+Implementation references: [Postgres profiles](https://docs.getdbt.com/docs/local/connect-data-platform/postgres-setup),
+[custom schemas](https://docs.getdbt.com/docs/build/custom-schemas),
+[native unit tests](https://docs.getdbt.com/docs/build/unit-tests), and
+[secret environment variables](https://docs.getdbt.com/reference/dbt-jinja-functions/env_var).

@@ -1,9 +1,9 @@
 # Telecom Customer Churn Hybrid Data & ML Platform
 
-Route Academy LLMOps Assignment 05 V2. **Phases 1-2:** repository foundation,
+Route Academy LLMOps Assignment 05 V2. **Phases 1-3:** repository foundation,
 dataset validation, unchanged Bronze, real PySpark customer-day Silver Parquet,
-and atomic PostgreSQL raw ingestion. dbt Gold, Airflow, streaming, ML and API/UI
-remain future phases. Actual verification results are recorded in docs/validation.md.
+atomic PostgreSQL raw ingestion, and historical dbt Gold features. Airflow,
+streaming, ML and API/UI remain future phases. Actual verification results are recorded in docs/validation.md.
 
 ## Inputs and layout
 
@@ -151,7 +151,7 @@ See [validation results](docs/validation.md) for commands actually run and remai
 limits. CI is prepared locally and has not run on GitHub. Git hooks are provided
 but not installed automatically; run `uv run --locked pre-commit install` when desired.
 
-Next: dbt Gold; separate training
+Next: separate training
 DAG/model artifacts; real Kafka + Spark Structured Streaming; hybrid worker; API/UI;
 end-to-end evidence. Phase 1 does not claim these later assignment requirements pass.
 
@@ -190,3 +190,48 @@ Silver completion uses a flushed/fsynced sibling temporary file and `os.replace`
 Pending files never signal completion. Malformed markers are renamed to unique
 `completed-invalid-*.json` records for diagnosis before a new immutable attempt;
 changed completed Parquet is refused. Existing attempts are preserved.
+
+## Phase 3: dbt historical Gold
+
+The optional `gold` dependency group pins dbt Core/Postgres separately from Spark.
+The supported bounded route is the dbt-only image; no Java, Spark or extra
+persistent service is started for Gold. Source credentials remain in ignored
+`.env`; Compose passes the password through a dbt-secret environment variable.
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.dbt.yml --profile gold build dbt
+docker compose up -d --wait postgres
+# Windows host: checks memory, runs debug/parse/compile/build/test/rebuild,
+# compares raw/Gold fingerprints and records telemetry under runtime/gold-<id>/:
+uv run --locked python -m scripts.verify_gold
+docker compose stop postgres
+```
+
+For individual dbt commands replace `build` below with `debug`, `parse`,
+`compile` or `test`. This direct command has container caps but the Python
+verification runner adds host-memory and health monitoring.
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.dbt.yml --profile gold run --no-deps dbt dbt build --profiles-dir .
+```
+
+Staging views are `analytics_staging.stg_customers` and `stg_daily_activity`.
+The contracted Gold table is `analytics.customer_churn_features`: exactly one
+row per profile, the exact 12 feature names, plus customer_id, snapshot_date and
+churned. Snapshot is the maximum loaded historical date; averages divide window
+sums by globally observed dates in snapshot-29 through snapshot. No historical
+live-event join or wall-clock feature is used. Recency uses all history; no-history
+customers receive 30, and zero window aggregates. Empty historical input fails
+instead of inventing a snapshot. See docs/decisions.md for types and assumptions.
+
+Native dbt unit tests exercise gapped coverage and inactive customers without
+changing raw. Data tests enforce the schema and reconcile Gold to raw. The
+verification runner builds twice, compares exact sorted-row fingerprints and
+confirms raw profiles, daily data, live events and predictions did not change.
+Results are scoped to the loaded subset; full-data Spark/PostgreSQL and full-data
+Gold are NOT TESTED until explicitly executed and recorded in docs/validation.md.
+
+An optional host installation is `uv sync --locked --group gold`. For direct host
+use, export DBT_ENV_SECRET_POSTGRES_PASSWORD securely from your local environment
+and use `--project-dir dbt/telco --profiles-dir dbt/telco`; dbt does not auto-load
+.env. Container verification is the route exercised here.

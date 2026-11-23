@@ -253,3 +253,149 @@ found in reviewed commit candidates. Evidence also includes runtime/finalize-
 quality-20261123.log, finalize-quality-exits-20261123.json, finalize-hygiene-
 20261123.json, finalize-db-state-20261123.log and finalize-integration-summary-
 20261123.json. No GitHub CI, full-data run or later-phase implementation is claimed.
+
+## Phase 3 dbt Gold verification - 2026-11-23
+
+Decision: **PASS for the loaded-subset Phase 3 checkpoint; WARN for full-data
+verification**. The implementation is ready for review and a later explicitly
+approved commit. No files were staged or committed. Branch remains
+feature/repository-foundation; HEAD remains 795087097071a34b61690bf95558591aade55ebd.
+
+### Specification and actual inputs
+
+Read all eight pages of the original PDF using pypdf text extraction (the first
+console attempt stopped on a Windows encoding character; the UTF-8 retry read
+all pages). No PDF rendering or alteration was performed. Reviewed Phase 1 DDL,
+Phase 2 validation/Bronze/Spark/ingestion contracts, decisions and prior evidence.
+
+Read-only SQL confirmed raw.daily_activity is 201 unique customer-day rows,
+272 represented events, two observed dates (2026-11-09/10), 17,488.15 usage minutes,
+482.336 data GB, 14 support calls and four late payments. The 200 profiles include
+45 customers without historical activity. These are daily sums, not source
+individual events; Gold sums them without event_count weighting.
+
+### Models and semantics actually verified
+
+- analytics_staging.stg_customers: view, nine profile columns unchanged.
+- analytics_staging.stg_daily_activity: view, seven customer-day columns unchanged.
+- analytics.customer_churn_features: contract-enforced table, **200 rows and
+  200 distinct customer IDs**, exactly 15 columns, all physically NOT NULL.
+  Exactly the shared 12 model feature names plus customer_id, snapshot_date and
+  churned; the latter three are not model inputs. NUMERIC(12,2), SMALLINT/INTEGER,
+  BIGINT support/late sums and DOUBLE PRECISION averages were inspected in SQL.
+- Stable snapshot: **2026-11-10**, based on loaded history, not the full supplied
+  CSV snapshot or today's date. Window is inclusive 2026-10-12 through 2026-11-10;
+  denominator is the two observed source dates in that window, not 12 or 30.
+- Gold SUM(avg_daily_minutes) = 8744.074999999999 and SUM(avg_daily_data_gb) =
+  241.1680000000001. Multiplying by observed coverage reconciles to raw totals
+  within the documented floating tolerance. Support sum 14; late-payment sum 4.
+- All 45 no-history customers remain, with zero activity-derived aggregates and
+  explicit days_since_last_activity=30. Known older activity uses actual recency
+  across all history, even when it exceeds 30. The sentinel is an assumption,
+  not an inferred source date. Empty historical coverage fails instead of
+  substituting the wall clock. Profiles are static supplied attributes; no
+  temporal profile-version history exists. Labels are copied only as targets.
+- No live source is declared/read. A label-invariance unit case flips churned
+  without changing the expected features. No ML, live-event or API code added.
+
+### Executed checks and exact counts
+
+Pinned dbt Core **1.9.10**, dbt-postgres **1.9.1**, Python **3.11.18**.
+The optional gold group is locked separately; no dbt-utils package is used.
+Resolving its compatible dependencies selected Black 25.12.0 / Pathspec 0.12.1;
+the default environment was synchronized with uv sync --locked.
+
+Successful monitored invocation:
+`uv run --locked python -m scripts.verify_gold`.
+
+- dbt debug: all checks including PostgreSQL connection passed.
+- dbt parse and compile: passed (compile produced 41 successful compiled nodes;
+  compilation is not counted as test execution).
+- dbt build: **3 models succeeded, 38 data tests and 2 unit tests passed**,
+  WARN=0, ERROR=0, SKIP=0 (43 total nodes).
+- dbt test: **38 data tests + 2 unit tests passed**, WARN=0, ERROR=0, SKIP=0.
+- Repeated dbt build: same **3 model successes + 40 test passes**, no warnings,
+  errors or skips. These are repeated executions of the same tests, not 120
+  distinct test cases. Both builds have exact sorted-row fingerprint
+  b666f017d69c1a0c19390855ba65e62c and equal snapshot/count/aggregate summaries.
+- Unit fixtures cover inclusive first day, excluded older days, date gaps,
+  multi-event daily totals, support/late sums, different last-activity dates,
+  old-only/no-history customers and label invariance. Five singular SQL tests plus
+  generic column/key/category/relationship tests cover actual subset data,
+  independent per-customer and aggregate raw reconciliation, exact schema and
+  required historical coverage.
+- Windows pytest: **51 passed, 10 expected integration skips**, 1.38 seconds.
+- Fresh Docker regression pytest: **61 passed, 0 skipped, 0 failed**,
+  77.69 seconds. Includes all existing Phase 1/2 tests, real Spark/PostgreSQL
+  fixtures and three new Phase 3 contract/gate checks. The regression image is
+  the preserved Phase 2 image; it mounts current code read-only and exercises the
+  pre-existing Spark/psycopg runtime, not the new dbt Python environment.
+- Ruff, locked Black --check --workers 1 (21 files unchanged), uv lock --check
+  --offline and base/batch/dbt Compose config --quiet: passed. Git diff --check
+  passed. The default Black process pool stalled on Windows; only the formatter
+  processes launched for this task were stopped, and the single-worker check
+  passed. No application or unrelated process was stopped.
+
+Initial dbt debug connected successfully but failed its Git prerequisite;
+Dockerfile.dbt now installs Git and the complete debug passed. A following
+attempt was NOT RUN at 625,090,560 available host bytes (below the unchanged
+768 MiB fixture admission threshold); it was retried only after memory recovered.
+Both failed-attempt logs and gate evidence remain intact; no failed check is
+presented as passed.
+
+### Resource bounds and preservation
+
+Dbt: 512 MiB RAM, equal memory/swap limit (no additional swap), 0.5 CPU,
+128 PIDs, one dbt thread. Session work_mem=4MB, statement_timeout=60s,
+lock_timeout=5s, parallel query and JIT disabled. Maximum sampled dbt usage across
+successful commands: **141,243,187 bytes**, **8 PIDs**; all six command containers
+exited 0 with OOM=false. Minimum sampled host availability during successful dbt
+commands was 784,130,048 bytes, above the unchanged 300 MiB abort floor.
+PostgreSQL remains capped at 384 MiB; final observed usage **44.03 MiB**.
+
+Spark regression sampled peak: **558,366,720 bytes**, max **275 PIDs**; minimum
+sampled host availability **465,940,480 bytes**, above abort floor. Exit 0,
+OOM=false, original 512-PID/1536-MiB limits unchanged. Samples are observations,
+not guarantees of absolute peaks. No Spark and dbt workloads ran concurrently.
+
+Before/after raw profile/daily/live/prediction fingerprints match exactly.
+They also match after the Spark/PostgreSQL regression. Gold remains identical
+after regression. Original PDF/ZIP, all 19 restored starter members and all 13
+source/Bronze checksum pairs were rechecked unchanged. All 30 previously
+inventoried Phase 2 evidence files match their stored SHA-256 hashes.
+Git hygiene checked 495 local artifacts, all ignored; no credential values or
+common secret patterns were found among the reviewed Phase 3 candidates.
+Generated dbt targets, logs and telemetry stay under ignored runtime/.
+
+PostgreSQL was stopped cleanly (exit 0) after verification. The Gold table and
+staging views persist in the existing volume. All containers, images and volumes
+were retained. No unnecessary services, full-data ingestion or later-phase work
+was started. **Full-data Spark/PostgreSQL integration and full-data Gold remain
+NOT TESTED.** The latest recorded full-data eligibility check in this phase was
+890,740,736 host bytes available versus 1,610,612,736 required; WSL met its gate.
+
+### Evidence and reproduction
+
+README and docs/decisions.md document invocation, environment-only credentials,
+materializations, coverage and the inactive-customer policy. No real secret is
+stored in profiles.yml; DBT_ENV_SECRET_POSTGRES_PASSWORD is supplied by Compose.
+The supported route builds Dockerfile.dbt via docker-compose.dbt.yml, starts only
+PostgreSQL, and invokes scripts.verify_gold from the Windows host. Each dbt
+command gets a unique container and separate target/log directories; telemetry
+records memory/PIDs and PostgreSQL health while preserving old evidence.
+
+- runtime/gold-54f986c119b947158d1cce5550e0a534/: successful debug/parse/compile/
+  build/test/build-repeat logs, run_results.json artifacts, gates and telemetry,
+  raw before/after and Gold first/repeat summaries.
+- runtime/gold-952d75f6ed4847cd8faf093a777ff27a/: initial missing-Git attempt.
+- runtime/gold-da9811aa76d443559a53fababf981d4e/: refused memory-gate attempt.
+- runtime/integration-58a6f5bd50334cc8bd89ff482d96249a/: 61-test regression logs,
+  gate and resource samples.
+- runtime/phase3-dbt-summary-20261123.json, phase3-regression-summary-20261123.json,
+  phase3-source-integrity-20261123.json, phase3-hygiene-20261123.json,
+  phase3-quality-final-20261123.log, phase3-quality-exits-20261123.json,
+  phase3-gold-schema-20261123.log and phase3-final-resource-state-20261123.log.
+
+Commit-readiness: ready for a scoped Phase 3 commit after user approval, with
+subset-only verification disclosed. No commit, staging, push, merge or remote
+creation was performed; main and existing Git history are unchanged.

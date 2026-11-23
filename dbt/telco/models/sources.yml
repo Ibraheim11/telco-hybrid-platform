@@ -1,0 +1,27 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: Historical batch inputs only; live events are deliberately undeclared.
+    tables:
+      - name: customers
+        columns:
+          - name: customer_id
+            data_tests: [unique, not_null]
+          - name: churned
+            data_tests:
+              - not_null
+              - accepted_values:
+                  values: [0, 1]
+                  quote: false
+      - name: daily_activity
+        description: One row per customer and date; measures and flags are sums of unique events.
+        columns:
+          - name: customer_id
+            data_tests:
+              - not_null
+              - relationships:
+                  to: source('raw', 'customers')
+                  field: customer_id
+          - name: activity_date
+            data_tests: [not_null]

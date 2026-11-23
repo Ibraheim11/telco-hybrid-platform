@@ -1,0 +1,423 @@
+version: 2
+models:
+- name: stg_customers
+  columns:
+  - name: customer_id
+    data_tests:
+    - unique
+    - not_null
+- name: stg_daily_activity
+  columns:
+  - name: customer_id
+    data_tests:
+    - not_null
+  - name: activity_date
+    data_tests:
+    - not_null
+- name: customer_churn_features
+  description: Historical-only customer features; IDs, snapshot and label are not
+    model inputs.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: customer_id
+    data_type: bigint
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        to: ref('stg_customers')
+        field: customer_id
+  - name: snapshot_date
+    data_type: date
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: region
+    data_type: text
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+    - accepted_values:
+        values:
+        - Cairo
+        - Alex
+        - Delta
+        - UpperEgypt
+  - name: plan_type
+    data_type: text
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+    - accepted_values:
+        values:
+        - Basic
+        - Plus
+        - Premium
+  - name: contract_type
+    data_type: text
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+    - accepted_values:
+        values:
+        - Monthly
+        - Annual
+  - name: age
+    data_type: smallint
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: tenure_months
+    data_type: integer
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: monthly_fee
+    data_type: numeric(12,2)
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: autopay
+    data_type: smallint
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+    - accepted_values:
+        values:
+        - 0
+        - 1
+        quote: false
+  - name: avg_daily_minutes
+    data_type: double precision
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: avg_daily_data_gb
+    data_type: double precision
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: support_calls_30d
+    data_type: bigint
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: late_payments_30d
+    data_type: bigint
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: days_since_last_activity
+    data_type: integer
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: churned
+    data_type: smallint
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+    - accepted_values:
+        values:
+        - 0
+        - 1
+        quote: false
+unit_tests:
+- name: historical_window_coverage_and_inactive_customers
+  model: customer_churn_features
+  given:
+  - input: ref('stg_customers')
+    rows:
+    - customer_id: 1
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 1
+    - customer_id: 2
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 0
+    - customer_id: 3
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 1
+    - customer_id: 4
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 0
+  - input: ref('stg_daily_activity')
+    rows:
+    - customer_id: 1
+      activity_date: '2026-10-11'
+      usage_minutes: 999
+      data_gb: 99
+      support_call: 9
+      late_payment: 9
+      event_count: 10
+    - customer_id: 1
+      activity_date: '2026-10-12'
+      usage_minutes: 12
+      data_gb: 1.2
+      support_call: 2
+      late_payment: 1
+      event_count: 3
+    - customer_id: 1
+      activity_date: '2026-11-10'
+      usage_minutes: 18
+      data_gb: 1.8
+      support_call: 1
+      late_payment: 0
+      event_count: 2
+    - customer_id: 2
+      activity_date: '2026-11-08'
+      usage_minutes: 9
+      data_gb: 0.9
+      support_call: 0
+      late_payment: 2
+      event_count: 2
+    - customer_id: 3
+      activity_date: '2026-10-01'
+      usage_minutes: 100
+      data_gb: 10
+      support_call: 1
+      late_payment: 1
+      event_count: 1
+  expect:
+    rows:
+    - customer_id: 1
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 1
+      snapshot_date: '2026-11-10'
+      avg_daily_minutes: 10
+      avg_daily_data_gb: 1
+      support_calls_30d: 3
+      late_payments_30d: 1
+      days_since_last_activity: 0
+    - customer_id: 2
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 0
+      snapshot_date: '2026-11-10'
+      avg_daily_minutes: 3
+      avg_daily_data_gb: 0.3
+      support_calls_30d: 0
+      late_payments_30d: 2
+      days_since_last_activity: 2
+    - customer_id: 3
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 1
+      snapshot_date: '2026-11-10'
+      avg_daily_minutes: 0
+      avg_daily_data_gb: 0
+      support_calls_30d: 0
+      late_payments_30d: 0
+      days_since_last_activity: 40
+    - customer_id: 4
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 0
+      snapshot_date: '2026-11-10'
+      avg_daily_minutes: 0
+      avg_daily_data_gb: 0
+      support_calls_30d: 0
+      late_payments_30d: 0
+      days_since_last_activity: 30
+- name: labels_do_not_change_historical_features
+  model: customer_churn_features
+  given:
+  - input: ref('stg_customers')
+    rows:
+    - customer_id: 1
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 0
+    - customer_id: 2
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 1
+    - customer_id: 3
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 0
+    - customer_id: 4
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 1
+  - input: ref('stg_daily_activity')
+    rows:
+    - customer_id: 1
+      activity_date: '2026-10-11'
+      usage_minutes: 999
+      data_gb: 99
+      support_call: 9
+      late_payment: 9
+      event_count: 10
+    - customer_id: 1
+      activity_date: '2026-10-12'
+      usage_minutes: 12
+      data_gb: 1.2
+      support_call: 2
+      late_payment: 1
+      event_count: 3
+    - customer_id: 1
+      activity_date: '2026-11-10'
+      usage_minutes: 18
+      data_gb: 1.8
+      support_call: 1
+      late_payment: 0
+      event_count: 2
+    - customer_id: 2
+      activity_date: '2026-11-08'
+      usage_minutes: 9
+      data_gb: 0.9
+      support_call: 0
+      late_payment: 2
+      event_count: 2
+    - customer_id: 3
+      activity_date: '2026-10-01'
+      usage_minutes: 100
+      data_gb: 10
+      support_call: 1
+      late_payment: 1
+      event_count: 1
+  expect:
+    rows:
+    - customer_id: 1
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 0
+      snapshot_date: '2026-11-10'
+      avg_daily_minutes: 10
+      avg_daily_data_gb: 1
+      support_calls_30d: 3
+      late_payments_30d: 1
+      days_since_last_activity: 0
+    - customer_id: 2
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 1
+      snapshot_date: '2026-11-10'
+      avg_daily_minutes: 3
+      avg_daily_data_gb: 0.3
+      support_calls_30d: 0
+      late_payments_30d: 2
+      days_since_last_activity: 2
+    - customer_id: 3
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 0
+      snapshot_date: '2026-11-10'
+      avg_daily_minutes: 0
+      avg_daily_data_gb: 0
+      support_calls_30d: 0
+      late_payments_30d: 0
+      days_since_last_activity: 40
+    - customer_id: 4
+      age: 35
+      region: Cairo
+      plan_type: Basic
+      contract_type: Monthly
+      tenure_months: 12
+      monthly_fee: 200
+      autopay: 1
+      churned: 1
+      snapshot_date: '2026-11-10'
+      avg_daily_minutes: 0
+      avg_daily_data_gb: 0
+      support_calls_30d: 0
+      late_payments_30d: 0
+      days_since_last_activity: 30
