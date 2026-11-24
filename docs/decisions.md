@@ -95,8 +95,7 @@ The ZIP has no separate architecture image; page 2 provides the architecture flo
 
 ## Deferred decisions before later phases
 
-- Define live window, scoring time and how recent activity updates Gold averages
-  without double counting. Preserve helpers if needed. No merge formula is assumed yet.
+- Phase 7A resolves the [live window and feature merge](#phase-7a-hybrid-scoring).
 - Choose evaluation metrics, split/selection strategy, binary prediction threshold
   and unspecified API response shapes in the ML/API phases.
 - Use staged batch/training/live service groups on the 8 GB host. Real Kafka and
@@ -306,3 +305,55 @@ and [average precision](https://scikit-learn.org/stable/modules/generated/sklear
   profile. Use AvailableNow for bounded runs and enable periodic processing
   only with `--follow`. The sink writes to `raw.live_events` and depends on
   its customer foreign key. Gold remains downstream of historical raw.
+
+## Phase 7A hybrid scoring
+
+The Phase 3 assignment review records the required 12 features and the
+repository defines the risk and storage contracts. The original PDF was absent
+from the Phase 7A workspace. The temporal rules below are repository decisions.
+
+- One repeatable-read PostgreSQL transaction fixes both input visibility and the
+  cutoff. Take the database's statement timestamp at the first data statement.
+  For UTC cutoff date D, the window is D−29 through D inclusive. Gold must have
+  one non-null snapshot S across the relation, S must equal the latest raw
+  historical activity date, and S must be within the scoring window. Missing or
+  duplicate Gold rows, incompatible feature values, or a mismatch with raw
+  profiles or historical aggregates for any requested customer abort the batch.
+  Historical average reconciliation uses 1e-9 absolute or 1e-12 relative
+  tolerance. Counts, recency and profile values compare exactly.
+- Gold owns dates through S inclusive. Read live rows from midnight UTC on S+1
+  through the cutoff instant inclusive. The key on `raw.live_events.event_id`
+  supplies deduplication. A late arrival after S contributes on the next manual
+  run that can see it while its original event time is eligible. Late events
+  dated on or before S stay excluded. Future timestamps wait until eligible.
+  Ingestion time and the local session timezone have no role in the window.
+- Preserve the seven static model features from Gold. Historical averages at S
+  use the count of distinct observed historical dates in [S−29, S], global
+  across customers. With all of those dates retained, multiply Gold averages
+  by that count to recover historical usage and data totals. Use Gold counts
+  for support and late payments. When any observed date ages out, sum the
+  retained `raw.daily_activity` rows in [D−29, S] to recover the exact surviving
+  totals. The Gold materialization alone cannot distinguish the expired dates.
+- Add eligible live usage and data totals, then divide each by the combined
+  number of distinct retained historical and eligible live dates across all
+  customers. This extends Gold's shared observed-day denominator. Several live
+  events on one UTC date add one date, and live activity from another customer
+  can increase the denominator. Partial cutoff dates count once when observed.
+  Calendar gaps add zero dates. Sum support and late-payment flags across both
+  sources with no division. All sums use the measures already in the validated
+  relations, including usage/data carried by a support or late-payment event.
+- Recency is the difference in UTC dates from the most recent eligible live or
+  historical activity to D. Historical recency can use a date outside the
+  rolling window. Use 30 only as the missing-activity fallback. Raw history
+  disambiguates a true historical recency of 30 from the same Gold sentinel.
+- Pass exactly the shared 12-feature contract through the current inference
+  interface. Use the checksum-verified active model selected after acquiring
+  the worker lock. Inference pins that bundle for the entire batch and reloads
+  on each invocation. Risk uses Low below 0.30, Medium from 0.30 through values
+  below 0.70, and High from 0.70.
+- A database-wide advisory lock serializes worker invocations on the same
+  database. Busy runs exit without writing. The customer primary key and
+  timestamp-guarded upsert protect the latest row. A successful repeat with
+  unchanged inputs has the same values and a fresh scoring timestamp. Equal
+  or newer stored timestamps, database exceptions, and feature/model failures
+  abort the full batch. The only warehouse write is to `serving.predictions`.

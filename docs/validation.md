@@ -671,3 +671,56 @@ three skipped**. The skips were the optional Airflow dependency, instructor
 inputs and the live smoke already run separately. Ruff, Black, Git whitespace
 checks and Compose configuration validation for base, batch, dbt, ML,
 Airflow and streaming passed.
+
+## Phase 7A hybrid scoring validation
+
+Verified `refs/heads/feature/phase6b-spark-streaming` at
+`09ace105059b46ea66825980152a0d8a9b8da081`. The clean target worktree was created
+at `/workspace/telco-hybrid-scoring` on local
+`feature/phase7a-hybrid-scoring`. The original `work` checkout stayed clean.
+
+Run the isolated unit cases with:
+
+```sh
+uv run --locked --group ml pytest -q tests/test_scoring_worker.py
+```
+
+To also run the PostgreSQL scenario, export `POSTGRES_HOST`, `POSTGRES_PORT`,
+`POSTGRES_DB`, `POSTGRES_USER` and `POSTGRES_PASSWORD` for a fresh disposable
+database with no `raw`, `analytics` or `serving` schemas. The integration test
+initializes those schemas and leaves its fixture data in that database.
+
+```sh
+TELCO_TEST_SCORING_POSTGRES=1 uv run --locked --group ml \
+  pytest -q tests/test_scoring_worker.py
+TELCO_TEST_POSTGRES=1 uv run --locked --group ml \
+  pytest -q tests/test_raw_ingestion.py
+```
+
+- Worker tests on PostgreSQL 16.6 Bookworm returned 9 passed, including one
+  integration scenario. It executed the repository Gold SQL on two synthetic
+  customers with 12 observation dates, including a date that aged out, and
+  eligible, overlapping, future and duplicate live events. It checked the
+  resulting feature values and controlled probabilities at both risk
+  boundaries, reload and incompatible artifact handling, missing and stale
+  Gold, advisory lock contention, repeat row counts and timestamps. A database
+  constraint failed the second upsert and both existing rows were preserved.
+  Before/after comparisons matched every row in the synthetic raw and Gold tables.
+- Raw ingestion regressions against the same disposable instance returned 4
+  passed. The other non-ML regression run returned 123 passed and 13 skipped.
+  Skips covered optional Airflow, instructor inputs, PostgreSQL opt-in, Spark and
+  Kafka. The selected ML contract tests that require no fitting returned 36
+  passed and 12 deselected.
+- Ruff, Black, Compose configuration and Git whitespace checks passed. No
+  historical ingestion or model training ran.
+
+The assignment PDF, original data and existing verified active model bundle
+were absent. A serialized inference fixture exercised the real manifest
+publisher and inference loader. Production-bundle scoring and calibration on
+hybrid inputs remain unverified. The worker may scan historical coverage and
+recent live events across customers even for a small batch. Large tables or
+concurrent schema changes can exceed timeouts. There is no automatic retry.
+The stored prediction schema has a timestamp and model version but no input
+snapshot or event watermark, so detailed replay requires separately preserved
+source state. The worker refuses a Gold snapshot outside the current window
+and detects content drift through the checked profile and aggregates.

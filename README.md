@@ -1,11 +1,11 @@
 # Telecom Customer Churn Hybrid Data & ML Platform
 
-Route Academy LLMOps Assignment 05 V2. **Phases 1–6:** repository foundation,
+Route Academy LLMOps Assignment 05 V2. **Phases 1–7A:** repository foundation,
 dataset validation, unchanged Bronze, real PySpark customer-day Silver Parquet,
 atomic PostgreSQL raw ingestion, historical dbt Gold features, and a fitted
-churn training/inference pipeline, local Airflow orchestration, and opt-in Kafka
-ingestion. The hybrid worker, Spark Structured Streaming, and API/UI remain
-future work. See [validation results](docs/validation.md).
+churn training/inference pipeline, local Airflow orchestration, Kafka ingestion
+with Spark Structured Streaming, and manual hybrid scoring. The API and UI
+remain future work. See [validation results](docs/validation.md).
 
 ## Inputs and layout
 
@@ -641,3 +641,34 @@ respectively. Stop services without removing volumes. Historical raw tables,
 dbt Gold and `serving.predictions` are outside the live write path.
 
 See [Phase 6.5 validation](docs/validation.md#phase-65-spark-structured-streaming).
+
+## Phase 7A | Manual hybrid scoring
+
+Use an existing PostgreSQL database with historical raw data, dbt Gold
+`analytics.customer_churn_features`, and validated `raw.live_events`. Use the
+trusted artifact directory that contains the existing `current.json` and its
+immutable `runs/` bundle. The worker loads that bundle through `ModelService`
+on every invocation.
+
+With the `ml` dependency group installed and the `POSTGRES_*` settings exported:
+
+```sh
+uv run --locked --group ml python -m workers.scoring_worker \
+  --artifact-dir /path/to/artifacts --customer-id 123 --customer-id 456
+```
+
+Supply 1–100 IDs per invocation. Repeated IDs collapse to one score. The worker
+uses a single PostgreSQL cutoff and the 30 UTC calendar dates ending on its date,
+including eligible live events on the cutoff date through the cutoff instant.
+Gold owns every date through its historical snapshot. Later committed live
+events can contribute on a subsequent run while their event time is eligible.
+Usage and data averages divide retained historical plus live totals by distinct
+observed dates across both sources. Support and late payments sum over the same
+window. Recency uses the most recent eligible live or historical activity, with
+30 as the fallback for customers with neither. See [the merge decisions](docs/decisions.md#phase-7a-hybrid-scoring).
+
+The worker writes one latest row per customer in `serving.predictions` and
+prints the batch's model version, Gold snapshot, timestamp, and customer count.
+Any requested customer or input failure rolls back the batch. A concurrent
+worker returns a retryable busy message. Runs are manual and finish after one
+batch. See [verification and limits](docs/validation.md#phase-7a-hybrid-scoring-validation).
