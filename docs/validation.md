@@ -937,3 +937,170 @@ processes have separate model copies and locks. This API lock does not protect
 unrelated direct ModelService callers or other native-limit changes in the same
 process; keep the worker/CLI workloads in their existing separate processes.
 Real-model compatibility and complete end-to-end evidence remain unverified.
+
+## Phase 7C — Streamlit dashboard — 2026-11-24
+
+Implementation baseline `fb7a80239abf6315182415bd25243929f77852a3` exactly
+matched fetched `feature/phase7b-fastapi`. A separate clean worktree was created
+at `/workspace/telco-phase7c` on local `feature/phase7c-streamlit`.
+`/workspace/telco-hybrid-platform` remains on its original `work` branch.
+All implementation changes are unstaged and uncommitted; no push, merge or PR.
+
+Inspected API request/response schemas, API tests, configuration, shared feature
+validator/categories, SQL storage contract, dependency manifest/lock, CI,
+README, decisions, validation and assignment source-distribution documentation.
+The original assignment PDF/ZIP, supplied data and fitted active model are absent;
+the pasted Phase 7C requirements and repository documentation define this scope.
+
+Environment: Linux, CPython 3.11.18, uv 0.13.9, locked Streamlit 1.67.0 and
+HTTPX 0.28.1. Existing backend package pins remain unchanged. Commands used
+writable `UV_CACHE_DIR=/tmp/phase7c-uv` and
+`UV_PYTHON_INSTALL_DIR=/tmp/phase7c-python` for uv setup:
+
+```bash
+uv lock
+uv sync --locked --group streaming --group ml
+uv run --locked --group streaming --group ml python -m pytest -q tests/test_ui.py
+uv run --locked --group streaming --group ml python -m pytest -q
+uv run --locked python -m ruff check .
+uv run --locked python -m black --check .
+uv lock --check
+uv pip check
+git diff --check
+```
+
+After locked sync, the test/format commands were executed directly through
+`.venv/bin/python`, `.venv/bin/ruff` and `.venv/bin/black` in that same environment.
+
+| Final check | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| UI suite (included in full run) | 34 | 0 | 0 |
+| Full locked Foundation-equivalent suite | 283 | 0 | 15 |
+| Compose configurations | 6 | 0 | 0 |
+| Streamlit loopback health + page HTTP assertions | 2 | 0 | 0 |
+
+The full suite skips native Airflow (1), absent instructor inputs (1), opt-in
+PostgreSQL scenarios (6), real Spark (6), and live Kafka/Spark/PostgreSQL (1).
+Airflow's isolated environment was preserved but not installed or rerun here.
+No real PostgreSQL or streaming infrastructure was started. The full regression
+suite fits its existing tiny synthetic ML fixtures in temporary directories;
+no full supplied dataset or production model training ran.
+
+UI tests cover exact methods/endpoints and twelve-field payload, category/feature
+contract equality, timeout configuration, valid/empty responses, risk aggregation,
+invalid numbers/categories/counts, 422/503/other HTTP errors, timeout and connection
+failure, malformed JSON/rows/predictions and inconsistent readiness status. Errors
+are sanitized. AST checks reject backend/model/database imports in UI files.
+Streamlit AppTest verifies all twelve widgets, form submission and risk output,
+rendering of stored rows, and service-failure rendering without app exceptions.
+
+One UI test starts a real bounded loopback Uvicorn server with the existing
+serialized inference fixture (no fitting). The UI HTTP client exercises all
+three routes; AppTest uses that same real HTTP backend for empty stored results
+and form inference. It returns controlled `1 / 0.7 / High`, never a real-model
+verification. `read_recent` is a test-only empty stub; PostgreSQL is not involved.
+Artifact bytes and modification times match before/after; the server is stopped
+in `finally` and its thread joined with a ten-second bound. The dashboard itself
+never publishes fixtures. The existing API tests cover inference side effects.
+
+A separate subprocess ran `python -m streamlit run ui/streamlit_app.py` on an
+available loopback port using the tracked configuration. `/_stcore/health`
+returned `200 ok`, and `/` returned 200. Startup had a 15-second deadline and
+network calls were bounded; the process terminated cleanly with exit 0. These
+HTTP checks verify startup, while AppTest verifies script rendering and backend
+connectivity. A real browser/mobile visual review was not performed.
+
+Ruff passed; Black checked 51 Python files. `uv lock --check` resolved 102
+packages; `uv pip check` confirmed 71 installed packages compatible. Compose
+`config --quiet` passed for base, batch, dbt, ML, streaming and isolated Airflow
+with validation-only password values, without service startup. CI workflow and
+Airflow requirements are unchanged; hosted CI has not run. Git whitespace checks
+passed. One existing Starlette HTTPX TestClient deprecation warning remains.
+Initial test harness runs failed on relative AppTest paths, mock JSON null and
+button selection; the harness was corrected and final runs above passed.
+
+**Implementation PASS; deployment evidence WARN.** Original-model compatibility,
+calibration, real database UI results, full batch→stream→worker→API→UI operation,
+peak resource consumption and browser responsiveness remain unverified. No public
+deployment was attempted. Before commit, review the unstaged diff; no known code
+correction remains from local checks. Missing real-model/end-to-end evidence must
+be obtained before claiming a verified production or complete assignment demo.
+
+### Phase 7C audit correction — 2026-11-24
+
+Applied in the same `/workspace/telco-phase7c` worktree on
+`feature/phase7c-streamlit`, HEAD `fb7a80239abf6315182415bd25243929f77852a3`.
+The five modified tracked files and five untracked implementation files were
+preserved. The staging index remains empty; the original checkout remains clean
+on `work` at `eedebe4b685cb6a08e500c8e999827de61f61b7d`.
+
+The read-only audit reproduced `TELCO_API_BASE_URL` containing a newline:
+`urlsplit` stripped the control character during validation, but HTTPX rejected
+the original string with an uncaught `InvalidURL`. Streamlit AppTest recorded
+an app exception. The audit also demonstrated duplicate customer IDs inflating
+row-based metrics, although the current database primary key prevents those
+rows through the normal backend.
+
+The correction validates both environment and explicitly supplied API origins
+with HTTPX and the existing origin-only policy. It rejects whitespace, C0/C1
+controls, unsupported schemes, credentials, paths other than an optional root
+slash, query/fragment components and invalid ports. A fixed
+`Invalid API URL configuration.` DashboardError replaces HTTPX InvalidURL errors
+at validation and request boundaries. No URL or server exception text is echoed.
+HTTP/HTTPS loopback configurations, IPv6, endpoint paths, twelve-feature payload,
+bounded timeouts, model contract and Streamlit rendering remain unchanged.
+`parse_recent` rejects duplicate customer IDs before returning any rows for
+metrics, using the existing sanitized invalid-response error; it does not deduplicate.
+
+New deterministic tests use mocked HTTP transports and AppTest, with no external
+network calls. Coverage includes newline, carriage return, tab, NUL, other C0/C1
+controls and DEL; malformed IPv6 rejected by HTTPX itself; HTTP/HTTPS and IPv6
+success; unsupported schemes, credentials, paths, query/fragment and invalid
+ports; safe InvalidURL conversion for health/recent/predict; and invalid-config
+AppTests that forbid HTTP requests and assert no app exceptions. Duplicate-row
+AppTest coverage forbids summary calculation and asserts no metrics; unique rows
+remain unchanged. NUL is tested through the explicit client argument because OS
+environment variables cannot contain it. An initial test attempted an OS NUL
+value and failed in the harness; the final test uses that explicit argument.
+
+Final verification used the existing locked CPython 3.11.18 environment:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider \
+  --basetemp=/tmp/phase7c-fix-ui-final tests/test_ui.py
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider \
+  --basetemp=/tmp/phase7c-fix-full-final
+.venv/bin/ruff check --no-cache .
+.venv/bin/black --check --no-cache .
+UV_CACHE_DIR=/tmp/phase7c-uv UV_PYTHON_INSTALL_DIR=/tmp/phase7c-python \
+  uv lock --check --offline
+UV_CACHE_DIR=/tmp/phase7c-uv uv pip check
+git diff --check
+```
+
+| Correction check | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| Focused UI suite | 67 | 0 | 0 |
+| Full locked Foundation-equivalent suite | 316 | 0 | 15 |
+| Compose configurations | 6 | 0 | 0 |
+
+Runs overlap. Ruff and Black passed (51 Python files). Lock consistency resolved
+102 packages; all 71 installed packages were compatible. Compose `config --quiet`
+passed for base, batch, dbt, ML, streaming and Airflow with validation-only password
+values, without starting services. Tracked and untracked whitespace checks passed.
+Dependencies/lock, CI, API backend, database schema, Streamlit rendering file and
+runtime configuration were not changed by this correction.
+
+The full suite still skips native Airflow (1), instructor inputs (1), opt-in
+PostgreSQL scenarios (6), real Spark (6), and the live streaming chain (1). Existing
+small synthetic ML regression fixtures ran; no production model training, full
+dataset processing or sustained Kafka/Spark workloads ran. The existing bounded
+real loopback serialized-inference UI test passed in both runs. One pre-existing
+Starlette HTTPX TestClient deprecation warning remains. Isolated Airflow and hosted
+CI were not rerun. No additional browser smoke was needed for this error-boundary
+change; AppTest repeated the malformed-configuration case successfully.
+
+**Audit fixes PASS; code ready for review before commit.** Both reported findings
+are resolved. Trained-model, real database-backed dashboard, mobile responsiveness
+and complete pipeline evidence remain outside this correction and unverified.
+The original instructor PDF remains absent. No commit, staging, push or PR occurred.

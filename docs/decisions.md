@@ -404,3 +404,39 @@ from the Phase 7A workspace. The temporal rules below are repository decisions.
   Uvicorn worker can overlap, so worker count alone does not prevent the race.
   Keep `ModelService` unchanged; other in-process users of that service must not
   run concurrent native-limit contexts independently of the API's lock.
+
+## Phase 7C — HTTP-only Streamlit dashboard
+
+`ui/streamlit_app.py` renders two distinct views: current scoring-worker rows and
+read-only manual inference. `ui/api_client.py` holds the small testable HTTP,
+validation and aggregation boundary, with no backend/model/database imports or
+import-time I/O. Category domains and feature names are mirrored from the existing
+contracts and tested for equality, avoiding imports of `ml.data` (which imports
+data and database dependencies). This is usability and wire-response validation,
+not inference or a replacement for FastAPI business validation. Risk/probability
+consistency follows the existing stored SQL contract; prediction labels use the
+API result rather than assuming a probability threshold.
+
+Streamlit and HTTPX are runtime dependencies in the shared reproducible uv lock;
+HTTPX remains in dev too for existing API tests. Foundation's existing locked
+sync therefore installs the UI and can execute its tests. Optional Spark, dbt,
+Kafka and ML groups and isolated Airflow requirements/workflow remain unchanged.
+No service is added to Compose. Loopback/headless configuration disables watcher,
+run-on-save and telemetry. There is no auto-refresh, cache, retry or background
+worker; a rerun makes one readiness and one latest-results request, plus a POST
+only for form submission. Health is informative rather than a global gate because
+stored reads do not require a model and inference does not require PostgreSQL.
+
+Only the latest 100 rows contribute to summaries. No population inference,
+historical trend or synthetic data is presented as actual stored results. Manual
+predictions have no customer ID and never imply persistence. Errors use fixed
+messages and discard server bodies. URL credentials/paths/query/fragment are
+rejected; HTTPX ignores environment proxies and redirects. Socket operation
+limits do not impose an absolute wall-clock response budget or cancel backend
+inference. The local unauthenticated setup remains unsuitable for public exposure.
+
+Phase 7C audit correction: API origins are checked with HTTPX as well as the
+existing component policy; whitespace and C0/C1 control characters are rejected
+before parsing. Invalid URLs yield a fixed configuration error. Stored responses
+must contain unique customer IDs; duplicate rows invalidate the response rather
+than being silently deduplicated or included in customer metrics.

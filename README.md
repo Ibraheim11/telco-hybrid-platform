@@ -1,11 +1,11 @@
 # Telecom Customer Churn Hybrid Data & ML Platform
 
-Route Academy LLMOps Assignment 05 V2. **Phases 1–7B:** repository foundation,
+Route Academy LLMOps Assignment 05 V2. **Phases 1–7C:** repository foundation,
 dataset validation, unchanged Bronze, real PySpark customer-day Silver Parquet,
 atomic PostgreSQL raw ingestion, historical dbt Gold features, and a fitted
 churn training/inference pipeline, local Airflow orchestration, Kafka ingestion
 with Spark Structured Streaming, manual hybrid scoring, and FastAPI serving.
-The UI remains future work. See [validation results](docs/validation.md).
+A local Streamlit dashboard consumes the serving API. See [validation results](docs/validation.md).
 
 ## Inputs and layout
 
@@ -153,7 +153,7 @@ See [validation results](docs/validation.md) for commands actually run and remai
 limits. CI is prepared locally and has not run on GitHub. Git hooks are provided
 but not installed automatically; run `uv run --locked pre-commit install` when desired.
 
-Later work includes the UI and end-to-end evidence.
+Later work includes real-model and end-to-end evidence.
 
 ### Monitored integration runner (Windows host)
 
@@ -766,3 +766,59 @@ The original verified fitted artifact, instructor PDF and supplied datasets were
 absent during Phase 7B. Synthetic fixtures verify the serving contracts, not
 production bundle compatibility, calibration, performance or full end-to-end flow.
 See the Phase 7B section of [validation](docs/validation.md) for evidence.
+
+## Phase 7C: local Streamlit dashboard
+
+From the repository root, install the locked Python 3.11 environment:
+
+```bash
+uv sync --locked --group streaming --group ml
+# Terminal 1: export your existing PostgreSQL settings and trusted
+# MODEL_ARTIFACT_DIR as described in Phase 7B; do not put secrets in commands.
+uv run --locked python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+# Terminal 2, also at repository root:
+uv run --locked python -m streamlit run ui/streamlit_app.py
+```
+
+Open `http://127.0.0.1:8501`. The tracked Streamlit configuration binds loopback,
+disables file watching, run-on-save and usage telemetry, and uses headless mode.
+No Docker UI service or public hosting is added. Stop each foreground process
+with Ctrl+C. Existing Airflow constraints and CI environments are unchanged.
+
+The API base URL defaults to `http://127.0.0.1:8000`. Override it before starting
+Streamlit with `export TELCO_API_BASE_URL=http://127.0.0.1:8001` (PowerShell:
+`$env:TELCO_API_BASE_URL = 'http://127.0.0.1:8001'`). Use an HTTP(S) origin without
+credentials, query strings or paths. The dashboard does not display this URL.
+HTTPX ignores proxy environment settings, follows no redirects and uses a
+2-second connection timeout and 5-second read/write/pool timeouts. These bound
+individual network operations, not an absolute end-to-end deadline.
+
+The sidebar calls `GET /health` and distinguishes ready, reachable with unavailable
+dependencies, unreachable, timeout and invalid readiness responses. Stored results
+and manual inference remain usable independently of overall readiness. Refresh
+reloads readiness and `GET /predictions/recent?limit=100`; no polling or cached
+history is used. Metrics and risk breakdown describe only those latest rows,
+not the full customer population. The table shows customer ID, probability,
+risk, model version and the timezone-bearing update timestamp. There is one
+current worker row per customer, not a historical series. Empty storage shows
+an explicit message; no sample rows are substituted.
+
+The form contains exactly the established twelve features. Categories mirror the
+repository validator and SQL constraints; numeric widgets require nonnegative
+values, whole counts and binary autopay. A local helper checks finite values and
+the exact feature set before `POST /predict`; FastAPI remains authoritative.
+The result shows prediction, probability and textual risk. Manual predictions
+are on-demand and are **not saved to PostgreSQL**. Results describe the submitted
+form and disappear on the next unrelated rerun. The dashboard neither loads a
+model nor connects directly to a database. There is no training or publishing.
+
+422 responses ask users to review inputs; 503 responses identify unavailable
+dependencies. Transport failures and malformed JSON/schema responses produce
+fixed messages, without server error bodies, credentials or stack traces. UI
+request failures are isolated so they do not crash the remaining dashboard.
+These local services have no authentication, TLS or rate limits; keep them on
+loopback and do not expose them through internet tunnels or public deployment.
+
+Run `uv run --locked --group streaming --group ml python -m pytest -q tests/test_ui.py`
+for the dashboard tests. See [validation](docs/validation.md) for actual counts,
+fixture scope and missing real-model, database and end-to-end verification.
