@@ -232,12 +232,19 @@ and [average precision](https://scikit-learn.org/stable/modules/generated/sklear
   logs identify individual commands. Retrying a run repeats its full sequence.
   The batch uses the existing Bronze, Silver and raw ingestion contracts and
   processes the supplied dataset as a whole.
-- The launcher requires prebuilt local images, bounds subprocess time, and
-  propagates nonzero exits. A launcher failure checks for its labeled
-  one-shot container and attempts to stop only that instance. A reserved name
-  blocks new work when a container is left behind after a hard interruption.
-  DAGs start paused; the separate training DAG has neither a schedule nor
-  automatic retries and delegates publication to the verified Phase 4 logic.
+- The launcher requires prebuilt local images and records the Docker engine
+  and a unique ownership label before requesting creation. Compose starts an
+  inert container with a bounded lifetime, and Docker exec starts the workload
+  after the container ID and ownership label match. The Airflow operator's
+  termination hook interrupts execution once. Cleanup verifies ownership,
+  terminates the container without a publication grace period, verifies removal,
+  and clears the durable record. Repeated cancellation during cleanup does not
+  reenter it. An uncertain launch, failed cleanup, or abrupt process death
+  leaves the record in place and blocks admission until verified recovery.
+- DAGs start paused. The manual training DAG has zero automatic retries and
+  delegates publication to the Phase 4 logic. Its readiness check validates
+  the available Gold snapshot without requiring a successful latest batch
+  or dbt reconciliation marker.
 - Resource admission checks combine the available Linux/WSL memory, available
   physical Windows memory on WSL, and Docker engine capacity. Checks occur
   before each job and the existing container caps remain in force. There is no

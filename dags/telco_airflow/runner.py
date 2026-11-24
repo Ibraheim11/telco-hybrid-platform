@@ -1,10 +1,14 @@
 """Run one complete Telco workflow on the Linux/WSL Docker client host."""
 
+import argparse
 import fcntl
+import json
 import logging
 import os
 import re
 import subprocess
+import time
+from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
@@ -75,13 +79,23 @@ def available_memory():
 
 
 def workload_container(launch_id=None):
-    args = ("docker", "ps", "-aq", "--filter", f"name=^/{WORKLOAD_CONTAINER}$")
+    args = (
+        "docker",
+        "ps",
+        "-aq",
+        "--no-trunc",
+        "--filter",
+        f"name=^/{WORKLOAD_CONTAINER}$",
+    )
     if launch_id is not None:
         args += ("--filter", f"label={WORKLOAD_LABEL}={launch_id}")
-    return command(args)
+    container = command(args)
+    if container and not re.fullmatch(r"[0-9a-f]{64}", container):
+        raise RuntimeError("Unexpected Docker workload ID")
+    return container
 
 
-def preflight():
+def engine_id():
     endpoint = os.environ.get("DOCKER_HOST")
     if not endpoint or os.environ.get("DOCKER_CONTEXT"):
         endpoint = command(
@@ -95,6 +109,14 @@ def preflight():
         )
     if not endpoint.startswith("unix://"):
         raise RuntimeError("Select the local Docker Unix socket context")
+    identity = command(("docker", "info", "--format", "{{.ID}}"))
+    if not identity:
+        raise RuntimeError("Docker engine did not return an identity")
+    return identity
+
+
+def preflight():
+    identity = engine_id()
     if workload_container():
         raise RuntimeError(f"Inspect the leftover {WORKLOAD_CONTAINER} before retrying")
     available_memory()
@@ -122,12 +144,83 @@ def preflight():
     )
     if int(free_connections) < MIN_DATA_CONNECTIONS:
         raise RuntimeError("Need at least 8 free non-reserved data DB connections")
+    return identity
 
 
-def run_workload(service, profile, args, *, timeout):
-    preflight()
+class WorkloadCancelled(RuntimeError):
+    """Airflow requested termination of this workflow."""
+
+
+class WorkloadLifecycle:
+    def __init__(self):
+        self.cancelled = False
+        self.cleaning = False
+
+    def cancel(self):
+        first_request = not self.cancelled
+        self.cancelled = True
+        if first_request and not self.cleaning:
+            self.check_cancelled()
+
+    def check_cancelled(self):
+        if self.cancelled:
+            raise WorkloadCancelled("Telco workload cancellation requested")
+
+
+def lease_path():
+    return Path(os.environ["AIRFLOW_HOME"]) / "telco-workload-owner.json"
+
+
+def sync_lease_directory(path):
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def write_lease(engine, token):
+    path = lease_path()
+    # Exclusive creation also makes a partial write fail closed after a crash.
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w") as stream:
+        json.dump({"engine": engine, "token": token}, stream)
+        stream.flush()
+        os.fsync(stream.fileno())
+    sync_lease_directory(path)
+
+
+def clear_lease():
+    path = lease_path()
+    path.unlink()
+    sync_lease_directory(path)
+
+
+def cleanup_workload(engine, token):
+    if engine_id() != engine:
+        raise RuntimeError("Docker engine changed; workload ownership retained")
+    container = workload_container()
+    if not container:
+        return
+    if workload_container(token) != container:
+        raise RuntimeError("Workload container ownership could not be verified")
+    running = command(
+        ("docker", "inspect", "--format", "{{.State.Running}}", container)
+    )
+    if running == "true":
+        # Cancel without granting the workload a model-publication grace period.
+        command(("docker", "kill", "--signal", "KILL", container), timeout=3)
+    elif running != "false":
+        raise RuntimeError("Unknown workload container state")
+    # Non-forced removal refuses a running container.
+    command(("docker", "rm", container), timeout=3)
+    if workload_container():
+        raise RuntimeError("Workload removal could not be verified")
+
+
+def run_workload(service, profile, args, *, timeout, lifecycle):
+    engine = preflight()
     compose = (*COMPOSE, "-f", f"docker-compose.{service}.yml", "--profile", profile)
-    # Compose can build an absent local image even with --pull never.
     image = command((*compose, "config", "--images", service))
     if len(image.split()) != 1:
         raise RuntimeError(f"Expected one Compose image for {service}")
@@ -135,69 +228,126 @@ def run_workload(service, profile, args, *, timeout):
         command(("docker", "image", "inspect", "--format", "{{.Id}}", image))
     except RuntimeError as exc:
         raise RuntimeError(f"Build the {service} image before running Airflow") from exc
-    launch_id = uuid4().hex
-    launcher = (
-        *compose,
-        "run",
-        "--rm",
-        "--no-deps",
-        "--pull",
-        "never",
-        "-T",
-        "--interactive=false",
-        "--name",
-        WORKLOAD_CONTAINER,
-        "--label",
-        f"{WORKLOAD_LABEL}={launch_id}",
-        service,
-        *args,
-    )
-    logging.info("Running %s: %s", service, " ".join(args))
+
+    token = uuid4().hex
+    write_lease(engine, token)
+    confirmed = False
     try:
-        command(launcher, timeout=timeout, capture=False)
-    except BaseException:
-        # A killed CLI can leave the daemon-side workload running. Use the
-        # reserved name to find it and the immutable ID to stop that instance.
+        lifecycle.check_cancelled()
+        logging.info("Running %s: %s", service, " ".join(args))
+        deadline = time.monotonic() + timeout
+        # Start an inert container first. A late Docker create cannot start
+        # training before its ownership is verified. The idle process also
+        # bounds container lifetime if the worker or Docker client disappears.
+        container = command(
+            (
+                *compose,
+                "run",
+                "--detach",
+                "--no-deps",
+                "--pull",
+                "never",
+                "-T",
+                "--interactive=false",
+                "--name",
+                WORKLOAD_CONTAINER,
+                "--label",
+                f"{WORKLOAD_LABEL}={token}",
+                "--entrypoint",
+                "sleep",
+                service,
+                str(timeout + 30),
+            ),
+            timeout=min(timeout, 20),
+        )
+        if not container or workload_container(token) != container:
+            raise RuntimeError("Cannot confirm detached workload ownership")
+        confirmed = True
+        lifecycle.check_cancelled()
+        command(
+            ("docker", "exec", container, *args),
+            timeout=max(0, deadline - time.monotonic()),
+            capture=False,
+        )
+    finally:
+        lifecycle.cleaning = True
         try:
-            container_id = workload_container(launch_id)
-            if container_id:
-                command(("docker", "stop", "--time", "10", container_id))
+            cleanup_workload(engine, token)
+            if confirmed:
+                clear_lease()
+            else:
+                logging.error("Launch outcome uncertain; workload ownership retained")
         except Exception:
-            logging.exception("Inspect %s before retrying", WORKLOAD_CONTAINER)
-        raise
+            logging.exception("Cleanup unconfirmed; workload ownership retained")
+            raise
+        finally:
+            lifecycle.cleaning = False
+    lifecycle.check_cancelled()
 
 
-def run_pipeline(steps):
-    # Keep the lock for the whole sequence, including gaps between containers.
-    # The deployment uses a single scheduler and a local AIRFLOW_HOME.
+@contextmanager
+def workload_lock():
     lock = Path(os.environ["AIRFLOW_HOME"]) / "telco-workloads.lock"
     with lock.open("a") as handle:
         try:
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise RuntimeError("Another Telco Airflow workflow holds the lock") from exc
+        yield
+
+
+def run_pipeline(steps, lifecycle):
+    with workload_lock():
+        if lease_path().exists():
+            raise RuntimeError(
+                "Unresolved Docker workload owner; recover before retrying"
+            )
         for service, profile, args, timeout in steps:
-            run_workload(service, profile, args, timeout=timeout)
+            lifecycle.check_cancelled()
+            run_workload(service, profile, args, timeout=timeout, lifecycle=lifecycle)
+
+
+def recover_workload():
+    with workload_lock():
+        lease = json.loads(lease_path().read_text())
+        if not re.fullmatch(r"[0-9a-f]{32}", lease["token"]):
+            raise RuntimeError("Invalid workload ownership token")
+        cleanup_workload(lease["engine"], lease["token"])
+        clear_lease()
 
 
 GOLD_CHECK = ("ml", "ml", ("python", "-m", "ml.check_gold"), 300)
 
 
-def batch_pipeline():
+def batch_pipeline(lifecycle=None):
     run_pipeline(
         (
             ("batch", "batch", ("python", "-m", "spark.batch_etl", "--load"), 2700),
             ("dbt", "gold", ("dbt", "build", "--profiles-dir", "."), 900),
             ("dbt", "gold", ("dbt", "test", "--profiles-dir", "."), 600),
             GOLD_CHECK,
-        )
+        ),
+        lifecycle or WorkloadLifecycle(),
     )
 
 
-def ml_pipeline():
+def ml_pipeline(lifecycle=None):
     run_pipeline(
         (
             GOLD_CHECK,
             ("ml", "ml", ("python", "-m", "ml.train"), 1800),
-        )
+        ),
+        lifecycle or WorkloadLifecycle(),
     )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Recover a verified orphaned workload")
+    parser.add_argument(
+        "--confirm-launcher-quiesced",
+        required=True,
+        action="store_true",
+        help="Confirm the scheduler, old task and launch clients stopped",
+    )
+    parser.parse_args()
+    recover_workload()

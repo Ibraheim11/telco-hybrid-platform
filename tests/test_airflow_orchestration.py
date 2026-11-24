@@ -57,7 +57,7 @@ def test_failure_stops_downstream_commands(
 
 
 def test_lock_spans_whole_pipeline_and_releases(runner, monkeypatch):
-    def launch(service, profile, args, *, timeout):
+    def launch(service, profile, args, *, timeout, lifecycle):
         with pytest.raises(RuntimeError, match="holds the lock"):
             runner.ml_pipeline()
 
@@ -74,7 +74,7 @@ def test_lock_spans_whole_pipeline_and_releases(runner, monkeypatch):
 @pytest.mark.parametrize(
     ("container", "memory", "health", "connections", "message"),
     [
-        ("id", "9999999999", "healthy", "10", "leftover"),
+        ("a" * 64, "9999999999", "healthy", "10", "leftover"),
         ("", "1", "healthy", "10", "2.5 GiB"),
         ("", "9999999999", "unhealthy", "10", "unhealthy"),
         ("", "9999999999", "healthy", "7", "8 free"),
@@ -86,6 +86,7 @@ def test_preflight_fails_closed(
     monkeypatch.setenv("DOCKER_HOST", "unix:///fixture")
     monkeypatch.delenv("DOCKER_CONTEXT", raising=False)
     monkeypatch.setattr(runner, "available_memory", Mock())
+    monkeypatch.setattr(runner, "engine_id", Mock(return_value="fixture-engine"))
     calls = Mock(side_effect=[container, memory, "postgres-id", health, connections])
     monkeypatch.setattr(runner, "command", calls)
     with pytest.raises(RuntimeError, match=message.replace(".", r"\.")):
@@ -93,43 +94,123 @@ def test_preflight_fails_closed(
     assert all("run" not in call.args[0] for call in calls.call_args_list)
 
 
-def test_compose_argv_and_timeout_cleanup(runner, monkeypatch):
-    monkeypatch.setattr(runner, "preflight", Mock())
-    command = Mock(
-        side_effect=[
-            "stub",
-            "sha256:stub",
-            subprocess.TimeoutExpired("docker", 60),
-            "fixture-id",
-            "",
-        ]
+@pytest.mark.parametrize("failure", ["timeout", "cancel", "nonzero", "none"])
+def test_detached_launch_and_cleanup_preserve_outcome(runner, monkeypatch, failure):
+    lifecycle = runner.WorkloadLifecycle()
+    container = "b" * 64
+    monkeypatch.setattr(runner, "preflight", Mock(return_value="fixture-engine"))
+    monkeypatch.setattr(runner, "workload_container", Mock(return_value=container))
+    cleanup = Mock()
+    monkeypatch.setattr(runner, "cleanup_workload", cleanup)
+
+    def docker_command(argv, **kwargs):
+        assert runner.lease_path().exists() or "run" not in argv
+        if "--images" in argv:
+            return "stub"
+        if "run" in argv:
+            assert argv[:9] == (
+                "docker",
+                "compose",
+                "-f",
+                "docker-compose.yml",
+                "-f",
+                "docker-compose.ml.yml",
+                "--profile",
+                "ml",
+                "run",
+            )
+            assert argv[-4:] == ("--entrypoint", "sleep", "ml", "90")
+            assert {"--detach", "--no-deps", "--label"} <= set(argv)
+            assert "--rm" not in argv
+            return container
+        if "exec" in argv:
+            assert argv == ("docker", "exec", container, "python", "-m", "ml.train")
+            if failure == "timeout":
+                raise subprocess.TimeoutExpired("docker", 60)
+            if failure == "cancel":
+                lifecycle.cancel()
+            if failure == "nonzero":
+                raise RuntimeError("docker exec exited 17")
+
+    monkeypatch.setattr(runner, "command", docker_command)
+    errors = {
+        "timeout": subprocess.TimeoutExpired,
+        "cancel": runner.WorkloadCancelled,
+        "nonzero": RuntimeError,
+    }
+    args = ("ml", "ml", ("python", "-m", "ml.train"))
+    if failure in errors:
+        with pytest.raises(errors[failure]):
+            runner.run_workload(*args, timeout=60, lifecycle=lifecycle)
+    else:
+        runner.run_workload(*args, timeout=60, lifecycle=lifecycle)
+    cleanup.assert_called_once()
+    assert not cleanup.call_args.kwargs
+    assert not runner.lease_path().exists()
+
+
+def test_uncertain_launch_retains_ownership_even_if_cleanup_succeeds(
+    runner, monkeypatch
+):
+    monkeypatch.setattr(runner, "preflight", Mock(return_value="fixture-engine"))
+    monkeypatch.setattr(runner, "cleanup_workload", Mock())
+    monkeypatch.setattr(
+        runner,
+        "command",
+        Mock(
+            side_effect=[
+                "stub",
+                "image-id",
+                subprocess.TimeoutExpired("compose", 20),
+            ]
+        ),
     )
-    monkeypatch.setattr(runner, "command", command)
     with pytest.raises(subprocess.TimeoutExpired):
-        runner.run_workload("ml", "ml", ("python", "-m", "ml.train"), timeout=60)
-    resolve, image, invocation, inspect, stop = command.call_args_list
-    assert resolve.args[0][-3:] == ("config", "--images", "ml")
-    assert image.args == (
-        ("docker", "image", "inspect", "--format", "{{.Id}}", "stub"),
-    )
-    argv = invocation.args[0]
-    assert argv[:9] == (
-        "docker",
-        "compose",
-        "-f",
-        "docker-compose.yml",
-        "-f",
-        "docker-compose.ml.yml",
-        "--profile",
-        "ml",
-        "run",
-    )
-    assert argv[-4:] == ("ml", "python", "-m", "ml.train")
-    assert "--no-deps" in argv and "--rm" in argv and "--build" not in argv
-    assert invocation.kwargs == {"timeout": 60, "capture": False}
-    label = argv[argv.index("--label") + 1]
-    assert f"label={label}" in inspect.args[0]
-    assert stop.args == (("docker", "stop", "--time", "10", "fixture-id"),)
+        runner.run_workload(
+            "ml",
+            "ml",
+            ("python", "-m", "ml.train"),
+            timeout=60,
+            lifecycle=runner.WorkloadLifecycle(),
+        )
+    with pytest.raises(RuntimeError, match="Unresolved"):
+        runner.ml_pipeline()
+    assert runner.lease_path().is_file()
+
+
+def test_failed_cleanup_and_recovery_hold_admission(runner, monkeypatch):
+    token = "a" * 32
+    runner.write_lease("fixture-engine", token)
+    cleanup = Mock(side_effect=RuntimeError("Docker unavailable"))
+    monkeypatch.setattr(runner, "cleanup_workload", cleanup)
+    with pytest.raises(RuntimeError, match="unavailable"):
+        runner.recover_workload()
+    with pytest.raises(RuntimeError, match="Unresolved"):
+        runner.batch_pipeline()
+    cleanup.side_effect = None
+    runner.recover_workload()
+    cleanup.assert_called_with("fixture-engine", token)
+    assert not runner.lease_path().exists()
+
+
+def test_cleanup_refuses_foreign_container(runner, monkeypatch):
+    monkeypatch.setattr(runner, "engine_id", Mock(return_value="fixture-engine"))
+    monkeypatch.setattr(runner, "workload_container", Mock(side_effect=["b" * 64, ""]))
+    docker = Mock()
+    monkeypatch.setattr(runner, "command", docker)
+    with pytest.raises(RuntimeError, match="ownership"):
+        runner.cleanup_workload("fixture-engine", "a" * 32)
+    docker.assert_not_called()
+
+
+def test_repeated_cancellation_and_requests_during_cleanup(runner):
+    lifecycle = runner.WorkloadLifecycle()
+    lifecycle.cleaning = True
+    lifecycle.cancel()
+    lifecycle.cleaning = False
+    lifecycle.cancel()
+    with pytest.raises(runner.WorkloadCancelled):
+        lifecycle.check_cancelled()
 
 
 def test_missing_local_image_prevents_implicit_build(runner, monkeypatch):
@@ -137,7 +218,13 @@ def test_missing_local_image_prevents_implicit_build(runner, monkeypatch):
     command = Mock(side_effect=["stub", RuntimeError("image absent")])
     monkeypatch.setattr(runner, "command", command)
     with pytest.raises(RuntimeError, match="Build the ml image"):
-        runner.run_workload("ml", "ml", ("python", "-m", "ml.train"), timeout=60)
+        runner.run_workload(
+            "ml",
+            "ml",
+            ("python", "-m", "ml.train"),
+            timeout=60,
+            lifecycle=runner.WorkloadLifecycle(),
+        )
     assert command.call_count == 2
 
 

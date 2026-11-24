@@ -325,7 +325,9 @@ def test_failed_training_candidate_cannot_become_active(fitted, monkeypatch, fai
         training.train(gold, path)
     assert (path / "current.json").read_bytes() == committed
     assert all((path / name).read_bytes() == data for name, data in mirrors.items())
-    assert all((old_run / name).read_bytes() == data for name, data in old_files.items())
+    assert all(
+        (old_run / name).read_bytes() == data for name, data in old_files.items()
+    )
     assert len(set((path / "runs").iterdir()) - old_runs) == 1
     assert ModelService(path).predict(example) == prior_output
 
@@ -339,7 +341,10 @@ def test_candidate_reload_precedes_successful_activation(fitted):
 
     def verify(manifest):
         assert (path / "current.json").read_bytes() == committed
-        assert ModelService(path, candidate_manifest=manifest).predict_batch(records) == expected
+        assert (
+            ModelService(path, candidate_manifest=manifest).predict_batch(records)
+            == expected
+        )
         verified.append(manifest)
 
     manifest = artifacts.publish(

@@ -479,3 +479,54 @@ Windows PowerShell memory probe. Live Spark, dbt, Gold readiness, and ML
 publication under Airflow remain untested. Cancellation cleanup was covered
 by a mocked timeout test. No project data, existing PostgreSQL volume, model
 artifacts, or runtime evidence were used during validation.
+
+### High-severity remediation
+
+The remediation started from clean WIP commit
+`df7b97b17234246febde5a29821c291bce300e9d`. Validation used Airflow 3.2.2
+on Linux with Docker Compose 2.40.3.
+
+| Check | Pass | Fail | Skip |
+| --- | ---: | ---: | ---: |
+| Focused Airflow orchestration tests | 21 | 0 | 0 |
+| ML regression with synthetic fixtures | 48 | 0 | 0 |
+| Combined regression suite | 119 | 0 | 11 |
+| Locked Python 3.11.18 foundation CI test commands, run locally | 70 | 0 | 13 |
+| Docker Compose configuration | 5 | 0 | 0 |
+
+The combined run skipped six Spark tests, four PostgreSQL integration tests
+and the instructor inputs. The locked foundation environment additionally
+skipped the Airflow import test and ML test module because those dependencies
+are isolated from the foundation environment. Repository-wide Ruff and Black,
+Bash syntax and Git whitespace checks passed. The ASTs of `ml/train.py` and
+`tests/test_ml.py` matched the WIP baseline. GitHub-hosted CI was not run.
+
+The remediation smoke used the real Airflow API, DAG processor, scheduler,
+LocalExecutor, and Docker daemon. Separate RAM-backed fixture PostgreSQL
+instances served metadata and the connection preflight. Stub Spark, dbt
+and ML commands ran in disposable BusyBox containers. The live pipeline
+images, database volumes, source data, model artifacts and prior runtime
+evidence were not used. The cleanup-failure scenario injected a targeted
+Docker CLI failure while the actual stub container was still running.
+
+All six smoke scenarios passed, with zero failed or skipped scenarios.
+
+1. The batch workflow completed normally and the owner record was cleared.
+2. The training stub returned 17. Airflow failed the run and removed the
+   owned container before releasing ownership.
+3. SIGTERM delivered to the running Airflow task stopped the long-running
+   training stub and cleared the record after verified removal.
+4. An eight-second Airflow execution timeout stopped the long-running stub,
+   failed the task, and cleared the record after verified removal.
+5. Injected Docker kill failure left the container and ownership record
+   intact. The next run was denied. Verified recovery removed both.
+6. SIGKILL of the Airflow task left a running orphan and the ownership
+   record. Admission was denied until the recovery command stopped and
+   removed the matching container. The next stub run succeeded.
+
+The fixture used a three-second Airflow supervisor socket cleanup timeout
+to observe abrupt task death promptly. Production retains the Airflow default.
+Fixture services and networks were removed. The 8 GB Windows/WSL host and
+real workload resource peaks remain unverified. The memory gates apply at
+admission, and manual ML readiness does not establish Gold freshness or the
+latest batch's reconciliation status.

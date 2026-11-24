@@ -333,7 +333,9 @@ Each command gets a fresh preflight. The batch processes the dataset in
 `data/source/`, independent of Airflow's logical date. Failures stop the
 sequence. Rerun intentionally after reviewing the logs and retained outputs.
 The workflows have zero automatic retries. A failed ML candidate before
-publication leaves the existing active-model pointer in place.
+publication leaves the existing active-model pointer in place. Manual ML checks
+the schema and contents of the available Gold snapshot. It can accept an older
+snapshot or one that has not passed the most recent batch reconciliation.
 
 ### Set up the local control plane
 
@@ -404,9 +406,40 @@ metadata with `docker compose -f docker-compose.airflow.yml stop airflow-metadat
   connections, with small per-process Airflow connection pools. Airflow's host
   processes use host memory outside the Docker memory caps.
 - Subprocess limits are 45 minutes for Spark, 15 for dbt build, 10 for dbt test,
-  5 for Gold check, and 30 for training. If Airflow is interrupted, inspect
-  any leftover `telco-phase5-workload` container before retrying.
-  The launcher checks for it and refuses another launch while it exists.
+  5 for Gold check, and 30 for training. These limits do not establish that
+  the whole stack fits on an 8 GB Windows host. Keep the batch paused until
+  WSL interop and memory headroom are confirmed on that host.
+
+### Cancellation and orphan recovery
+
+The launcher records ownership in `$AIRFLOW_HOME/telco-workload-owner.json`
+before Docker creation. It starts an idle, labeled container, verifies its ID,
+and then runs the workload inside it. An independent container lifetime is
+set to the stage timeout plus 30 seconds. On cancellation, timeout, or normal
+exit, cleanup verifies the Docker engine, label and container ID, terminates
+the container, and verifies its removal before clearing the ownership record.
+Cancellation does not undo a model that was already published.
+
+If Docker refuses cleanup, the launch outcome is uncertain, or Airflow is
+killed abruptly, the ownership record blocks later runs. For a hard kill or
+a Docker outage the container can continue until recovery or its lifetime
+limit. The failure is logged when the task process can report it.
+
+1. Pause both DAGs. Stop the scheduler and verify the old task and its Docker
+   launch clients have exited. Use the same Docker context and Airflow home.
+2. Activate the Airflow environment and source `scripts/airflow_env.sh`. Run:
+
+   ```bash
+   PYTHONPATH=dags python -m telco_airflow.runner --confirm-launcher-quiesced
+   ```
+
+3. The recovery command takes the same lock and clears ownership only after
+   verifying the reserved container is absent or removing the verified owner.
+   If the engine or label does not match, or the record is unreadable, leave it
+   in place and investigate the Docker context and container ownership. A
+   reserved-name container without a record also blocks admission and requires
+   manual ownership verification.
+4. Restart the scheduler and review the interrupted run before retrying.
 
 See [validation results](docs/validation.md#phase-5-validation)
 for the isolated Airflow and Docker smoke test and remaining limits.

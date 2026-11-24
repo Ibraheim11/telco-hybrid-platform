@@ -136,7 +136,9 @@ def train(frame, artifact_dir, seed=SEED):
             (probabilities >= metadata["prediction_threshold"]).astype(int),
             predictions,
         ):
-            raise RuntimeError("Artifact reload predictions differ from fitted pipeline")
+            raise RuntimeError(
+                "Artifact reload predictions differ from fitted pipeline"
+            )
 
     publish(
         artifact_dir,

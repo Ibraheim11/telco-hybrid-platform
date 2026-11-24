@@ -3,8 +3,8 @@
 from datetime import timedelta
 
 import pendulum
-from airflow.providers.standard.operators.python import PythonOperator
 from airflow.sdk import DAG
+from telco_airflow.operator import TelcoPipelineOperator
 from telco_airflow.runner import ml_pipeline
 
 with DAG(
@@ -19,7 +19,7 @@ with DAG(
     dagrun_timeout=timedelta(minutes=45),
     tags=["telco", "ml"],
 ) as dag:
-    PythonOperator(
+    TelcoPipelineOperator(
         task_id="validate_gold_and_train",
         python_callable=ml_pipeline,
         execution_timeout=timedelta(minutes=40),
