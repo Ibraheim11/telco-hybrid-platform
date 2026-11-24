@@ -530,3 +530,80 @@ Fixture services and networks were removed. The 8 GB Windows/WSL host and
 real workload resource peaks remain unverified. The memory gates apply at
 admission, and manual ML readiness does not establish Gold freshness or the
 latest batch's reconciliation status.
+
+## Phase 6 Kafka foundation
+
+Validated in Linux with Python 3.11.18, PySpark 3.5.3, Java 21,
+Kafka 3.9.1 KRaft, and PostgreSQL 16.6. The consumer used the locked
+`streaming` dependency group. The validation stack used its own Compose project,
+volumes, and host ports. The PostgreSQL image could not read the sandbox-created
+bind mount of `infra/init.sql` (mode 0600). The same bootstrap SQL was applied via
+psql stdin to the isolated test databases before testing.
+
+- **Pytest with Spark, PostgreSQL, ML, and streaming enabled:** 152 passed,
+  2 skipped. Spark used the project Python 3.11 for its worker. The skips were
+  the Airflow-native test (covered separately below) and the instructor-input
+  check (the assignment data was unavailable and was not used).
+- **Airflow 3.2.2 in its isolated Python 3.12 environment:** 21 passed,
+  with one AnyIO pytest deprecation warning.
+- **Repository checks:** Ruff, Black, `git diff --check`, and Compose config
+  for the base and the streaming profile passed.
+- **Kafka and PostgreSQL smoke:** The broker became healthy, topic creation
+  succeeded, and repeating initialization preserved the topic. Five synthetic
+  records included a duplicate ID, a malformed record, and a valid record after
+  the malformed one. The primary group acknowledged the duplicate without
+  creating another row. A refused database connection at offset 2 left the group
+  at offset 2. Restarting with the correct port advanced it to offset 3. A fresh
+  replay group independently reached offset 3. Two distinct live rows remained.
+  The malformed record stopped two successive consumer runs at offset 3 and
+  blocked the following record. An idle consumer exited cleanly on SIGTERM.
+- **dbt isolation:** `dbt build` passed all 43 nodes both before and after the
+  final smoke run. Gold rows matched exactly. Historical and serving counts were
+  unchanged.
+- **Resource verification:** The broker's configured 768 MiB memory and swap
+  limits, one CPU, and 256 PID limit were confirmed via Docker inspection. The
+  producer read cap and the native consumer fetch configuration were exercised.
+  Sustained throughput and memory use on Windows/WSL were outside this run.
+
+The smoke used synthetic data only. It exercised consumer process restart and
+replay, while a unit test covers an ambiguous offset commit after a durable SQL
+write. Single-broker failure tolerance, production transport security, and
+long-running retention behavior remain unverified. The test services were stopped
+with their named volumes retained.
+
+### Phase 6 correctness remediation
+
+- **Focused timestamp and numeric regressions:** 15 passed, 0 failed, 0 skipped
+  (24 deselected). Both New York DST folds, an ordinary offset, a naive timestamp,
+  and a conflicting instant in the repeated local hour were exercised. Numeric
+  cases include negative underflow, zero, positive rounding, range, NaN, and infinity.
+- **Streaming suite:** 39 passed, 0 failed, 0 skipped.
+- **Repository-wide with Spark, PostgreSQL, ML dependencies, and streaming:**
+  155 passed, 0 failed, 2 skipped, 12 deselected. The skips were the native Airflow
+  import and unavailable instructor inputs. The deselected cases fit models.
+  The ML-only subset had 36 passes, 0 failures, 0 skips, and the same 12
+  deselections. No model fitting or historical ingestion was run.
+- **Isolated Airflow 3.2.2 with Python 3.12:** 21 passed, 0 failed, 0 skipped,
+  with one AnyIO pytest deprecation warning.
+- **Local equivalent of the GitHub foundation Python environment:**
+  `uv run --isolated --locked --group streaming python -m pytest -q` yielded 109
+  passes, 0 failures, and 13 skips. The skips were optional ML, Airflow, instructor
+  data, Spark, and PostgreSQL. All streaming tests ran. GitHub Actions now
+  installs the streaming group and validates the streaming overlay. GitHub-hosted
+  execution remains unverified. Windows development dependencies include
+  IANA timezone data for the DST tests.
+- **Manual Kafka/PostgreSQL smoke:** An isolated Compose project used Kafka
+  3.9.1 and PostgreSQL 16.6 with `America/New_York` session time. The producer
+  rejected `-1e-400`. Four valid broker records included a UTC event, its equivalent
+  offset replay, a conflicting instant in the other DST fold, and a following
+  event. The first two advanced the committed offset to 2 and stored one row.
+  Two consumer attempts stopped at offset 2 with a conflict. The offset and row
+  remained unchanged and the following event stayed unprocessed. The test used
+  the repository bootstrap SQL via psql stdin and separate volumes.
+- **Static checks:** Repository-wide Ruff and Black, Git whitespace checks, and
+  Compose config validation for base, batch, dbt, ML, streaming, and Airflow passed.
+
+Live Kafka/PostgreSQL and dbt smoke tests remain manual. The remediation smoke
+did not rebuild Gold. Broker restart with a retained volume, retention expiry,
+production TLS/authentication, and sustained Windows/WSL performance remain
+unverified.

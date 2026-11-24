@@ -250,3 +250,37 @@ and [average precision](https://scikit-learn.org/stable/modules/generated/sklear
   before each job and the existing container caps remain in force. There is no
   whole-stack memory guarantee or cross-workflow transaction across Spark, dbt
   and ML. Gold may have been built before a later validation failure.
+
+## Phase 6 Kafka streaming foundation
+
+- Reuse `raw.live_events`, its `event_id` primary key, and its customer foreign
+  key. Streaming inserts into this relation and relies on the existing customer
+  dimension for referential integrity. Batch retains its customer/day grain,
+  transactional publication, and rejection of conflicting input. Gold's dbt
+  sources continue to be the historical customer and customer-day relations.
+- The live JSON contract follows the live table. The producer keys messages by
+  stable event ID, normalizes explicit timestamps to UTC, and derives the two
+  flags. Historical events carry a date and two independent flags. A conversion
+  rule that assigns live timestamps/types to those rows remains unresolved.
+- Consume serially in broker offset order. Accept older timestamps as supplied.
+  Event-time ordering, watermarks, lateness thresholds, and any reconciliation
+  of live data into Gold require a separate contract.
+- PostgreSQL commits the record before the client synchronously commits the
+  individual Kafka offset. The primary key arbitrates concurrent inserts.
+  A separate READ COMMITTED query checks the stored values if the insert lost the
+  conflict. Both timestamps must be timezone-aware and are compared in UTC.
+  This preserves identity across PostgreSQL session time zones and distinguishes
+  the two instants in a repeated local hour. Measures are validated before
+  lossy conversion and compared using their stored double-precision values.
+  Equivalent typed rows converge on one event. Different payloads at
+  the same ID require operator review. Kafka and PostgreSQL have
+  independent commits, so a crash or ambiguous acknowledgement can cause replay.
+- The consumer fails closed on poison and terminal failures. Its position
+  identifies the record for operator recovery. A manual skip sacrifices that
+  record's delivery. PostgreSQL retries are bounded and connections are recreated,
+  including after a potentially ambiguous PostgreSQL commit.
+- The opt-in KRaft broker is loopback-published with replication factor one.
+  Explicit topic setup preserves existing topics and their settings. Kafka
+  retention and offset expiry constrain recovery. Persisted live rows have no
+  automatic expiry. Throughput requirements, durable quarantine, production
+  TLS/authentication, and cross-system reconciliation remain future decisions.

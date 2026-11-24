@@ -1,10 +1,11 @@
 # Telecom Customer Churn Hybrid Data & ML Platform
 
-Route Academy LLMOps Assignment 05 V2. **Phases 1–5:** repository foundation,
+Route Academy LLMOps Assignment 05 V2. **Phases 1–6:** repository foundation,
 dataset validation, unchanged Bronze, real PySpark customer-day Silver Parquet,
 atomic PostgreSQL raw ingestion, historical dbt Gold features, and a fitted
-churn training/inference pipeline, and local Airflow orchestration. Streaming,
-the worker, and API/UI remain future phases. Actual verification results are recorded in docs/validation.md.
+churn training/inference pipeline, local Airflow orchestration, and opt-in Kafka
+ingestion. The hybrid worker, Spark Structured Streaming, and API/UI remain
+future work. See [validation results](docs/validation.md).
 
 ## Inputs and layout
 
@@ -152,8 +153,8 @@ See [validation results](docs/validation.md) for commands actually run and remai
 limits. CI is prepared locally and has not run on GitHub. Git hooks are provided
 but not installed automatically; run `uv run --locked pre-commit install` when desired.
 
-Next: separate training/batch DAG orchestration; real Kafka + Spark Structured Streaming; hybrid worker; API/UI;
-end-to-end evidence. Phase 1 does not claim these later assignment requirements pass.
+Later work includes Spark Structured Streaming, the hybrid worker, API/UI,
+and end-to-end evidence.
 
 ### Monitored integration runner (Windows host)
 
@@ -443,3 +444,112 @@ limit. The failure is logged when the task process can report it.
 
 See [validation results](docs/validation.md#phase-5-validation)
 for the isolated Airflow and Docker smoke test and remaining limits.
+
+## Phase 6 | Local Kafka ingestion
+
+The host-side producer validates a bounded JSON Lines file and publishes one
+event at a time. The host-side consumer validates each record and commits its
+Kafka offset after PostgreSQL commits the corresponding `raw.live_events` write.
+The customer must already exist in `raw.customers`. Batch continues to own
+`raw.customers` and `raw.daily_activity`, and dbt builds Gold from those
+historical tables.
+
+| JSON field | Live contract |
+| --- | --- |
+| `event_id` | Stable, case-sensitive string, 1–128 characters. Use the same ID for retries and replay. The Kafka key is its UTF-8 encoding. |
+| `customer_id` | Positive integer in the PostgreSQL bigint range, with an existing customer row. |
+| `event_type` | `usage`, `support`, or `late_payment`. |
+| `usage_minutes`, `data_gb` | Finite JSON numbers between 0 and 1e300, inclusive. |
+| `created_at` | ISO 8601 timestamp with seconds and an explicit offset or `Z`, optionally with 1–6 fractional digits. Normalized to UTC. |
+| `support_call`, `late_payment` | Optional integer flags derived from `event_type`. Supplied flags must match. |
+
+Values are UTF-8 JSON objects of at most 4 KiB. Unknown and duplicate fields
+are rejected. Measures are checked as exact integers or decimals before conversion
+to PostgreSQL double precision. Negative values are rejected even if their
+floating-point representation would round to zero. Accepted values can round to
+double precision, including sufficiently small positive values rounding to zero.
+Historical CSVs contain date-only `activity_date` and separate
+flags. This producer takes live JSON Lines and requires a real event timestamp.
+
+From Linux/WSL, prepare `.env` using `.env.example` and an existing or local
+PostgreSQL password. Export the settings for the Python commands. Keep
+`KAFKA_BOOTSTRAP_SERVERS` aligned with `KAFKA_PORT` when overriding the port.
+Use only trusted local development environments with this plaintext broker.
+
+```bash
+set -a
+. ./.env
+set +a
+
+uv sync --locked --group streaming
+docker compose -f docker-compose.yml -f docker-compose.streaming.yml --profile streaming up -d --wait postgres kafka
+docker compose -f docker-compose.yml -f docker-compose.streaming.yml --profile streaming run --rm kafka-topics
+```
+
+For a synthetic run, choose an isolated Compose project by adding
+`-p telco-phase6-demo` to the Compose commands, and pick unused host ports
+before starting it. Seed customer 1 in the isolated PostgreSQL database.
+
+```bash
+docker compose -p telco-phase6-demo exec -T postgres \
+  psql -U "${POSTGRES_USER:-telco}" -d "${POSTGRES_DB:-telco}" -v ON_ERROR_STOP=1 \
+  -c "INSERT INTO raw.customers VALUES (1, 35, 'Cairo', 'Basic', 'Monthly', 12, 200, 1, 0) ON CONFLICT DO NOTHING"
+```
+
+Put one line like this in `runtime/live-events.jsonl`.
+
+```json
+{"event_id":"demo-001","customer_id":1,"event_type":"usage","usage_minutes":3.5,"data_gb":0.2,"created_at":"2026-11-09T12:00:00Z"}
+```
+
+```bash
+uv run --locked --group streaming python -m kafka_demo produce runtime/live-events.jsonl --max-events 1
+uv run --locked --group streaming python -m kafka_demo consume --from-earliest --max-events 1 --idle-timeout 15
+```
+
+A fresh consumer group requires an explicit bounded `--from-earliest` run to
+start at the oldest retained record. For subsequent runs, omit that flag to
+resume from the group's committed offset and fail if it is missing or out of
+range. An idle timeout can exit successfully with zero acknowledgements, so
+check the reported count. For an intentional replay, choose a separate
+`KAFKA_GROUP_ID` and an explicit limit. `--from-earliest` applies only when
+Kafka has no usable group offset. Stop the consumer with Ctrl+C and stop the
+broker with the same Compose file and profile options using `stop kafka`.
+The named volumes persist across stops.
+
+Delivery is **at least once** within Kafka retention and the lifetime of the
+local broker data. Identical IDs with identical normalized values are
+acknowledged as duplicates. Timezone-aware timestamps are compared as UTC
+instants, including during a daylight-saving overlap. Persisted measures are
+compared as PostgreSQL double-precision values. Using an existing ID with different values stops
+processing. Transient PostgreSQL failures get up to three attempts, with 250 ms
+and 500 ms backoffs and fresh connections. A failed or uncertain Kafka commit
+ends the run. On restart PostgreSQL safely absorbs any replay of the durable row.
+SIGINT and SIGTERM stop new work and allow the in-flight durable write to be
+acknowledged.
+
+A malformed record, key mismatch, conflicting ID, or permanent database error
+halts the consumer at the reported topic, partition, and offset. This blocks later
+records in the partition and preserves the group position. Fix recoverable data
+dependencies, such as a missing customer, and restart the same group. For
+unrecoverable input, investigate and retain the record for audit. If an operator
+chooses to bypass it, stop the group, verify its position, and explicitly advance
+only the affected partition to the next offset. The bypass drops that record
+from this group's ingestion. There is no automatic skip or dead-letter topic.
+
+The optional Kafka 3.9.1 KRaft broker uses a 256 MiB JVM heap, a 768 MiB
+container limit and one CPU. The topic initializer is one-shot with a 256 MiB
+container limit, and the existing PostgreSQL limit is 384 MiB. The development
+topic has one partition, replication factor one, and seven-day / 64 MiB
+per-partition retention targets. Retention operates at segment boundaries. Each
+producer run sends at most 1,000 records and waits for each broker acknowledgement.
+If a later line fails, previously acknowledged lines remain in Kafka.
+Consumer fetch and prefetch sizes are limited, and the consumer handles one
+record and one database transaction at a time. Run the streaming profile
+separately from resource-heavy Spark or ML jobs on the 8 GB host.
+
+GitHub Actions installs the locked streaming group for Python unit tests,
+runs repository-wide Ruff and Black, and validates base and streaming Compose
+configuration. Airflow retains a separate Python environment. Live
+Kafka/PostgreSQL and dbt isolation checks are manual, using synthetic inputs
+and an isolated Compose project. See [validation results](docs/validation.md).

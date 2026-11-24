@@ -11,14 +11,16 @@ jobs:
         with:
           version: "0.13.7"
           python-version: "3.11.18"
-      - run: uv sync --locked
-      - run: uv run --locked python -m pytest
-      - run: uv run --locked python -m ruff check .
-      - run: uv run --locked python -m black --check .
+      - run: uv sync --locked --group streaming
+      - run: uv run --locked --group streaming python -m pytest
+      - run: uv run --locked --group streaming python -m ruff check .
+      - run: uv run --locked --group streaming python -m black --check .
       - name: Validate Compose without starting services
         env:
           POSTGRES_PASSWORD: ci-validation-only
-        run: docker compose config --quiet
+        run: |
+          docker compose config --quiet
+          docker compose -f docker-compose.yml -f docker-compose.streaming.yml --profile streaming config --quiet
 
   airflow:
     runs-on: ubuntu-latest
