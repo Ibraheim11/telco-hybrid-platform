@@ -357,3 +357,50 @@ from the Phase 7A workspace. The temporal rules below are repository decisions.
   unchanged inputs has the same values and a fresh scoring timestamp. Equal
   or newer stored timestamps, database exceptions, and feature/model failures
   abort the full batch. The only warehouse write is to `serving.predictions`.
+
+## Phase 7B FastAPI serving
+
+- Keep `ModelService`, `ml.artifacts.resolve`, `validate_features` and shared
+  feature order as the production contracts. HTTP models reject extra fields and
+  coercion of strings/bools; integral floats remain accepted under ML's numeric
+  contract. Convert numeric overflow to a validation error. Validation responses
+  omit raw inputs and exception contexts, including non-JSON NaN/Infinity values.
+- Promote the existing pinned inference libraries to explicit runtime dependencies
+  while retaining the ML group, and add FastAPI/Pydantic/Uvicorn to runtime and
+  HTTPX to dev. Foundation/Airflow workflow definitions remain unchanged. The
+  isolated Airflow environment retains its own constrained dependencies.
+- Lazily load the trusted atomic active bundle. A per-process lock serializes
+  cache resolution and reload, and every use verifies manifest/file integrity.
+  Reuse an unchanged service; load changed manifests through the same compatible
+  bundle verifier. Failed resolution/reload returns 503 without stale fallback.
+  Loading does not fit, train or change files. Trusted local publication and
+  immutability remain prerequisites; checksums are not signatures.
+- `/health` reports aggregate readiness of model and stored-prediction reads,
+  including a SELECT against the actual required columns. A zero-row limit avoids
+  reading customer rows. Probe both dependencies independently, with generic status
+  labels and 503 on failure. `/predict` can still operate when PostgreSQL is down;
+  stored reads can operate with no model. No separate liveness endpoint is added.
+- `/predict` only returns the existing prediction/probability/risk result; it does
+  not write PostgreSQL. The original assignment materials are absent. Repository
+  notes and the worker's existing storage ownership provide no requirement for an
+  API write, so preserve that separation.
+- Stored reads select only the five required fields, default to 20 rows, cap at
+  100, order by timestamp descending then unique customer ID ascending, and bind
+  the limit as a SQL parameter. A read-only connection and bounded statement/lock
+  waits enforce storage isolation. Aware timestamp response validation refuses
+  malformed rows. Database settings reuse existing environment/password rules.
+- Deployment is local loopback only, using the explicit README launch command.
+  No service, public interface, authentication scheme or Streamlit work is added.
+  Broad exception boundaries at serving dependencies deliberately return generic
+  503 responses for corrupt trusted bundles, invalid outputs and database faults;
+  programming errors there require local diagnosis. There is no automatic retry.
+
+- Concurrency correction: use one module-level process-wide inference lock across
+  all API app caches and model generations. Resolve the model and release its
+  cache lock before acquiring the inference lock, so these locks never nest.
+  Hold inference exclusion around the complete `ModelService.predict` operation,
+  including native threadpool context entry, restoration and exception unwinding.
+  Health and stored reads do not acquire it. Synchronous requests within one
+  Uvicorn worker can overlap, so worker count alone does not prevent the race.
+  Keep `ModelService` unchanged; other in-process users of that service must not
+  run concurrent native-limit contexts independently of the API's lock.

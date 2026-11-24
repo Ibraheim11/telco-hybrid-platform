@@ -3,11 +3,21 @@ name = "telco-hybrid-platform"
 version = "0.1.0"
 description = "Route Academy Assignment 05 - repository foundation"
 requires-python = ">=3.11,<3.12"
-dependencies = ["psycopg[binary]>=3.2,<4"]
+dependencies = [
+  "psycopg[binary]>=3.2,<4",
+  "fastapi>=0.115,<1",
+  "pydantic>=2.10,<3",
+  "uvicorn>=0.34,<1",
+  "joblib==1.5.2",
+  "pandas==2.3.3",
+  "scikit-learn==1.7.2",
+  "threadpoolctl==3.6.0",
+]
 
 [dependency-groups]
 batch = ["pyspark==3.5.3"]
 dev = [
+  "httpx>=0.28,<1",
   "pytest>=8.3,<10",
   "PyYAML>=6,<7",
   "ruff>=0.9,<1",

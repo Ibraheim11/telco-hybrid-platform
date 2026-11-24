@@ -724,3 +724,216 @@ The stored prediction schema has a timestamp and model version but no input
 snapshot or event watermark, so detailed replay requires separately preserved
 source state. The worker refuses a Gold snapshot outside the current window
 and detects content drift through the checked profile and aggregates.
+
+## Phase 7B FastAPI serving — 2026-11-24
+
+Baseline: `975ce06b9c64bb76e714771690d06d25a616f984`, fetched from
+`fix/phase7a-foundation-ml-deps` and verified equal to the requested SHA.
+Implementation worktree: `/workspace/phase7b-fastapi`, local branch
+`feature/phase7b-fastapi`. Existing `/workspace/telco-hybrid-platform` on `work`
+was preserved. No commits, staging, pushes or PRs were performed.
+
+Environment: Linux, CPython 3.11.18, uv 0.13.9, locked FastAPI 0.165.0,
+Pydantic 2.14.4, Uvicorn 0.54.0, scikit-learn 1.7.2. The workflow's uv 0.13.7
+was not executed here; the existing lock format is preserved. The isolated
+Airflow run used Python 3.12.14, Airflow 3.2.2 and its published 3.12 constraints.
+Foundation and Airflow workflow files remain unchanged; hosted CI was not run.
+
+Commands (this sandbox used writable uv locations via
+`UV_CACHE_DIR=/tmp/phase7b-uv-cache` and
+`UV_PYTHON_INSTALL_DIR=/tmp/phase7b-python`):
+
+```bash
+uv lock
+uv sync --locked --python 3.11.18 --group streaming --group ml
+uv run --locked --group streaming --group ml python -m pytest -q
+uv run --locked --group streaming --group ml python -m pytest -q \
+  tests/test_ml.py tests/test_streaming.py tests/test_spark_streaming.py tests/test_spark_batch.py
+uv run --locked --group streaming --group ml python -m ruff check .
+uv run --locked --group streaming --group ml python -m black --check .
+git diff --check
+```
+
+Final test results below are overlapping runs, not additive totals:
+
+| Check | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| Full locked Foundation-equivalent suite | 243 | 0 | 15 |
+| API suite, real disposable PostgreSQL enabled | 65 | 0 | 0 |
+| ML + Kafka + Spark contract suites, without Spark services | 101 | 0 | 7 |
+| Hybrid worker, real disposable PostgreSQL enabled | 9 | 0 | 0 |
+| Raw ingestion, real disposable PostgreSQL enabled | 4 | 0 | 0 |
+| Isolated constrained Airflow suite | 21 | 0 | 0 |
+| Real loopback Uvicorn HTTP endpoint smoke assertions | 3 | 0 | 0 |
+| Compose configurations | 6 | 0 | 0 |
+
+The full run's 15 skips were one native Airflow import, one opt-in API database
+scenario, four raw ingestion database scenarios, one hybrid-worker database
+scenario, six real Spark tests, one Kafka→Spark→PostgreSQL integration scenario,
+and the unavailable instructor inputs. The database and native Airflow cases
+were then exercised in the separate runs above. Real Spark execution and the
+full streaming service chain were not run: Java/PySpark and a disposable Kafka
+stack were not installed/started for this serving phase. All service-free Kafka
+and Spark contract cases ran. The existing ML suite fits small synthetic fixtures
+in temporary directories; no supplied data, production training or active project
+artifacts were used.
+
+API coverage includes all twelve missing fields and forbidden metadata/extra
+fields, strict numeric types, numeric overflow, non-finite/negative/fractional
+values, categorical domains, integral float compatibility, feature order,
+OpenAPI's exact 12-field contract, artifact prediction threshold at 0.6 and both
+risk boundaries. Serialized inference fixtures fail if fitted. Cache reuse,
+version reload, corrupt current artifacts after caching, missing/checksum-invalid
+bundles, incompatible sklearn/features/threshold, model-independent stored reads,
+independent health dependencies, bounded limits, empty reads, aware timestamps,
+malformed JSON and safe database errors are covered. Prediction requests never
+open a database connection in the boundary tests. Stored-read tests assert
+parameter binding and read-only connection settings.
+
+Real PostgreSQL used the repository's exact 16.6 Bookworm image digest
+`sha256:557fea37a744d5f4c8faab304b0a90858b53ab119735a88c131fd19dab802f36`.
+A dedicated `phase7b-api-validation` container exposed only
+`127.0.0.1:55437`, with a 384 MiB memory/swap cap, 0.5 CPU, 128 PID limit
+and 128 MiB tmpfs storage. Its fresh databases were initialized with
+`infra/init.sql`; the API scenario seeded three synthetic rows with tied timestamps.
+The real SELECT returned customer IDs 1 then 2 under limit 2, serialized aware
+UTC timestamps and returned an empty array before seeding. All prediction rows
+matched before/after API health, stored reads and inference. Hybrid integration
+used a separate fresh `scoring_validation` database. Existing user databases,
+containers and volumes were not used. The fixture container was stopped and removed.
+
+With explicit fixture database environment variables exported, the integration
+commands were:
+
+```bash
+TELCO_TEST_API_POSTGRES=1 uv run --locked --group streaming --group ml \
+  python -m pytest -q tests/test_api.py
+# Switch POSTGRES_DB to a fresh empty disposable database for the worker test.
+TELCO_TEST_SCORING_POSTGRES=1 uv run --locked --group streaming --group ml \
+  python -m pytest -q tests/test_scoring_worker.py
+# Switch back to the initialized fixture database for raw regression tests.
+TELCO_TEST_POSTGRES=1 uv run --locked --group streaming --group ml \
+  python -m pytest -q tests/test_raw_ingestion.py
+uv venv --python 3.12 /tmp/phase7b-airflow
+uv pip install --python /tmp/phase7b-airflow/bin/python \
+  -r requirements-airflow.txt pytest \
+  --constraint https://raw.githubusercontent.com/apache/airflow/constraints-3.2.2/constraints-3.12.txt
+AIRFLOW_HOME=/tmp/phase7b-airflow-home /tmp/phase7b-airflow/bin/python \
+  -m pytest -q tests/test_airflow_orchestration.py
+```
+
+The HTTP smoke created a temporary serialized inference fixture, started
+`python -m uvicorn app.main:app --host 127.0.0.1 --port 58007`, and made real
+HTTP requests. Health returned 200/ready with both dependencies, prediction
+returned `1 / 0.7 / High`, and recent returned the two deterministically ordered
+stored rows. Uvicorn exited cleanly and the temporary artifact directory was
+removed. An initial smoke harness attempt failed to import the project because
+its script lived in `/tmp`; setting the project PYTHONPATH fixed the harness.
+No application code change was needed for that failure.
+
+Ruff, Black (47 Python files) and Git whitespace checks passed. Compose config
+validation passed for base, batch, dbt, ML, streaming and Airflow with validation-only
+password environment values and no service startup. One Starlette warning says
+HTTPX TestClient support is deprecated in favor of HTTPX2; existing HTTPX tests
+pass. Isolated Airflow emitted one AnyIO pytest deprecation warning. Neither
+warning was suppressed. Initial uv setup needed writable cache paths because
+this sandbox's default home cache is read only.
+
+**Readiness: WARN for production evidence; local implementation checks PASS.**
+The original verified fitted bundle, PDF/ZIP and supplied datasets are absent.
+No claim is made about that bundle's real-model compatibility, calibration,
+accuracy, peak memory, throughput or complete batch→stream→worker→API flow.
+Only trusted locally published fixtures were deserialized. Readiness hashes all
+three bundle files on every probe and loads changed bundles; local file I/O has
+no hard deadline. Database operations have bounded waits. No authentication,
+TLS or rate limits exist, so retain loopback binding and restrict local access.
+Use environment secrets and a SELECT-only database role. Review these changes
+before committing; production artifact and end-to-end checks remain required
+before treating this as a verified deployment.
+
+### Phase 7B concurrency correction — 2026-11-24
+
+The read-only audit confirmed that overlapping `ModelService.predict` calls can
+nest native `threadpool_limits` contexts across threads and restore shared BLAS
+limits in the wrong order. A single Uvicorn worker still executes synchronous
+endpoints concurrently. The audit's controlled reproduction returned correct
+fixture predictions but changed BLAS settings from 2 to 1 after both requests,
+and restored 2 while the second prediction was still active.
+
+The correction adds a module-level `INFERENCE_LOCK` in `app/main.py`, shared by
+all API app instances, caches and artifact generations in that process. Cache
+resolution completes and releases its own lock first. The inference lock spans
+the entire existing `ModelService.predict` operation, including native context
+entry, exit and exception unwinding. The cache and inference locks never nest.
+Health and database reads do not acquire the inference lock. ModelService,
+artifact safeguards, validation, thresholds, output schemas and storage behavior
+are unchanged. Existing eight-file Phase 7B worktree changes were preserved;
+no replacement worktree, staging or commit was performed.
+
+Six deterministic regression cases issue two concurrent TestClient requests
+using serialized inference fixtures. They cover an unchanged cache, publication
+of a new generation during old-model inference, and a separate app/cache using
+the new generation; each runs with both a successful and failing first request.
+Events establish that the first prediction is held while the second reaches lock
+acquisition. All event waits, lock acquisitions and thread joins in the test have
+ten-second bounds, with no sleeps. The test instruments a real threading.Lock
+for acquisition/ownership observations; it does not simulate exclusion.
+
+These are **actual native-threadpool tests**, not only simulated-lock assertions:
+they retain the real `ModelService` and real `threadpool_limits` context, set real
+BLAS limits to 2 in an outer context, observe 1 during inference, and verify 2
+after both requests. Each prediction also verifies all discovered native pool
+settings in its executing thread match their values before context entry after
+context exit, including exception unwinding. Context events must occur in the
+order enter/exit/enter/exit while the calling thread owns the inference lock.
+The outer native context restores pre-test limits. Tests fail rather than skip
+if the environment has no native BLAS pool available.
+
+The tests verify both response values, safe 503 on the controlled exception,
+subsequent request success (no leaked lock), old/new generation probabilities,
+and unchanged artifact bytes/mtime after test-only publication. Training,
+Pipeline fitting, artifact publication and storage access are forbidden during
+inference. Explicit fixture publication is test setup, never an inference action.
+The fixture remains synthetic; the original verified trained model is absent.
+
+Executed using CPython 3.11.18 and the existing unchanged lockfile:
+
+```bash
+uv run --locked --group streaming --group ml python -m pytest -q \
+  tests/test_api.py -k concurrent_native
+uv run --locked --group streaming --group ml python -m pytest -q \
+  tests/test_api.py tests/test_ml.py tests/test_scoring_worker.py
+uv run --locked --group streaming --group ml python -m pytest -q
+.venv/bin/python -m ruff check --no-cache .
+.venv/bin/python -m black --check --no-cache .
+git diff --check
+```
+
+Sandbox uv calls set `UV_CACHE_DIR=/tmp/phase7b-uv-cache` and
+`UV_PYTHON_INSTALL_DIR=/tmp/phase7b-python`, as in the original implementation.
+
+| Correction verification | Passed | Failed | Skipped | Deselected |
+| --- | ---: | ---: | ---: | ---: |
+| New concurrent native regressions | 6 | 0 | 0 | 65 |
+| Focused API + ModelService/ML + hybrid worker | 126 | 0 | 2 | 0 |
+| Full locked Foundation-equivalent suite | 249 | 0 | 15 | 0 |
+
+Runs overlap; counts must not be added. Focused skips were the opt-in API and
+hybrid PostgreSQL integration scenarios. The full suite skipped native Airflow
+(1), instructor inputs (1), PostgreSQL opt-in scenarios (6), real Spark tests (6),
+and the live Kafka/Spark/PostgreSQL scenario (1). No disposable PostgreSQL service
+was running (`docker ps` was empty); no database infrastructure was started for
+this correction. Existing small synthetic ML fitting tests ran in the requested
+full suite; production training, original datasets and sustained workloads did
+not run. One pre-existing Starlette HTTPX TestClient deprecation warning remains.
+Ruff, Black (47 Python files) and Git whitespace checks passed.
+
+**Concurrency correction: PASS; locally ready for review before commit.**
+Prediction throughput is intentionally serialized per process. Waiting predictions
+have no separate queue bound or lock-acquisition deadline. A hung native inference
+can delay subsequent predictions; health and stored reads remain outside that
+lock, though they still use the shared application worker pool. Additional
+processes have separate model copies and locks. This API lock does not protect
+unrelated direct ModelService callers or other native-limit changes in the same
+process; keep the worker/CLI workloads in their existing separate processes.
+Real-model compatibility and complete end-to-end evidence remain unverified.

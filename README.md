@@ -1,11 +1,11 @@
 # Telecom Customer Churn Hybrid Data & ML Platform
 
-Route Academy LLMOps Assignment 05 V2. **Phases 1–7A:** repository foundation,
+Route Academy LLMOps Assignment 05 V2. **Phases 1–7B:** repository foundation,
 dataset validation, unchanged Bronze, real PySpark customer-day Silver Parquet,
 atomic PostgreSQL raw ingestion, historical dbt Gold features, and a fitted
 churn training/inference pipeline, local Airflow orchestration, Kafka ingestion
-with Spark Structured Streaming, and manual hybrid scoring. The API and UI
-remain future work. See [validation results](docs/validation.md).
+with Spark Structured Streaming, manual hybrid scoring, and FastAPI serving.
+The UI remains future work. See [validation results](docs/validation.md).
 
 ## Inputs and layout
 
@@ -153,8 +153,7 @@ See [validation results](docs/validation.md) for commands actually run and remai
 limits. CI is prepared locally and has not run on GitHub. Git hooks are provided
 but not installed automatically; run `uv run --locked pre-commit install` when desired.
 
-Later work includes Spark Structured Streaming, the hybrid worker, API/UI,
-and end-to-end evidence.
+Later work includes the UI and end-to-end evidence.
 
 ### Monitored integration runner (Windows host)
 
@@ -672,3 +671,98 @@ prints the batch's model version, Gold snapshot, timestamp, and customer count.
 Any requested customer or input failure rolls back the batch. A concurrent
 worker returns a retryable busy message. Runs are manual and finish after one
 batch. See [verification and limits](docs/validation.md#phase-7a-hybrid-scoring-validation).
+
+## Phase 7B FastAPI serving
+
+Use Python 3.11.18. Runtime dependencies explicitly include FastAPI, Pydantic 2,
+Uvicorn, psycopg and the existing pinned ML inference libraries. The optional
+`ml` and `streaming` groups remain available; Foundation CI's existing locked
+command installs all API test dependencies through the default dev group.
+
+```bash
+uv sync --locked --python 3.11.18 --group ml --group streaming
+# Export POSTGRES_HOST, POSTGRES_PORT, POSTGRES_DB, POSTGRES_USER and
+# POSTGRES_PASSWORD for your initialized local database. Python does not load .env.
+# Optional: export MODEL_ARTIFACT_DIR=/absolute/path/to/trusted/artifacts
+uv run --locked python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Uvicorn also defaults to loopback. Keep this explicit binding; there is no API
+Compose service or public port mapping. This local assignment API has no
+authentication, TLS, rate limiting or production admission controls. Do not expose
+it publicly. Use a database role with only schema USAGE and table SELECT for the
+API. The database connection additionally enforces read-only transactions,
+three-second connection/statement timeouts and a one-second lock timeout.
+Credentials belong in environment variables and must never be committed.
+
+The trusted artifact directory must contain the existing publisher's `current.json`,
+immutable `runs/run-*/completed.json`, model, metrics and feature-selection files
+with matching SHA-256 digests. The fitted bundle must satisfy `ModelService`'s
+feature/class/version/threshold contract, including scikit-learn 1.7.2. Never use
+an untrusted joblib/pickle file: checksums detect corruption, not malicious authors.
+The API starts even with unavailable dependencies and returns safe 503 responses.
+It never trains or publishes artifacts. It checks active bundle integrity on each
+prediction and health check, reuses the loaded service for an unchanged manifest,
+and reloads on publication. A broken new publication fails closed without serving
+the cached old model. Each in-flight request pins the service it resolved.
+
+- `GET /health`: readiness, not merely process liveness. Returns HTTP 200 with
+  `{"status":"ready","model":"ready","database":"ready"}` only after verified
+  model loading and a bounded SELECT of the required prediction columns. Otherwise
+  returns HTTP 503 with `status: "unavailable"` and each dependency's status.
+  It needs access to `serving.predictions` initialized by `infra/init.sql`, even
+  when the table is empty. It does not require Gold, Kafka, Spark or Airflow.
+- `POST /predict`: requires exactly the 12 fields below. Unknown fields (including
+  customer ID, snapshot and label), missing fields, strings for numbers, booleans,
+  nulls, non-finite numbers, negatives, fractional count values and unknown
+  categories return HTTP 422. Integral floats such as `35.0` are accepted, matching
+  the shared ML validator. Numeric domain bounds and categories come from that
+  validator; no new demographic or training-data bounds are imposed. Inference
+  restores shared feature order and numeric representation. Prediction uses the
+  artifact threshold; risk uses Low <0.30, Medium <0.70, High otherwise.
+  Unavailable/incompatible artifacts or inference failures return HTTP 503 with
+  `{"detail":"Model inference unavailable"}`. This endpoint needs no database
+  and never stores predictions; the hybrid worker owns stored updates.
+- `GET /predictions/recent?limit=20`: returns a JSON array of at most `limit`
+  stored rows, newest `updated_at` first, then `customer_id` ascending for ties.
+  Limit must be 1–100 (default 20), otherwise HTTP 422. An empty table returns `[]`.
+  SQL is parameterized and read only. Timestamps are timezone aware. Database
+  errors return HTTP 503 with `{"detail":"Prediction storage unavailable"}`.
+  This endpoint needs no model and never scores customers. Each call observes
+  the current table; no cross-call snapshot/pagination guarantee is provided.
+
+```bash
+curl -sS http://127.0.0.1:8000/health
+curl -sS http://127.0.0.1:8000/predict \
+  -H 'Content-Type: application/json' \
+  -d '{"region":"Cairo","plan_type":"Basic","contract_type":"Monthly","age":35,"tenure_months":12,"monthly_fee":200,"autopay":1,"avg_daily_minutes":10,"avg_daily_data_gb":2,"support_calls_30d":2,"late_payments_30d":0,"days_since_last_activity":1}'
+curl -sS 'http://127.0.0.1:8000/predictions/recent?limit=2'
+uv run --locked --group ml --group streaming python -m pytest -q tests/test_api.py
+```
+
+Illustrative prediction response (the synthetic inference fixture returns 0.7;
+this is not a measured production-model result):
+
+```json
+{"prediction":1,"churn_probability":0.7,"risk_level":"High"}
+```
+
+Illustrative stored row array:
+
+```json
+[{"customer_id":1,"churn_probability":0.7,"risk_level":"High","model_version":"stored-v1","updated_at":"2026-01-01T00:00:00Z"}]
+```
+
+Interactive OpenAPI docs are local at `http://127.0.0.1:8000/docs`. Health checks
+hash the trusted bundle's three files and query PostgreSQL; avoid high-frequency
+polling. File hashing and local deserialization have no hard request deadline.
+Use one Uvicorn worker locally; additional workers each retain their own model.
+Prediction calls serialize per process across app caches and model generations so
+native thread limits restore safely, including on inference failure. Cache lookup
+finishes before the inference lock is acquired; health and database reads do not
+acquire that lock. Concurrent predictions queue without a separate lock-wait
+timeout; this local runtime favors bounded native parallelism over throughput.
+The original verified fitted artifact, instructor PDF and supplied datasets were
+absent during Phase 7B. Synthetic fixtures verify the serving contracts, not
+production bundle compatibility, calibration, performance or full end-to-end flow.
+See the Phase 7B section of [validation](docs/validation.md) for evidence.
