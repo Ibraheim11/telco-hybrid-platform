@@ -1,3 +1,5 @@
 *
 !pyproject.toml
 !uv.lock
+!spark/
+!spark/ivysettings.xml

@@ -284,3 +284,25 @@ and [average precision](https://scikit-learn.org/stable/modules/generated/sklear
   retention and offset expiry constrain recovery. Persisted live rows have no
   automatic expiry. Throughput requirements, durable quarantine, production
   TLS/authentication, and cross-system reconciliation remain future decisions.
+
+## Phase 6.5 Spark Structured Streaming
+
+- Use Spark's Kafka source with the connector matched to PySpark 3.5.3 and
+  Scala 2.12. Run on OpenJDK 17 with one local Spark execution thread. Use the
+  assignment topic `telco.activity.raw` and retain the Python Kafka diagnostic.
+- Use the Kafka binary columns in `foreachBatch` to reuse exact decimal,
+  UTF-8, JSON-field and timezone validation. Stream rows to the driver one
+  partition at a time. Begin one READ COMMITTED PostgreSQL transaction per
+  micro-batch, with synchronous commit and the existing lock/statement timeouts.
+  The shared insert and compare code uses PostgreSQL's primary key to resolve
+  races and compares canonical timestamps and stored double-precision values.
+- Fail the whole micro-batch on a poison record, conflict or database failure.
+  The Spark checkpoint can hold planned offsets for a failed batch. Only a
+  successful sink callback permits the Spark batch commit marker. A crash
+  between the PostgreSQL and Spark commits permits replay. There is no
+  exactly-once guarantee across both systems or across independent data loss.
+- Keep the streaming volume separate from historical output and state. Use a
+  single query per checkpoint and cap resources through the opt-in Compose
+  profile. Use AvailableNow for bounded runs and enable periodic processing
+  only with `--follow`. The sink writes to `raw.live_events` and depends on
+  its customer foreign key. Gold remains downstream of historical raw.

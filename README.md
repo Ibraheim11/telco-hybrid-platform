@@ -553,3 +553,91 @@ runs repository-wide Ruff and Black, and validates base and streaming Compose
 configuration. Airflow retains a separate Python environment. Live
 Kafka/PostgreSQL and dbt isolation checks are manual, using synthetic inputs
 and an isolated Compose project. See [validation results](docs/validation.md).
+
+## Phase 6.5 | Spark Structured Streaming
+
+Assignment 05 V2's live path is Kafka `telco.activity.raw` → Spark Structured
+Streaming → PostgreSQL `raw.live_events`. Spark reads Kafka offsets and calls a
+Python `foreachBatch` sink. The sink validates the binary key and JSON with the
+live contract above, derives the two flags and commits the micro-batch in one
+PostgreSQL transaction. Use the Phase 6 producer to publish to the assignment
+topic. The Phase 6 Python consumer remains a standalone diagnostic with its own
+Kafka consumer-group offsets.
+
+The container runs Python 3.11, OpenJDK 17, PySpark 3.5.3 and Spark's
+`spark-sql-kafka-0-10_2.12:3.5.3` connector (Scala 2.12, Kafka client 3.4.1)
+against the Kafka 3.9.1 broker. The image build resolves connector jars
+from Maven Central so the running container needs access only to Kafka and
+PostgreSQL.
+
+From Linux/WSL, load the settings as in Phase 6 and use the same Compose project
+throughout. For a synthetic exercise use a dedicated project and unused host
+ports. Ensure the event's customer exists in `raw.customers` before publishing.
+
+```bash
+compose_live() {
+  docker compose -f docker-compose.yml -f docker-compose.streaming.yml "$@"
+}
+compose_live --profile streaming up -d --wait postgres kafka
+KAFKA_TOPIC=telco.activity.raw compose_live --profile streaming run --rm kafka-topics
+```
+
+If the PostgreSQL volume predates Phase 6 and lacks `raw.live_events`, apply
+the idempotent schema before running Spark.
+
+```bash
+compose_live exec -T postgres psql -v ON_ERROR_STOP=1 \
+  -U "${POSTGRES_USER:-telco}" -d "${POSTGRES_DB:-telco}" < infra/init.sql
+```
+
+```bash
+KAFKA_TOPIC=telco.activity.raw uv run --locked --group streaming \
+  python -m kafka_demo produce runtime/live-events.jsonl --max-events 1
+compose_live --profile streaming run --rm --build spark-streaming
+```
+
+The default run drains the Kafka offsets available when the query starts, then
+exits. It uses the durable `spark_streaming_checkpoint` volume at
+`/checkpoints/telco-activity-raw`. Rerun the same command to resume. To follow
+new records, start a single foreground query explicitly.
+
+```bash
+compose_live --profile streaming run --rm --name telco-spark-live spark-streaming \
+  python -m spark.streaming_processor --checkpoint /checkpoints/telco-activity-raw --follow
+# From another terminal, or use Ctrl+C in the foreground.
+docker stop -t 30 telco-spark-live
+compose_live --profile streaming stop kafka postgres
+```
+
+SIGINT and SIGTERM request query shutdown. Spark waits up to 20 seconds to
+stop the query, and Compose allows 30 seconds before forcing termination.
+
+Keep one writer per checkpoint. Use the same broker/topic, PostgreSQL data and
+checkpoint together on restart. New checkpoints start at the earliest retained
+offset. Existing checkpoints track Spark completion independently of Kafka
+consumer-group commits. A failed PostgreSQL transaction fails the query.
+Spark may have written the planned offsets, but it records batch completion
+only after the sink succeeds. If PostgreSQL commits and Spark stops before
+recording completion, the batch can replay. PostgreSQL's primary key and
+typed payload comparison absorb identical replays and reject conflicting IDs.
+This provides replay-safe inserts within the retained Kafka and database history.
+There is no distributed transaction between Kafka, Spark and PostgreSQL.
+
+Malformed, conflicting or foreign-key-invalid events stop the query and roll
+back the uncommitted micro-batch. Check the logged topic, partition and offset.
+Restore missing customers or database availability, then restart with the same
+checkpoint. An immutable poison record needs explicit operator recovery. Preserve
+the checkpoint and record for investigation. Re-publishing a corrected event
+alone leaves the original poison record in the replay range. The query has no
+automatic skip or dead-letter sink. Kafka retention can remove offsets needed
+for recovery, in which case Spark is configured to fail on detected data loss.
+
+On the 8 GB Windows host, run the live stack separately from Spark batch and
+ML training. Spark uses `local[1]`, a 512 MiB JVM heap, one shuffle partition,
+one CPU and a 1.5 GiB container limit. Kafka intake targets 100 offsets per
+trigger on the local single-partition topic. Follow mode checks on a 10-second
+trigger. Kafka and PostgreSQL add 768 MiB and 384 MiB container caps,
+respectively. Stop services without removing volumes. Historical raw tables,
+dbt Gold and `serving.predictions` are outside the live write path.
+
+See [Phase 6.5 validation](docs/validation.md#phase-65-spark-structured-streaming).

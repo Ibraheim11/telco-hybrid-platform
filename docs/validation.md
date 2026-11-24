@@ -607,3 +607,67 @@ Live Kafka/PostgreSQL and dbt smoke tests remain manual. The remediation smoke
 did not rebuild Gold. Broker restart with a retained volume, retention expiry,
 production TLS/authentication, and sustained Windows/WSL performance remain
 unverified.
+
+## Phase 6.5 Spark Structured Streaming
+
+The integration test requires a fresh Compose project, unused host ports,
+a fresh one-partition `telco.activity.raw` topic and an empty PostgreSQL
+database initialized with `infra/init.sql`. The test publishes synthetic events
+and seeds customer, historical daily activity and Gold sentinel rows. Use the
+same dedicated project for each command below.
+
+```bash
+compose_test() {
+  docker compose -p telco-phase65-test -f docker-compose.yml \
+    -f docker-compose.streaming.yml --profile streaming "$@"
+}
+compose_test up -d --wait postgres kafka
+KAFKA_TOPIC=telco.activity.raw compose_test run --rm kafka-topics
+compose_test run --rm --build -e TELCO_TEST_SPARK_STREAMING=1 spark-streaming \
+  python -m pytest -p no:cacheprovider -q tests/test_spark_streaming.py
+compose_test stop kafka postgres
+```
+
+The smoke intentionally leaves a poison record and uses a temporary Spark
+checkpoint to test multiple query restarts. Use fresh isolated services for
+another run and preserve the existing volumes.
+
+### Observed results
+
+The Phase 6.5 suite passed **15 tests with zero failures or skips**, including
+the real Kafka 3.9.1 → Spark 3.5.3/OpenJDK 17 → PostgreSQL 16.6 smoke. The
+local Docker environment required its trusted CA and proxy during the image
+build. Its rootless PostgreSQL process could not read the private bind mount,
+so the same `infra/init.sql` was applied via `psql` standard input.
+
+| Stored event | Customer | Type | `support_call` | `late_payment` |
+| --- | ---: | --- | ---: | ---: |
+| `missing` | 999 | support | 1 | 0 |
+| `payment-1` | 1 | late_payment | 0 | 1 |
+| `support-1` | 1 | support | 1 | 0 |
+| `usage-1` | 1 | usage | 0 | 0 |
+| `verify-rollback` | 1 | support | 1 | 0 |
+
+Every row had 2.5 usage minutes, 0.5 GB and a UTC timestamp of
+`2026-11-09T01:00:00+00:00`. Restarts used the retained Spark checkpoint.
+The duplicate advanced the recorded next offset to 3 without adding a row.
+An injected failure after the PostgreSQL commit left planned offsets with no
+Spark completion marker. Replay completed that batch with the same rows.
+A missing customer at offset 5 rolled back the batch and withheld completion.
+After adding the customer, the same checkpoint replayed the batch successfully.
+The malformed value at offset 7 blocked both attempts and rolled back the
+valid record that preceded it in the same micro-batch. The conflict check used
+the real PostgreSQL sink and confirmed rollback without overwriting the
+original row. The test preserved the historical daily activity row and Gold
+sentinel and kept predictions empty.
+
+The rebuilt image with the connector jars embedded also ran the CLI against
+the retained topic. It exited with status 1 at offset 7, and a separate
+PostgreSQL query returned the same five rows and flags.
+
+The separate repository regression run enabled real local Spark and PostgreSQL
+and excluded the ML test module. It reported **133 passed, zero failed,
+three skipped**. The skips were the optional Airflow dependency, instructor
+inputs and the live smoke already run separately. Ruff, Black, Git whitespace
+checks and Compose configuration validation for base, batch, dbt, ML,
+Airflow and streaming passed.

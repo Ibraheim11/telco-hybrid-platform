@@ -30,10 +30,15 @@ def utc_instant(timestamp):
     return timestamp.astimezone(UTC)
 
 
-def persist(connection, event):
-    """Commit before returning, using a standalone autocommit connection."""
-    if not connection.autocommit:
-        raise ValueError("live writes require an autocommit connection")
+def configure_transaction(connection):
+    connection.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+    connection.execute("SET LOCAL synchronous_commit = on")
+    connection.execute("SET LOCAL lock_timeout = '2s'")
+    connection.execute("SET LOCAL statement_timeout = '5s'")
+
+
+def write_event(connection, event):
+    """Insert or verify one event within the caller's transaction."""
     event_id = event["event_id"]
     values = (
         event["customer_id"],
@@ -44,21 +49,25 @@ def persist(connection, event):
         event["support_call"],
         event["late_payment"],
     )
-    with connection.transaction():
-        connection.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
-        connection.execute("SET LOCAL synchronous_commit = on")
-        connection.execute("SET LOCAL lock_timeout = '2s'")
-        connection.execute("SET LOCAL statement_timeout = '5s'")
-        inserted = connection.execute(INSERT, (event_id, *values)).fetchone()
-        if inserted is None:
-            # A separate READ COMMITTED statement sees a concurrent winner.
-            existing = connection.execute(LOOKUP, (event_id,)).fetchone()
-            if existing is not None:
-                # TIMESTAMPTZ is returned in the PostgreSQL session timezone.
-                existing = (*existing[:4], utc_instant(existing[4]), *existing[5:])
-            if existing != values:
-                raise ConflictingEvent("stored payload disagrees with event_id")
+    inserted = connection.execute(INSERT, (event_id, *values)).fetchone()
+    if inserted is None:
+        # A separate READ COMMITTED statement sees a concurrent winner.
+        existing = connection.execute(LOOKUP, (event_id,)).fetchone()
+        if existing is not None:
+            # TIMESTAMPTZ is returned in the PostgreSQL session timezone.
+            existing = (*existing[:4], utc_instant(existing[4]), *existing[5:])
+        if existing != values:
+            raise ConflictingEvent("stored payload disagrees with event_id")
     return inserted is not None
+
+
+def persist(connection, event):
+    """Commit before returning, using a standalone autocommit connection."""
+    if not connection.autocommit:
+        raise ValueError("live writes require an autocommit connection")
+    with connection.transaction():
+        configure_transaction(connection)
+        return write_event(connection, event)
 
 
 def retryable(error):

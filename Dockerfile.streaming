@@ -1,0 +1,25 @@
+FROM python:3.11.18-slim-bookworm
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openjdk-17-jre-headless procps \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir uv==0.13.7
+WORKDIR /opt/deps
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --group batch --group streaming --link-mode copy
+ENV PATH="/opt/deps/.venv/bin:${PATH}" \
+    PYSPARK_PYTHON=/opt/deps/.venv/bin/python \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+COPY spark/ivysettings.xml /opt/deps/ivysettings.xml
+ARG SPARK_SUBMIT_OPTS
+RUN printf 'pass\n' > /tmp/resolve_connector.py \
+    && SPARK_LOCAL_IP=127.0.0.1 spark-submit --master 'local[1]' --driver-memory 512m \
+        --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3 \
+        --conf spark.jars.ivySettings=/opt/deps/ivysettings.xml \
+        --conf spark.jars.ivy=/tmp/spark-ivy /tmp/resolve_connector.py \
+    && mkdir /opt/spark-kafka-jars \
+    && cp /tmp/spark-ivy/jars/*.jar /opt/spark-kafka-jars/ \
+    && rm -rf /tmp/spark-ivy /tmp/resolve_connector.py
+ENV SPARK_KAFKA_JARS_DIR=/opt/spark-kafka-jars
+WORKDIR /workspace
+CMD ["python", "-m", "spark.streaming_processor", "--checkpoint", "/checkpoints/telco-activity-raw"]
