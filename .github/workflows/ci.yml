@@ -19,3 +19,22 @@ jobs:
         env:
           POSTGRES_PASSWORD: ci-validation-only
         run: docker compose config --quiet
+
+  airflow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.7"
+          python-version: "3.12"
+      - name: Install the isolated Airflow environment
+        run: |
+          uv venv --python 3.12 .venv-airflow
+          uv pip install --python .venv-airflow/bin/python -r requirements-airflow.txt pytest \
+            --constraint https://raw.githubusercontent.com/apache/airflow/constraints-3.2.2/constraints-3.12.txt
+      - run: .venv-airflow/bin/python -m pytest tests/test_airflow_orchestration.py
+      - name: Validate the metadata Compose file
+        env:
+          AIRFLOW_METADATA_PASSWORD: ci-validation-only
+        run: docker compose -f docker-compose.airflow.yml config --quiet

@@ -211,3 +211,35 @@ Implementation references: [Postgres profiles](https://docs.getdbt.com/docs/loca
 Selection/pipeline references: [leakage prevention](https://scikit-learn.org/stable/common_pitfalls.html),
 [feature selection](https://scikit-learn.org/stable/api/sklearn.feature_selection.html),
 and [average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html).
+
+## Phase 5 decisions
+
+- Use Airflow 3.2.2 on Linux/WSL with LocalExecutor, one scheduler, one API
+  worker and one DAG parser. Airflow's execution API is loopback-only.
+  The scheduler's host process invokes Docker Compose with argument vectors.
+  Workload images keep their existing limits. The host requires Docker client
+  access, so this setup is for trusted local DAG code.
+- Give Airflow its own PostgreSQL service and named volume in a separate Compose
+  project. A PostgreSQL metadata backend supports LocalExecutor and keeps its
+  connection traffic off the Telco instance. The metadata cap is 25 connections
+  with pooling set to two per process plus one overflow. The Telco DB retains
+  its 30-connection limit. Each workload checks the Telco container health,
+  performs an authenticated read-only SQL check, and reserves operational
+  headroom by requiring eight vacant non-reserved slots at admission.
+- One task per DAG holds the interprocess lock across the complete sequence.
+  This keeps ML's readiness check and training together and prevents Airflow
+  training from running between raw load, Gold build and Gold validation. Stage
+  logs identify individual commands. Retrying a run repeats its full sequence.
+  The batch uses the existing Bronze, Silver and raw ingestion contracts and
+  processes the supplied dataset as a whole.
+- The launcher requires prebuilt local images, bounds subprocess time, and
+  propagates nonzero exits. A launcher failure checks for its labeled
+  one-shot container and attempts to stop only that instance. A reserved name
+  blocks new work when a container is left behind after a hard interruption.
+  DAGs start paused; the separate training DAG has neither a schedule nor
+  automatic retries and delegates publication to the verified Phase 4 logic.
+- Resource admission checks combine the available Linux/WSL memory, available
+  physical Windows memory on WSL, and Docker engine capacity. Checks occur
+  before each job and the existing container caps remain in force. There is no
+  whole-stack memory guarantee or cross-workflow transaction across Spark, dbt
+  and ML. Gold may have been built before a later validation failure.

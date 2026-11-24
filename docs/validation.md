@@ -431,3 +431,51 @@ Saved database and source integrity evidence reported no unintended changes. The
 Only the 200-customer synthetic Gold subset was tested. Full-data ingestion, full-data Gold and full-data ML remain NOT TESTED. Predictive quality is weak on the small holdout and is not production or temporal-generalization evidence.
 
 The recency sentinel 30 conflates missing history with possible actual 30-day recency. The loader enforces selected compatibility checks including scikit-learn but does not enforce every recorded dependency version. Joblib must be loaded only from trusted local artifacts: hashes detect corruption, not malicious pickle content.
+
+## Phase 5 validation
+
+2026-11-24
+
+Baseline was a clean `phase5-airflow` worktree at
+`25d7ae846ffa9d17b976831cabbc701555dce6ad`. Validation ran on Linux
+with Python 3.12.14, Airflow 3.2.2, and Docker Compose 2.40.3.
+
+| Check | Observed result |
+| --- | --- |
+| Focused Airflow tests | 14 passed, 0 failed, 0 skipped |
+| Repository regression suite, including Airflow tests | 64 passed, 0 failed, 12 skipped |
+| Compose configuration | Base, Spark, dbt, ML, and metadata configurations all passed |
+| Shell syntax, Phase 5 Python lint and formatting, Git diff whitespace | Passed |
+| Repository-wide lint and formatting | Ruff reported three existing line-length violations. Black reported two existing files to reformat. Both results are confined to `ml/train.py` and `tests/test_ml.py`. |
+
+The regression skips cover six Spark tests, four PostgreSQL integration tests,
+the ML module because the isolated Airflow environment omits the ML stack, and
+the separately distributed instructor inputs. The original assignment PDF was
+also unavailable in the worktree. The implementation used the Phase 5 task
+requirements and the repository's existing assignment decision records.
+The test runner reported one AnyIO pytest deprecation warning.
+
+### LocalExecutor and Docker boundary
+
+An isolated smoke used the real DAGs, Airflow API server, DAG processor,
+scheduler and LocalExecutor, and the host Docker Compose CLI. Two temporary
+PostgreSQL containers used RAM-backed data directories in separate fixture
+projects. Airflow migrated the metadata database, discovered both DAGs in the
+paused state, and launched the workflows through Compose after unpausing.
+The data preflight checked PostgreSQL container health and ran the authenticated
+connection headroom query against the fixture data database.
+
+The scheduled and manually triggered batch runs both succeeded. Each launched
+four stub containers in order for the Spark, dbt build, dbt test and Gold
+readiness commands. The manually triggered ML DAG launched its two stub
+commands in order. The training stub deliberately returned exit status 17,
+and Airflow recorded a failed run with one attempt. The fixture projects were
+removed after the checks. This validates the host execution boundary and
+failure propagation with real processes and stub workloads.
+
+The cloud smoke did not execute the real Phase 1–4 workloads, measure typical
+workload connection peaks, validate the 8 GB Windows/WSL host, or exercise the
+Windows PowerShell memory probe. Live Spark, dbt, Gold readiness, and ML
+publication under Airflow remain untested. Cancellation cleanup was covered
+by a mocked timeout test. No project data, existing PostgreSQL volume, model
+artifacts, or runtime evidence were used during validation.

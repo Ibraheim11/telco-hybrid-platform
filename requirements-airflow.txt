@@ -1,0 +1,2 @@
+# Install in a separate Python 3.12 environment with the 3.2.2 constraints.
+apache-airflow[postgres]==3.2.2

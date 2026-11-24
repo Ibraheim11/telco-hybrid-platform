@@ -10,6 +10,7 @@
 !.env.example
 .venv/
 .venv-wsl/
+.venv-airflow/
 venv/
 # Runtime and generated outputs
 /data/bronze/*

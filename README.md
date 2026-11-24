@@ -1,10 +1,10 @@
 # Telecom Customer Churn Hybrid Data & ML Platform
 
-Route Academy LLMOps Assignment 05 V2. **Phases 1-4:** repository foundation,
+Route Academy LLMOps Assignment 05 V2. **Phases 1–5:** repository foundation,
 dataset validation, unchanged Bronze, real PySpark customer-day Silver Parquet,
 atomic PostgreSQL raw ingestion, historical dbt Gold features, and a fitted
-churn training/inference pipeline. Airflow, streaming, worker and API/UI remain
-future phases. Actual verification results are recorded in docs/validation.md.
+churn training/inference pipeline, and local Airflow orchestration. Streaming,
+the worker, and API/UI remain future phases. Actual verification results are recorded in docs/validation.md.
 
 ## Inputs and layout
 
@@ -315,3 +315,98 @@ observed-date coverage, and recency 30 for no history is ambiguous with actual
 integration evidence, not full-data, temporal or production model quality.
 Full-source ingestion, full-data Gold and full-dataset training remain NOT TESTED.
 Exact executed results and resource observations belong in docs/validation.md.
+
+## Phase 5: local Airflow orchestration
+
+Run Airflow 3.2.2 on a trusted Linux host or from Bash in WSL2 with Docker
+Desktop integration. Use a local Docker Unix socket context and a worktree on
+the Linux filesystem. Airflow's LocalExecutor invokes the host Docker Compose
+CLI using the checkout containing the DAGs. The scheduler and both DAGs share
+one task slot and a filesystem lock held for the complete workflow.
+
+| DAG | Schedule | Steps within its Airflow task |
+| --- | --- | --- |
+| `telco_batch_pipeline` | Daily at 00:00 UTC, initially paused, no catch-up | Preflight → Spark `--load` → dbt build → dbt test → Gold check |
+| `telco_ml_training_pipeline` | Manual only, initially paused | Preflight → Gold check → ML training and verified publication |
+
+Each command gets a fresh preflight. The batch processes the dataset in
+`data/source/`, independent of Airflow's logical date. Failures stop the
+sequence. Rerun intentionally after reviewing the logs and retained outputs.
+The workflows have zero automatic retries. A failed ML candidate before
+publication leaves the existing active-model pointer in place.
+
+### Set up the local control plane
+
+From the checkout root with Python 3.12, set up a separate Airflow environment.
+The existing project environment and dependency lock are independent.
+
+```bash
+python3.12 -m venv .venv-airflow
+source .venv-airflow/bin/activate
+python -m pip install -r requirements-airflow.txt \
+  --constraint https://raw.githubusercontent.com/apache/airflow/constraints-3.2.2/constraints-3.12.txt
+```
+
+Set the data database credentials as described in the PostgreSQL setup above.
+Build missing workload images in advance, one at a time, while Airflow is
+stopped. The commands below build images without starting their workloads.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.batch.yml --profile batch build batch
+docker compose -f docker-compose.yml -f docker-compose.dbt.yml --profile gold build dbt
+docker compose -f docker-compose.yml -f docker-compose.ml.yml --profile ml build ml
+```
+
+Use the existing healthy data PostgreSQL service for the intended checkout and
+verify the inputs before unpausing. Start a separate metadata service, with its
+own volume, using only the Airflow Compose file. Set
+`AIRFLOW_METADATA_PASSWORD` and `AIRFLOW__API_AUTH__JWT_SECRET` to private
+values in every Airflow shell. Use a stable, randomly generated JWT secret
+across the processes. Set `AIRFLOW_METADATA_PORT` in those same shells if
+loopback port 5434 is occupied.
+
+```bash
+source scripts/airflow_env.sh
+docker compose -f docker-compose.airflow.yml up -d --wait airflow-metadata
+airflow db migrate
+```
+
+In three Bash terminals, activate `.venv-airflow`, export the same secrets, and
+source `scripts/airflow_env.sh`. Run one foreground command per terminal.
+
+```bash
+airflow api-server
+airflow dag-processor
+airflow scheduler
+```
+
+Open the UI at `http://127.0.0.1:8080`. The generated local `admin` password
+is stored under `runtime/airflow/simple_auth_manager_passwords.json.generated`.
+Keep the UI local and the Airflow environment private. Leave the batch paused
+until ready for it to run. Unpausing can make the current daily run eligible
+immediately. To train explicitly, unpause the manual DAG and trigger it in the UI
+or run `airflow dags trigger telco_ml_training_pipeline`. Unpausing the ML DAG
+alone does not schedule training. Stop the Airflow processes before stopping
+metadata with `docker compose -f docker-compose.airflow.yml stop airflow-metadata`.
+
+### Operating limits
+
+- Use one scheduler and avoid running the existing direct Spark, dbt, and ML
+  commands alongside it. Those commands and other checkouts are outside the
+  Airflow lock.
+- A run requires at least 2 GiB free in Linux or WSL, 1.5 GiB free in Windows
+  when using WSL, and a Docker engine configured with at least 2.5 GiB total.
+  WSL needs PowerShell interop for the Windows memory check. These are
+  admission checks. Available memory can drop after a job starts.
+- Spark, dbt, and ML remain capped at 1536, 512, and 768 MiB respectively. The
+  data DB runs at 384 MiB and caps connections at 30. Preflight requires eight
+  free non-reserved data DB slots. Metadata is capped at 256 MiB and 25
+  connections, with small per-process Airflow connection pools. Airflow's host
+  processes use host memory outside the Docker memory caps.
+- Subprocess limits are 45 minutes for Spark, 15 for dbt build, 10 for dbt test,
+  5 for Gold check, and 30 for training. If Airflow is interrupted, inspect
+  any leftover `telco-phase5-workload` container before retrying.
+  The launcher checks for it and refuses another launch while it exists.
+
+See [validation results](docs/validation.md#phase-5-validation)
+for the isolated Airflow and Docker smoke test and remaining limits.
