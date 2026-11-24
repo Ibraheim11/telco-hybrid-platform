@@ -11,10 +11,10 @@ jobs:
         with:
           version: "0.13.7"
           python-version: "3.11.18"
-      - run: uv sync --locked --group streaming
-      - run: uv run --locked --group streaming python -m pytest
-      - run: uv run --locked --group streaming python -m ruff check .
-      - run: uv run --locked --group streaming python -m black --check .
+      - run: uv sync --locked --group streaming --group ml
+      - run: uv run --locked --group streaming --group ml python -m pytest
+      - run: uv run --locked --group streaming --group ml python -m ruff check .
+      - run: uv run --locked --group streaming --group ml python -m black --check .
       - name: Validate Compose without starting services
         env:
           POSTGRES_PASSWORD: ci-validation-only
