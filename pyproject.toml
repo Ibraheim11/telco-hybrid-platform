@@ -65,7 +65,9 @@ markers = [
 [tool.ruff]
 target-version = "py311"
 line-length = 88
-extend-exclude = ["vendor"]
+extend-exclude = ["vendor", "evidence/p9b2-a262e179"]
+# Honor exclusions for explicit filenames supplied by pre-commit too.
+force-exclude = true
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
@@ -73,4 +75,6 @@ select = ["E", "F", "I"]
 [tool.black]
 target-version = ["py311"]
 line-length = 88
-extend-exclude = '/vendor/'
+extend-exclude = '/vendor/|^/evidence/p9b2-a262e179/'
+# Preserve immutable transcripts even when hooks pass explicit filenames.
+force-exclude = '^/evidence/p9b2-a262e179/'
