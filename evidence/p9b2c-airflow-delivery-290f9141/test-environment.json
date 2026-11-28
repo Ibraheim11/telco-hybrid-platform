@@ -1,0 +1,21 @@
+{
+  "failed_invocation": {
+    "TELCO_DOCKER_LAUNCH_TIMEOUT_SECONDS": "180",
+    "TELCO_DOCKER_REMOVAL_TIMEOUT_SECONDS": "240"
+  },
+  "verified_cause": "Default-budget tests inherited fixture runtime overrides; no application change required",
+  "successful_invocations": [
+    "full-tests-clean-env",
+    "airflow-tests-clean-env"
+  ],
+  "removed_prefixes": [
+    "AIRFLOW",
+    "POSTGRES",
+    "TELCO_DOCKER"
+  ],
+  "removed_keys": [
+    "PYTHONPATH",
+    "COMPOSE_PROJECT_NAME"
+  ],
+  "source_files_unchanged": true
+}

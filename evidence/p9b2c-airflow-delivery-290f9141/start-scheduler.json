@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_control.py",
+    "start",
+    "scheduler"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:47:15.628653+00:00",
+  "finished_at_utc": "2026-11-28T18:47:16.631120+00:00",
+  "exit_code": 0,
+  "seconds": 1.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 7906426880
+    }
+  ],
+  "output_file": "start-scheduler.txt"
+}

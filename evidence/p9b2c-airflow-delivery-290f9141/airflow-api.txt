@@ -1,0 +1,1049 @@
+2026-11-28T18:46:03.072762Z [info     ] setup plugin alembic.autogenerate.schemas [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:03.072943Z [info     ] setup plugin alembic.autogenerate.tables [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:03.073002Z [info     ] setup plugin alembic.autogenerate.types [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:03.073046Z [info     ] setup plugin alembic.autogenerate.constraints [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:03.073083Z [info     ] setup plugin alembic.autogenerate.defaults [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:03.073119Z [info     ] setup plugin alembic.autogenerate.comments [alembic.runtime.plugins] loc=plugins.py:37
+  ____________       _____________
+ ____    |__( )_________  __/__  /________      __
+____  /| |_  /__  ___/_  /_ __  /_  __ \_ | /| / /
+___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /
+ _/_/  |_/_/  /_/    /_/    /_/  \____/____/|__/
+Running the API server with uvicorn:
+Apps: all
+Workers: 1
+Host: 127.0.0.1:38080
+Timeout: 120
+Logfiles: -
+=================================================================
+Simple auth manager | Password for user 'admin': <redacted-local-admin-password>
+2026-11-28T18:46:06.395562Z [info     ] Started server process [7525]  [uvicorn.error] loc=server.py:92
+2026-11-28T18:46:06.395705Z [info     ] Waiting for application startup. [uvicorn.error] loc=on.py:48
+2026-11-28T18:46:06.396814Z [info     ] Application startup complete.  [uvicorn.error] loc=on.py:62
+2026-11-28T18:46:06.397932Z [info     ] Uvicorn running on http://127.0.0.1:38080 (Press CTRL+C to quit) [uvicorn.error] loc=server.py:224
+2026-11-28T18:47:20.556467Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a2237b-ade7-7e20-a87b-c7ae5ac6cf5a hostname=b206e5a081b9 loc=task_instances.py:216 previous_state=queued ti_id=01a2237b-2f86-7943-8bea-ab04667723f7
+2026-11-28T18:47:20.560541Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a2237b-ade7-7e20-a87b-c7ae5ac6cf5a loc=task_instances.py:242 rows_affected=1 ti_id=01a2237b-2f86-7943-8bea-ab04667723f7
+2026-11-28T18:47:20.576610Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33396 duration_us=2831556 loc=http_access_log.py:98 method=PATCH path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/run query= status_code=200
+2026-11-28T18:47:20.607577Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33396 duration_us=16623 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:47:20.637315Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a2237b-b93a-7dad-beba-445eef838ecc field_count=3 loc=task_instances.py:828 ti_id=01a2237b-2f86-7943-8bea-ab04667723f7
+2026-11-28T18:47:20.660297Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33396 duration_us=25810 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/rtif query= status_code=201
+2026-11-28T18:47:26.348448Z [info     ] request finished               [http.access] client_addr=127.0.0.1:41896 duration_us=37201 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:47:31.400693Z [info     ] request finished               [http.access] client_addr=127.0.0.1:41906 duration_us=22069 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:47:36.457272Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60054 duration_us=24702 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:47:41.663902Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60060 duration_us=161577 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:47:47.037378Z [info     ] request finished               [http.access] client_addr=127.0.0.1:34140 duration_us=320050 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:47:52.071556Z [info     ] request finished               [http.access] client_addr=127.0.0.1:34142 duration_us=20230 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:47:57.086646Z [info     ] request finished               [http.access] client_addr=127.0.0.1:42302 duration_us=10804 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:48:06.028993Z [info     ] request finished               [http.access] client_addr=127.0.0.1:36006 duration_us=18842 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:48:11.057859Z [info     ] request finished               [http.access] client_addr=127.0.0.1:36018 duration_us=21762 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:48:19.996799Z [info     ] request finished               [http.access] client_addr=127.0.0.1:38976 duration_us=7913 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:48:25.009627Z [info     ] request finished               [http.access] client_addr=127.0.0.1:38984 duration_us=10514 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:48:30.016767Z [info     ] request finished               [http.access] client_addr=127.0.0.1:38984 duration_us=17047 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:48:37.770958Z [info     ] request finished               [http.access] client_addr=127.0.0.1:43128 duration_us=7569 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:48:43.160742Z [info     ] request finished               [http.access] client_addr=127.0.0.1:43136 duration_us=11774 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:48:50.976465Z [info     ] request finished               [http.access] client_addr=127.0.0.1:54940 duration_us=9033 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:48:55.990799Z [info     ] request finished               [http.access] client_addr=127.0.0.1:47904 duration_us=7668 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:49:01.021200Z [info     ] request finished               [http.access] client_addr=127.0.0.1:47908 duration_us=17723 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:49:06.049609Z [info     ] request finished               [http.access] client_addr=127.0.0.1:56618 duration_us=14798 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+2026-11-28T18:49:11.067733Z [info     ] request finished               [http.access] client_addr=127.0.0.1:56632 duration_us=11457 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/heartbeat query= status_code=204
+[] []
+2026-11-28T18:49:13.815456Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a2237d-72fe-74f2-821c-a3b1210ff9bb loc=task_instances.py:432 new_state=success rows_affected=1 ti_id=01a2237b-2f86-7943-8bea-ab04667723f7
+2026-11-28T18:49:13.829486Z [info     ] request finished               [http.access] client_addr=127.0.0.1:56632 duration_us=102980 loc=http_access_log.py:98 method=PATCH path=/execution/task-instances/01a2237b-2f86-7943-8bea-ab04667723f7/state query= status_code=204
+2026-11-28T18:50:02.467850Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a2237e-3152-7d3d-a9ea-9f8d8c0f24e9 hostname=b206e5a081b9 loc=task_instances.py:216 previous_state=queued ti_id=01a2237e-2465-7e50-a45e-c01fbd949d32
+2026-11-28T18:50:02.469429Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a2237e-3152-7d3d-a9ea-9f8d8c0f24e9 loc=task_instances.py:242 rows_affected=1 ti_id=01a2237e-2465-7e50-a45e-c01fbd949d32
+2026-11-28T18:50:02.478267Z [info     ] request finished               [http.access] client_addr=127.0.0.1:34974 duration_us=23038 loc=http_access_log.py:98 method=PATCH path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/run query= status_code=200
+2026-11-28T18:50:02.489441Z [info     ] request finished               [http.access] client_addr=127.0.0.1:34974 duration_us=7746 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/heartbeat query= status_code=204
+2026-11-28T18:50:02.523893Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a2237e-3198-7a39-bad1-f28827264526 field_count=3 loc=task_instances.py:828 ti_id=01a2237e-2465-7e50-a45e-c01fbd949d32
+2026-11-28T18:50:02.532965Z [info     ] request finished               [http.access] client_addr=127.0.0.1:34974 duration_us=11633 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/rtif query= status_code=201
+2026-11-28T18:50:07.998887Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39684 duration_us=7715 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/heartbeat query= status_code=204
+2026-11-28T18:50:13.011953Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39686 duration_us=7832 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/heartbeat query= status_code=204
+2026-11-28T18:50:18.098946Z [info     ] request finished               [http.access] client_addr=127.0.0.1:59248 duration_us=83605 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/heartbeat query= status_code=204
+2026-11-28T18:50:23.116411Z [info     ] request finished               [http.access] client_addr=127.0.0.1:59256 duration_us=12452 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/heartbeat query= status_code=204
+2026-11-28T18:50:25.626088Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33572 duration_us=55380 loc=http_access_log.py:98 method=GET path=/ query= status_code=200
+2026-11-28T18:50:25.811415Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33584 duration_us=70431 loc=http_access_log.py:98 method=GET path=/static/assets/preload-helper-DeRbloyc.js query= status_code=200
+2026-11-28T18:50:26.547223Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33572 duration_us=807841 loc=http_access_log.py:98 method=GET path=/static/assets/index-C6RXW4nO.js query= status_code=200
+2026-11-28T18:50:27.244821Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33584 duration_us=6206 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=401
+2026-11-28T18:50:27.246955Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33572 duration_us=8632 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=200
+2026-11-28T18:50:27.267028Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33572 duration_us=3139 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=401
+2026-11-28T18:50:27.315294Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33584 duration_us=44059 loc=http_access_log.py:98 method=GET path=/api/v2/auth/login query='next=%2F' status_code=307
+2026-11-28T18:50:27.319661Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33590 duration_us=44214 loc=http_access_log.py:98 method=GET path=/static/pin_32.png query= status_code=200
+2026-11-28T18:50:27.319998Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33584 duration_us=5153 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/browse.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:27.320105Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33572 duration_us=39869 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/common.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:27.320290Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33606 duration_us=11210 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dashboard.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:27.320351Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33626 duration_us=10295 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/admin.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:27.321096Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33612 duration_us=11392 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dags.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:27.330303Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33590 duration_us=5224 loc=http_access_log.py:98 method=GET path=/auth/login query='next=%2F' status_code=200
+2026-11-28T18:50:27.332347Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33572 duration_us=6021 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/components.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:27.335265Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33626 duration_us=8894 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/hitl.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:27.337291Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33584 duration_us=11040 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/assets.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:27.417457Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33572 duration_us=70327 loc=http_access_log.py:98 method=GET path=/auth/static/assets/index-D1-zjZbD.js query= status_code=200
+2026-11-28T18:50:27.739629Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33572 duration_us=2269 loc=http_access_log.py:98 method=GET path=/auth/static/pin_32.png query= status_code=200
+2026-11-28T18:50:28.783216Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33632 duration_us=26056 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/heartbeat query= status_code=204
+2026-11-28T18:50:33.799292Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33640 duration_us=9541 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/heartbeat query= status_code=204
+2026-11-28T18:50:38.818615Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46630 duration_us=15655 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/heartbeat query= status_code=204
+2026-11-28T18:50:43.840980Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46634 duration_us=11494 loc=http_access_log.py:98 method=PUT path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/heartbeat query= status_code=204
+[] []
+2026-11-28T18:50:47.946561Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a2237e-e2f9-78b5-8cfb-f4ad2c30bb0e loc=task_instances.py:432 new_state=success rows_affected=1 ti_id=01a2237e-2465-7e50-a45e-c01fbd949d32
+2026-11-28T18:50:47.949744Z [info     ] request finished               [http.access] client_addr=127.0.0.1:46634 duration_us=18382 loc=http_access_log.py:98 method=PATCH path=/execution/task-instances/01a2237e-2465-7e50-a45e-c01fbd949d32/state query= status_code=204
+2026-11-28T18:50:55.238129Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39696 duration_us=8318 loc=http_access_log.py:98 method=GET path=/ query= status_code=200
+2026-11-28T18:50:55.327230Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39700 duration_us=11424 loc=http_access_log.py:98 method=GET path=/static/assets/preload-helper-DeRbloyc.js query= status_code=200
+2026-11-28T18:50:55.828806Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39696 duration_us=515280 loc=http_access_log.py:98 method=GET path=/static/assets/index-C6RXW4nO.js query= status_code=200
+2026-11-28T18:50:56.346705Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39700 duration_us=1407 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=401
+2026-11-28T18:50:56.350917Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39696 duration_us=12725 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=200
+2026-11-28T18:50:56.364364Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39700 duration_us=4660 loc=http_access_log.py:98 method=GET path=/api/v2/auth/login query='next=%2F' status_code=307
+2026-11-28T18:50:56.365090Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39696 duration_us=8756 loc=http_access_log.py:98 method=GET path=/static/pin_32.png query= status_code=200
+2026-11-28T18:50:56.383429Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39714 duration_us=13766 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/browse.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:56.383635Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39706 duration_us=14497 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dags.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:56.383721Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39700 duration_us=15157 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/common.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:56.384996Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39712 duration_us=15445 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/admin.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:56.385097Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39700 duration_us=8006 loc=http_access_log.py:98 method=GET path=/auth/login query='next=%2F' status_code=200
+2026-11-28T18:50:56.385216Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39696 duration_us=16143 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dashboard.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:56.386263Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39720 duration_us=16566 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/assets.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:56.387288Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39714 duration_us=6063 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/hitl.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:56.387950Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39706 duration_us=8021 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/components.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:56.444452Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39706 duration_us=31559 loc=http_access_log.py:98 method=GET path=/auth/static/assets/index-D1-zjZbD.js query= status_code=200
+2026-11-28T18:50:56.746020Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39706 duration_us=2772 loc=http_access_log.py:98 method=GET path=/auth/static/pin_32.png query= status_code=200
+2026-11-28T18:50:57.374861Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39706 duration_us=8733 loc=http_access_log.py:98 method=POST path=/auth/token query= status_code=201
+2026-11-28T18:50:57.405478Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39706 duration_us=14363 loc=http_access_log.py:98 method=GET path=/ query= status_code=200
+2026-11-28T18:50:57.577907Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39714 duration_us=9082 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=200
+2026-11-28T18:50:57.580897Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39706 duration_us=16811 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=200
+2026-11-28T18:50:57.911780Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39700 duration_us=23558 loc=http_access_log.py:98 method=GET path=/ui/auth/me query= status_code=200
+2026-11-28T18:50:57.918591Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39714 duration_us=34261 loc=http_access_log.py:98 method=GET path=/ui/auth/menus query= status_code=200
+2026-11-28T18:50:57.927498Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39714 duration_us=8137 loc=http_access_log.py:98 method=GET path=/api/v2/plugins/importErrors query= status_code=200
+2026-11-28T18:50:57.962096Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39720 duration_us=67291 loc=http_access_log.py:98 method=GET path=/api/v2/plugins query= status_code=200
+2026-11-28T18:50:57.967306Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39706 duration_us=88998 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dag.json query='v=3.2.2' status_code=200
+2026-11-28T18:50:58.038210Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39700 duration_us=125152 loc=http_access_log.py:98 method=GET path=/api/v2/importErrors query='limit=1' status_code=200
+2026-11-28T18:50:58.129997Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39714 duration_us=200087 loc=http_access_log.py:98 method=GET path=/ui/dashboard/dag_stats query= status_code=200
+2026-11-28T18:50:58.152640Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39696 duration_us=258787 loc=http_access_log.py:98 method=GET path=/api/v2/dags/~/dagRuns/~/hitlDetails query='state=deferred&response_received=false' status_code=200
+2026-11-28T18:51:28.163429Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39696 duration_us=30002788 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=500
+2026-11-28T18:51:28.164059Z [error    ] Exception in ASGI application
+ [uvicorn.error] loc=httptools_impl.py:426
+  + Exception Group Traceback (most recent call last):
+  |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 81, in collapse_excgroups
+  |     yield
+  |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 192, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    |     raise exc
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/http_access_log.py", line 83, in __call__
+    |     await self.app(scope, receive, capture_send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 29, in __call__
+    |     await responder(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 130, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 46, in __call__
+    |     await self.app(scope, receive, self.send_with_compression)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 191, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    |     raise exc
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 193, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 49, in dispatch
+    |     new_user, current_user = await self._refresh_user(current_token)
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 94, in _refresh_user
+    |     user = await resolve_user_from_token(current_token)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/core_api/security.py", line 121, in resolve_user_from_token
+    |     return await get_auth_manager().get_user_from_token(token_str)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/managers/base_auth_manager.py", line 152, in get_user_from_token
+    |     if (jti := payload.get("jti")) and RevokedToken.is_revoked(jti):
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/utils/session.py", line 100, in wrapper
+    |     return func(*args, session=session, **kwargs)  # type: ignore[arg-type]
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/models/revoked_token.py", line 61, in is_revoked
+    |     return bool(session.scalar(select(exists().where(cls.jti == jti))))
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2399, in scalar
+    |     return self._execute_internal(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2239, in _execute_internal
+    |     conn = self._connection_for_bind(bind)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2108, in _connection_for_bind
+    |     return trans._connection_for_bind(engine, execution_options)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "<string>", line 2, in _connection_for_bind
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    |     ret_value = fn(self, *arg, **kw)
+    |                 ^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1187, in _connection_for_bind
+    |     conn = bind.connect()
+    |            ^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    |     return self._connection_cls(self)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    |     self._dbapi_connection = engine.raw_connection()
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    |     return self.pool.connect()
+    |            ^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    |     return _ConnectionFairy._checkout(self)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    |     fairy = _ConnectionRecord.checkout(pool)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    |     rec = pool._do_get()
+    |           ^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 166, in _do_get
+    |     raise exc.TimeoutError(
+    | sqlalchemy.exc.TimeoutError: QueuePool limit of size 2 overflow 1 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/http_access_log.py", line 83, in __call__
+    await self.app(scope, receive, capture_send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 29, in __call__
+    await responder(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 130, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 46, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 49, in dispatch
+    new_user, current_user = await self._refresh_user(current_token)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 94, in _refresh_user
+    user = await resolve_user_from_token(current_token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/core_api/security.py", line 121, in resolve_user_from_token
+    return await get_auth_manager().get_user_from_token(token_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/managers/base_auth_manager.py", line 152, in get_user_from_token
+    if (jti := payload.get("jti")) and RevokedToken.is_revoked(jti):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/utils/session.py", line 100, in wrapper
+    return func(*args, session=session, **kwargs)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/models/revoked_token.py", line 61, in is_revoked
+    return bool(session.scalar(select(exists().where(cls.jti == jti))))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2399, in scalar
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1187, in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 166, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 2 overflow 1 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+2026-11-28T18:51:58.193841Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39712 duration_us=60301520 loc=http_access_log.py:98 method=GET path=/api/v2/dags/~/dagRuns query='limit=1&state=running&state=queued' status_code=500
+2026-11-28T18:51:58.194503Z [error    ] Exception in ASGI application
+ [uvicorn.error] loc=httptools_impl.py:426
+Traceback (most recent call last):
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/http_access_log.py", line 83, in __call__
+    await self.app(scope, receive, capture_send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 29, in __call__
+    await responder(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 130, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 46, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 61, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 674, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 330, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/core_api/routes/public/dag_run.py", line 538, in get_dag_runs
+    dag_run_select, total_entries = paginated_select(
+                                    ^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/utils/session.py", line 98, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/db/common.py", line 167, in paginated_select
+    total_entries = get_query_count(statement, session=session)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/utils/db.py", line 1752, in get_query_count
+    result = session.scalar(count_stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2399, in scalar
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1187, in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 166, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 2 overflow 1 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+2026-11-28T18:51:58.207789Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39700 duration_us=60166228 loc=http_access_log.py:98 method=GET path=/api/v2/pools query= status_code=500
+2026-11-28T18:51:58.207945Z [error    ] Exception in ASGI application
+ [uvicorn.error] loc=httptools_impl.py:426
+Traceback (most recent call last):
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/http_access_log.py", line 83, in __call__
+    await self.app(scope, receive, capture_send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 29, in __call__
+    await responder(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 130, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 46, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 61, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 695, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 306, in serialize_response
+    return serializer(
+           ^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/_compat/v2.py", line 231, in serialize_json
+    return self._type_adapter.dump_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/pydantic/type_adapter.py", line 677, in dump_json
+    return self.serializer.to_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.PydanticSerializationError: Error serializing to JSON: TimeoutError: QueuePool limit of size 2 overflow 1 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+2026-11-28T18:51:58.210721Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39720 duration_us=60260227 loc=http_access_log.py:98 method=GET path=/ui/dags query='limit=10&is_favorite=true' status_code=200
+2026-11-28T18:51:58.210885Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39706 duration_us=60143936 loc=http_access_log.py:98 method=GET path=/ui/dashboard/historical_metrics_data query='start_date=2026-11-27T18%3A50%3A57.807Z' status_code=200
+2026-11-28T18:51:58.211296Z [info     ] request finished               [http.access] client_addr=127.0.0.1:57896 duration_us=20248 loc=http_access_log.py:98 method=GET path=/ query= status_code=200
+2026-11-28T18:51:58.251808Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60332 duration_us=15068 loc=http_access_log.py:98 method=GET path=/static/assets/preload-helper-DeRbloyc.js query= status_code=200
+2026-11-28T18:51:58.255732Z [info     ] request finished               [http.access] client_addr=127.0.0.1:39714 duration_us=60166852 loc=http_access_log.py:98 method=GET path=/api/v2/assets/events query='limit=6&order_by=-timestamp&timestamp_gte=2026-11-27T18%3A50%3A57.807Z&timestamp_lte=2026-11-28T18%3A50%3A57.807Z' status_code=200
+2026-11-28T18:51:58.478311Z [info     ] request finished               [http.access] client_addr=127.0.0.1:57896 duration_us=243924 loc=http_access_log.py:98 method=GET path=/static/assets/index-C6RXW4nO.js query= status_code=200
+2026-11-28T18:51:59.290898Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60332 duration_us=4267 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=401
+2026-11-28T18:51:59.291331Z [info     ] request finished               [http.access] client_addr=127.0.0.1:57896 duration_us=5590 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=200
+2026-11-28T18:51:59.326206Z [info     ] request finished               [http.access] client_addr=127.0.0.1:57896 duration_us=2474 loc=http_access_log.py:98 method=GET path=/api/v2/auth/login query='next=%2F' status_code=307
+2026-11-28T18:51:59.327274Z [info     ] request finished               [http.access] client_addr=127.0.0.1:57896 duration_us=501 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=401
+2026-11-28T18:51:59.332026Z [info     ] request finished               [http.access] client_addr=127.0.0.1:57896 duration_us=2602 loc=http_access_log.py:98 method=GET path=/auth/login query='next=%2F' status_code=200
+2026-11-28T18:51:59.350085Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60332 duration_us=14433 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/common.json query='v=3.2.2' status_code=200
+2026-11-28T18:51:59.350561Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60354 duration_us=12927 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/browse.json query='v=3.2.2' status_code=200
+2026-11-28T18:51:59.352980Z [info     ] request finished               [http.access] client_addr=127.0.0.1:57896 duration_us=16272 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dashboard.json query='v=3.2.2' status_code=200
+2026-11-28T18:51:59.355165Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60334 duration_us=18109 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dags.json query='v=3.2.2' status_code=200
+2026-11-28T18:51:59.355285Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60340 duration_us=18043 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/admin.json query='v=3.2.2' status_code=200
+2026-11-28T18:51:59.356557Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60360 duration_us=18863 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/assets.json query='v=3.2.2' status_code=200
+2026-11-28T18:51:59.424700Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=68633 loc=http_access_log.py:98 method=GET path=/auth/static/assets/index-D1-zjZbD.js query= status_code=200
+2026-11-28T18:51:59.625912Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=7521 loc=http_access_log.py:98 method=GET path=/auth/static/pin_32.png query= status_code=200
+2026-11-28T18:51:59.748402Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=6567 loc=http_access_log.py:98 method=POST path=/auth/token query= status_code=201
+2026-11-28T18:51:59.769311Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=7702 loc=http_access_log.py:98 method=GET path=/ query= status_code=200
+2026-11-28T18:51:59.953725Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=15984 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=200
+2026-11-28T18:51:59.955622Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60374 duration_us=11481 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=200
+2026-11-28T18:52:00.328250Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60374 duration_us=48546 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/common.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:00.332200Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=46275 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dashboard.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:00.332352Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60398 duration_us=24148 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dags.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:00.356713Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60418 duration_us=41655 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/assets.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:00.356900Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60412 duration_us=43767 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/browse.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:00.357427Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60408 duration_us=46467 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/admin.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:00.358609Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60408 duration_us=11119 loc=http_access_log.py:98 method=GET path=/ui/auth/menus query= status_code=200
+2026-11-28T18:52:00.359172Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60412 duration_us=10331 loc=http_access_log.py:98 method=GET path=/ui/auth/me query= status_code=200
+2026-11-28T18:52:00.365793Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60398 duration_us=19893 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dag.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:00.367850Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60418 duration_us=16393 loc=http_access_log.py:98 method=GET path=/api/v2/plugins query= status_code=200
+2026-11-28T18:52:00.376866Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60374 duration_us=43570 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/components.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:00.377845Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=36869 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/hitl.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:00.380320Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60418 duration_us=11291 loc=http_access_log.py:98 method=GET path=/api/v2/plugins/importErrors query= status_code=200
+2026-11-28T18:52:00.437936Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60374 duration_us=64924 loc=http_access_log.py:98 method=GET path=/ui/dashboard/dag_stats query= status_code=200
+2026-11-28T18:52:00.456340Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60398 duration_us=90360 loc=http_access_log.py:98 method=GET path=/api/v2/importErrors query='limit=1' status_code=200
+2026-11-28T18:52:00.468178Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=92820 loc=http_access_log.py:98 method=GET path=/ui/dags query='limit=10&is_favorite=true' status_code=200
+2026-11-28T18:52:00.534102Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=59953 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=200
+2026-11-28T18:52:00.544726Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60412 duration_us=182583 loc=http_access_log.py:98 method=GET path=/api/v2/dags/~/dagRuns/~/hitlDetails query='state=deferred&response_received=false' status_code=200
+2026-11-28T18:52:00.545175Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60408 duration_us=185889 loc=http_access_log.py:98 method=GET path=/api/v2/dags/~/dagRuns query='limit=1&state=running&state=queued' status_code=200
+2026-11-28T18:52:00.549027Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60418 duration_us=118087 loc=http_access_log.py:98 method=GET path=/api/v2/pools query= status_code=200
+2026-11-28T18:52:00.550262Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60382 duration_us=15913 loc=http_access_log.py:98 method=GET path=/static/pin_32.png query= status_code=200
+2026-11-28T18:52:00.553078Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60374 duration_us=113227 loc=http_access_log.py:98 method=GET path=/ui/dashboard/historical_metrics_data query='start_date=2026-11-27T18%3A52%3A00.187Z' status_code=200
+2026-11-28T18:52:00.562479Z [info     ] request finished               [http.access] client_addr=127.0.0.1:60398 duration_us=102932 loc=http_access_log.py:98 method=GET path=/api/v2/assets/events query='limit=6&order_by=-timestamp&timestamp_gte=2026-11-27T18%3A52%3A00.187Z&timestamp_lte=2026-11-28T18%3A52%3A00.187Z' status_code=200
+2026-11-28T18:52:35.271236Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32986 duration_us=6639 loc=http_access_log.py:98 method=GET path=/ query= status_code=200
+2026-11-28T18:52:35.350488Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=11957 loc=http_access_log.py:98 method=GET path=/static/assets/preload-helper-DeRbloyc.js query= status_code=200
+2026-11-28T18:52:35.934775Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32986 duration_us=597744 loc=http_access_log.py:98 method=GET path=/static/assets/index-C6RXW4nO.js query= status_code=200
+2026-11-28T18:52:36.783498Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32986 duration_us=1748 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=200
+2026-11-28T18:52:36.791561Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=4457 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=401
+2026-11-28T18:52:36.819687Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=5708 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=401
+2026-11-28T18:52:36.851134Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32986 duration_us=32990 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/common.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:36.851355Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33020 duration_us=27107 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/admin.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:36.851947Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33008 duration_us=32512 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dags.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:36.853746Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=23346 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/browse.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:36.855748Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33030 duration_us=24367 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/assets.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:36.856155Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32992 duration_us=37236 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dashboard.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:36.858200Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33020 duration_us=13209 loc=http_access_log.py:98 method=GET path=/api/v2/auth/login query='next=%2F' status_code=307
+2026-11-28T18:52:36.859270Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33008 duration_us=10426 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/hitl.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:36.866067Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33008 duration_us=4837 loc=http_access_log.py:98 method=GET path=/auth/login query='next=%2F' status_code=200
+2026-11-28T18:52:36.873852Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=24877 loc=http_access_log.py:98 method=GET path=/static/pin_32.png query= status_code=200
+2026-11-28T18:52:36.874442Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32986 duration_us=28028 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/components.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:36.953836Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=74704 loc=http_access_log.py:98 method=GET path=/auth/static/assets/index-D1-zjZbD.js query= status_code=200
+2026-11-28T18:52:37.201333Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=1973 loc=http_access_log.py:98 method=GET path=/auth/static/pin_32.png query= status_code=200
+2026-11-28T18:52:37.300453Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=4054 loc=http_access_log.py:98 method=POST path=/auth/token query= status_code=201
+2026-11-28T18:52:37.319741Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=4598 loc=http_access_log.py:98 method=GET path=/ query= status_code=200
+2026-11-28T18:52:37.516175Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=21521 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=200
+2026-11-28T18:52:37.516666Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33008 duration_us=17058 loc=http_access_log.py:98 method=GET path=/ui/config query= status_code=200
+2026-11-28T18:52:37.790998Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33020 duration_us=10907 loc=http_access_log.py:98 method=GET path=/ui/auth/menus query= status_code=200
+2026-11-28T18:52:37.791196Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32992 duration_us=9464 loc=http_access_log.py:98 method=GET path=/ui/auth/me query= status_code=200
+2026-11-28T18:52:37.800925Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32992 duration_us=5261 loc=http_access_log.py:98 method=GET path=/api/v2/version query= status_code=200
+2026-11-28T18:52:37.801173Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=25348 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/dag.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:37.801337Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33030 duration_us=17982 loc=http_access_log.py:98 method=GET path=/api/v2/plugins query= status_code=200
+2026-11-28T18:52:37.819142Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33008 duration_us=52804 loc=http_access_log.py:98 method=GET path=/static/i18n/locales/en/components.json query='v=3.2.2' status_code=200
+2026-11-28T18:52:37.823572Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=17449 loc=http_access_log.py:98 method=GET path=/api/v2/plugins/importErrors query= status_code=200
+2026-11-28T18:52:37.873752Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32992 duration_us=64361 loc=http_access_log.py:98 method=GET path=/ui/dashboard/dag_stats query= status_code=200
+2026-11-28T18:52:37.936917Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33020 duration_us=143359 loc=http_access_log.py:98 method=GET path=/api/v2/dags/~/dagRuns/~/hitlDetails query='state=deferred&response_received=false' status_code=200
+2026-11-28T18:52:37.948018Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33008 duration_us=146044 loc=http_access_log.py:98 method=GET path=/api/v2/importErrors query='limit=1' status_code=200
+2026-11-28T18:52:37.952220Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33030 duration_us=137331 loc=http_access_log.py:98 method=GET path=/ui/dags query='limit=10&is_favorite=true' status_code=200
+2026-11-28T18:54:08.040301Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33030 duration_us=60028014 loc=http_access_log.py:98 method=GET path=/api/v2/dagTags query='limit=10&offset=0&order_by=name&tag_name_prefix_pattern=' status_code=500
+2026-11-28T18:54:08.042801Z [error    ] Exception in ASGI application
+ [uvicorn.error] loc=httptools_impl.py:426
+  + Exception Group Traceback (most recent call last):
+  |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 81, in collapse_excgroups
+  |     yield
+  |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 192, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    |     raise exc
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/http_access_log.py", line 83, in __call__
+    |     await self.app(scope, receive, capture_send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 29, in __call__
+    |     await responder(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 130, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 46, in __call__
+    |     await self.app(scope, receive, self.send_with_compression)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 191, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    |     raise exc
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 193, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 49, in dispatch
+    |     new_user, current_user = await self._refresh_user(current_token)
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 94, in _refresh_user
+    |     user = await resolve_user_from_token(current_token)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/core_api/security.py", line 121, in resolve_user_from_token
+    |     return await get_auth_manager().get_user_from_token(token_str)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/managers/base_auth_manager.py", line 152, in get_user_from_token
+    |     if (jti := payload.get("jti")) and RevokedToken.is_revoked(jti):
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/utils/session.py", line 100, in wrapper
+    |     return func(*args, session=session, **kwargs)  # type: ignore[arg-type]
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/models/revoked_token.py", line 61, in is_revoked
+    |     return bool(session.scalar(select(exists().where(cls.jti == jti))))
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2399, in scalar
+    |     return self._execute_internal(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2239, in _execute_internal
+    |     conn = self._connection_for_bind(bind)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2108, in _connection_for_bind
+    |     return trans._connection_for_bind(engine, execution_options)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "<string>", line 2, in _connection_for_bind
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    |     ret_value = fn(self, *arg, **kw)
+    |                 ^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1187, in _connection_for_bind
+    |     conn = bind.connect()
+    |            ^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    |     return self._connection_cls(self)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    |     self._dbapi_connection = engine.raw_connection()
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    |     return self.pool.connect()
+    |            ^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    |     return _ConnectionFairy._checkout(self)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    |     fairy = _ConnectionRecord.checkout(pool)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    |     rec = pool._do_get()
+    |           ^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 166, in _do_get
+    |     raise exc.TimeoutError(
+    | sqlalchemy.exc.TimeoutError: QueuePool limit of size 2 overflow 1 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/http_access_log.py", line 83, in __call__
+    await self.app(scope, receive, capture_send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 29, in __call__
+    await responder(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 130, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 46, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 49, in dispatch
+    new_user, current_user = await self._refresh_user(current_token)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 94, in _refresh_user
+    user = await resolve_user_from_token(current_token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/core_api/security.py", line 121, in resolve_user_from_token
+    return await get_auth_manager().get_user_from_token(token_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/managers/base_auth_manager.py", line 152, in get_user_from_token
+    if (jti := payload.get("jti")) and RevokedToken.is_revoked(jti):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/utils/session.py", line 100, in wrapper
+    return func(*args, session=session, **kwargs)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/models/revoked_token.py", line 61, in is_revoked
+    return bool(session.scalar(select(exists().where(cls.jti == jti))))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2399, in scalar
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1187, in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 166, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 2 overflow 1 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+2026-11-28T18:54:08.047392Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33008 duration_us=30032765 loc=http_access_log.py:98 method=GET path=/ui/dags query='dag_runs_limit=14&limit=50&offset=0&tags_match_mode=any&exclude_stale=true&order_by=dag_display_name' status_code=500
+2026-11-28T18:54:08.047678Z [error    ] Exception in ASGI application
+ [uvicorn.error] loc=httptools_impl.py:426
+  + Exception Group Traceback (most recent call last):
+  |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 81, in collapse_excgroups
+  |     yield
+  |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 192, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    |     raise exc
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/http_access_log.py", line 83, in __call__
+    |     await self.app(scope, receive, capture_send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 29, in __call__
+    |     await responder(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 130, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 46, in __call__
+    |     await self.app(scope, receive, self.send_with_compression)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 191, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    |     raise exc
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 193, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 49, in dispatch
+    |     new_user, current_user = await self._refresh_user(current_token)
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 94, in _refresh_user
+    |     user = await resolve_user_from_token(current_token)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/core_api/security.py", line 121, in resolve_user_from_token
+    |     return await get_auth_manager().get_user_from_token(token_str)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/managers/base_auth_manager.py", line 152, in get_user_from_token
+    |     if (jti := payload.get("jti")) and RevokedToken.is_revoked(jti):
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/utils/session.py", line 100, in wrapper
+    |     return func(*args, session=session, **kwargs)  # type: ignore[arg-type]
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/models/revoked_token.py", line 61, in is_revoked
+    |     return bool(session.scalar(select(exists().where(cls.jti == jti))))
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2399, in scalar
+    |     return self._execute_internal(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2239, in _execute_internal
+    |     conn = self._connection_for_bind(bind)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2108, in _connection_for_bind
+    |     return trans._connection_for_bind(engine, execution_options)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "<string>", line 2, in _connection_for_bind
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    |     ret_value = fn(self, *arg, **kw)
+    |                 ^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1187, in _connection_for_bind
+    |     conn = bind.connect()
+    |            ^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    |     return self._connection_cls(self)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    |     self._dbapi_connection = engine.raw_connection()
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    |     return self.pool.connect()
+    |            ^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    |     return _ConnectionFairy._checkout(self)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    |     fairy = _ConnectionRecord.checkout(pool)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    |     rec = pool._do_get()
+    |           ^^^^^^^^^^^^^^
+    |   File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 166, in _do_get
+    |     raise exc.TimeoutError(
+    | sqlalchemy.exc.TimeoutError: QueuePool limit of size 2 overflow 1 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/http_access_log.py", line 83, in __call__
+    await self.app(scope, receive, capture_send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 29, in __call__
+    await responder(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 130, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 46, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 49, in dispatch
+    new_user, current_user = await self._refresh_user(current_token)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 94, in _refresh_user
+    user = await resolve_user_from_token(current_token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/core_api/security.py", line 121, in resolve_user_from_token
+    return await get_auth_manager().get_user_from_token(token_str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/managers/base_auth_manager.py", line 152, in get_user_from_token
+    if (jti := payload.get("jti")) and RevokedToken.is_revoked(jti):
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/utils/session.py", line 100, in wrapper
+    return func(*args, session=session, **kwargs)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/models/revoked_token.py", line 61, in is_revoked
+    return bool(session.scalar(select(exists().where(cls.jti == jti))))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2399, in scalar
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2239, in _execute_internal
+    conn = self._connection_for_bind(bind)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2108, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1187, in _connection_for_bind
+    conn = bind.connect()
+           ^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 166, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 2 overflow 1 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+2026-11-28T18:54:08.054874Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32992 duration_us=90173766 loc=http_access_log.py:98 method=GET path=/api/v2/pools query= status_code=500
+2026-11-28T18:54:08.055045Z [error    ] Exception in ASGI application
+ [uvicorn.error] loc=httptools_impl.py:426
+Traceback (most recent call last):
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/common/http_access_log.py", line 83, in __call__
+    await self.app(scope, receive, capture_send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 29, in __call__
+    await responder(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 130, in __call__
+    await super().__call__(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 46, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/api_fastapi/auth/middlewares/refresh_token.py", line 61, in dispatch
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 695, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/routing.py", line 306, in serialize_response
+    return serializer(
+           ^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/fastapi/_compat/v2.py", line 231, in serialize_json
+    return self._type_adapter.dump_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/pydantic/type_adapter.py", line 677, in dump_json
+    return self.serializer.to_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.PydanticSerializationError: Error serializing to JSON: TimeoutError: QueuePool limit of size 2 overflow 1 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+2026-11-28T18:54:08.056581Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33036 duration_us=90271095 loc=http_access_log.py:98 method=GET path=/api/v2/dags/~/dagRuns query='limit=1&state=running&state=queued' status_code=200
+2026-11-28T18:54:08.057991Z [info     ] request finished               [http.access] client_addr=127.0.0.1:32990 duration_us=90130196 loc=http_access_log.py:98 method=GET path=/ui/dashboard/historical_metrics_data query='start_date=2026-11-27T18%3A52%3A37.704Z' status_code=200
+2026-11-28T18:54:08.058261Z [info     ] request finished               [http.access] client_addr=127.0.0.1:55606 duration_us=7348 loc=http_access_log.py:98 method=GET path=/ query= status_code=200
+2026-11-28T18:54:08.059542Z [info     ] request finished               [http.access] client_addr=127.0.0.1:33020 duration_us=90117845 loc=http_access_log.py:98 method=GET path=/api/v2/assets/events query='limit=6&order_by=-timestamp&timestamp_gte=2026-11-27T18%3A52%3A37.704Z&timestamp_lte=2026-11-28T18%3A52%3A37.704Z' status_code=200
+2026-11-28T18:54:17.413962Z [info     ] request finished               [http.access] client_addr=127.0.0.1:45290 duration_us=2003 loc=http_access_log.py:98 method=GET path=/ query= status_code=200
+2026-11-28T18:55:18.992582Z [info     ] Shutting down                  [uvicorn.error] loc=server.py:272
+2026-11-28T18:55:19.093534Z [info     ] Waiting for application shutdown. [uvicorn.error] loc=on.py:67
+2026-11-28T18:55:19.094967Z [info     ] Application shutdown complete. [uvicorn.error] loc=on.py:76
+2026-11-28T18:55:19.095142Z [info     ] Finished server process [7525] [uvicorn.error] loc=server.py:102

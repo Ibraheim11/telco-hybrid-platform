@@ -1,0 +1,487 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_airflow_state.py",
+    "batch-delivery-290f9141"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:47:16.631638+00:00",
+  "finished_at_utc": "2026-11-28T18:49:14.960851+00:00",
+  "exit_code": 0,
+  "seconds": 118.33,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 7996301312
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 8090931200
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 8128655360
+    },
+    {
+      "seconds": 3.0,
+      "memory_current_bytes": 8143384576
+    },
+    {
+      "seconds": 4.0,
+      "memory_current_bytes": 8167288832
+    },
+    {
+      "seconds": 5.01,
+      "memory_current_bytes": 8268664832
+    },
+    {
+      "seconds": 6.02,
+      "memory_current_bytes": 8535625728
+    },
+    {
+      "seconds": 7.02,
+      "memory_current_bytes": 8589836288
+    },
+    {
+      "seconds": 8.02,
+      "memory_current_bytes": 8589873152
+    },
+    {
+      "seconds": 9.02,
+      "memory_current_bytes": 7962394624
+    },
+    {
+      "seconds": 10.02,
+      "memory_current_bytes": 8194478080
+    },
+    {
+      "seconds": 11.03,
+      "memory_current_bytes": 8345628672
+    },
+    {
+      "seconds": 12.03,
+      "memory_current_bytes": 8589803520
+    },
+    {
+      "seconds": 13.03,
+      "memory_current_bytes": 8589877248
+    },
+    {
+      "seconds": 14.04,
+      "memory_current_bytes": 8589934592
+    },
+    {
+      "seconds": 15.04,
+      "memory_current_bytes": 8589836288
+    },
+    {
+      "seconds": 16.04,
+      "memory_current_bytes": 8585728000
+    },
+    {
+      "seconds": 17.04,
+      "memory_current_bytes": 8589930496
+    },
+    {
+      "seconds": 18.04,
+      "memory_current_bytes": 8589852672
+    },
+    {
+      "seconds": 19.05,
+      "memory_current_bytes": 8589922304
+    },
+    {
+      "seconds": 20.06,
+      "memory_current_bytes": 8589856768
+    },
+    {
+      "seconds": 21.07,
+      "memory_current_bytes": 8589828096
+    },
+    {
+      "seconds": 22.07,
+      "memory_current_bytes": 8589828096
+    },
+    {
+      "seconds": 23.07,
+      "memory_current_bytes": 8576155648
+    },
+    {
+      "seconds": 24.09,
+      "memory_current_bytes": 8589881344
+    },
+    {
+      "seconds": 25.1,
+      "memory_current_bytes": 8589930496
+    },
+    {
+      "seconds": 26.11,
+      "memory_current_bytes": 8588804096
+    },
+    {
+      "seconds": 27.13,
+      "memory_current_bytes": 8589926400
+    },
+    {
+      "seconds": 28.14,
+      "memory_current_bytes": 8589910016
+    },
+    {
+      "seconds": 29.15,
+      "memory_current_bytes": 8589824000
+    },
+    {
+      "seconds": 30.16,
+      "memory_current_bytes": 8589840384
+    },
+    {
+      "seconds": 31.16,
+      "memory_current_bytes": 8589848576
+    },
+    {
+      "seconds": 32.16,
+      "memory_current_bytes": 8589803520
+    },
+    {
+      "seconds": 33.16,
+      "memory_current_bytes": 8589852672
+    },
+    {
+      "seconds": 34.17,
+      "memory_current_bytes": 8587784192
+    },
+    {
+      "seconds": 35.18,
+      "memory_current_bytes": 8589864960
+    },
+    {
+      "seconds": 36.2,
+      "memory_current_bytes": 8589340672
+    },
+    {
+      "seconds": 37.22,
+      "memory_current_bytes": 8589819904
+    },
+    {
+      "seconds": 38.22,
+      "memory_current_bytes": 8589799424
+    },
+    {
+      "seconds": 39.22,
+      "memory_current_bytes": 8589881344
+    },
+    {
+      "seconds": 40.22,
+      "memory_current_bytes": 8589922304
+    },
+    {
+      "seconds": 41.22,
+      "memory_current_bytes": 8589930496
+    },
+    {
+      "seconds": 42.22,
+      "memory_current_bytes": 8589807616
+    },
+    {
+      "seconds": 43.22,
+      "memory_current_bytes": 8580542464
+    },
+    {
+      "seconds": 44.22,
+      "memory_current_bytes": 8588500992
+    },
+    {
+      "seconds": 45.22,
+      "memory_current_bytes": 8589885440
+    },
+    {
+      "seconds": 46.22,
+      "memory_current_bytes": 8589828096
+    },
+    {
+      "seconds": 47.22,
+      "memory_current_bytes": 8584921088
+    },
+    {
+      "seconds": 48.23,
+      "memory_current_bytes": 8589873152
+    },
+    {
+      "seconds": 49.23,
+      "memory_current_bytes": 8571170816
+    },
+    {
+      "seconds": 50.23,
+      "memory_current_bytes": 8589897728
+    },
+    {
+      "seconds": 51.23,
+      "memory_current_bytes": 8589897728
+    },
+    {
+      "seconds": 52.23,
+      "memory_current_bytes": 8566800384
+    },
+    {
+      "seconds": 53.23,
+      "memory_current_bytes": 8589864960
+    },
+    {
+      "seconds": 54.24,
+      "memory_current_bytes": 8566349824
+    },
+    {
+      "seconds": 55.24,
+      "memory_current_bytes": 8586661888
+    },
+    {
+      "seconds": 56.24,
+      "memory_current_bytes": 8135278592
+    },
+    {
+      "seconds": 57.24,
+      "memory_current_bytes": 5138509824
+    },
+    {
+      "seconds": 58.24,
+      "memory_current_bytes": 5141508096
+    },
+    {
+      "seconds": 59.24,
+      "memory_current_bytes": 5238480896
+    },
+    {
+      "seconds": 60.24,
+      "memory_current_bytes": 5327396864
+    },
+    {
+      "seconds": 61.25,
+      "memory_current_bytes": 5458186240
+    },
+    {
+      "seconds": 62.25,
+      "memory_current_bytes": 5649571840
+    },
+    {
+      "seconds": 63.25,
+      "memory_current_bytes": 5898420224
+    },
+    {
+      "seconds": 64.25,
+      "memory_current_bytes": 6062002176
+    },
+    {
+      "seconds": 65.25,
+      "memory_current_bytes": 6109642752
+    },
+    {
+      "seconds": 66.25,
+      "memory_current_bytes": 6276866048
+    },
+    {
+      "seconds": 67.25,
+      "memory_current_bytes": 6380761088
+    },
+    {
+      "seconds": 68.26,
+      "memory_current_bytes": 6642475008
+    },
+    {
+      "seconds": 69.26,
+      "memory_current_bytes": 6746435584
+    },
+    {
+      "seconds": 70.26,
+      "memory_current_bytes": 6774640640
+    },
+    {
+      "seconds": 71.26,
+      "memory_current_bytes": 6806581248
+    },
+    {
+      "seconds": 72.26,
+      "memory_current_bytes": 6821920768
+    },
+    {
+      "seconds": 73.26,
+      "memory_current_bytes": 6861357056
+    },
+    {
+      "seconds": 74.26,
+      "memory_current_bytes": 6862667776
+    },
+    {
+      "seconds": 75.26,
+      "memory_current_bytes": 6324961280
+    },
+    {
+      "seconds": 76.26,
+      "memory_current_bytes": 5648252928
+    },
+    {
+      "seconds": 77.26,
+      "memory_current_bytes": 5734494208
+    },
+    {
+      "seconds": 78.26,
+      "memory_current_bytes": 5913481216
+    },
+    {
+      "seconds": 79.27,
+      "memory_current_bytes": 6140968960
+    },
+    {
+      "seconds": 80.28,
+      "memory_current_bytes": 6242996224
+    },
+    {
+      "seconds": 81.28,
+      "memory_current_bytes": 6376411136
+    },
+    {
+      "seconds": 82.28,
+      "memory_current_bytes": 6629498880
+    },
+    {
+      "seconds": 83.28,
+      "memory_current_bytes": 6744084480
+    },
+    {
+      "seconds": 84.28,
+      "memory_current_bytes": 6751424512
+    },
+    {
+      "seconds": 85.28,
+      "memory_current_bytes": 6782263296
+    },
+    {
+      "seconds": 86.28,
+      "memory_current_bytes": 6817443840
+    },
+    {
+      "seconds": 87.28,
+      "memory_current_bytes": 6851067904
+    },
+    {
+      "seconds": 88.28,
+      "memory_current_bytes": 6716112896
+    },
+    {
+      "seconds": 89.28,
+      "memory_current_bytes": 5631586304
+    },
+    {
+      "seconds": 90.28,
+      "memory_current_bytes": 5749129216
+    },
+    {
+      "seconds": 91.28,
+      "memory_current_bytes": 5964091392
+    },
+    {
+      "seconds": 92.29,
+      "memory_current_bytes": 6435053568
+    },
+    {
+      "seconds": 93.29,
+      "memory_current_bytes": 6743527424
+    },
+    {
+      "seconds": 94.29,
+      "memory_current_bytes": 6903369728
+    },
+    {
+      "seconds": 95.29,
+      "memory_current_bytes": 7144751104
+    },
+    {
+      "seconds": 96.29,
+      "memory_current_bytes": 7269588992
+    },
+    {
+      "seconds": 97.29,
+      "memory_current_bytes": 7490277376
+    },
+    {
+      "seconds": 98.29,
+      "memory_current_bytes": 7770882048
+    },
+    {
+      "seconds": 99.29,
+      "memory_current_bytes": 7944404992
+    },
+    {
+      "seconds": 100.29,
+      "memory_current_bytes": 8148213760
+    },
+    {
+      "seconds": 101.29,
+      "memory_current_bytes": 8364732416
+    },
+    {
+      "seconds": 102.29,
+      "memory_current_bytes": 8589848576
+    },
+    {
+      "seconds": 103.29,
+      "memory_current_bytes": 8589873152
+    },
+    {
+      "seconds": 104.29,
+      "memory_current_bytes": 8589811712
+    },
+    {
+      "seconds": 105.3,
+      "memory_current_bytes": 8574464000
+    },
+    {
+      "seconds": 106.3,
+      "memory_current_bytes": 8589914112
+    },
+    {
+      "seconds": 107.3,
+      "memory_current_bytes": 8589852672
+    },
+    {
+      "seconds": 108.3,
+      "memory_current_bytes": 8589819904
+    },
+    {
+      "seconds": 109.3,
+      "memory_current_bytes": 8589897728
+    },
+    {
+      "seconds": 110.31,
+      "memory_current_bytes": 8588353536
+    },
+    {
+      "seconds": 111.31,
+      "memory_current_bytes": 8589889536
+    },
+    {
+      "seconds": 112.31,
+      "memory_current_bytes": 8589832192
+    },
+    {
+      "seconds": 113.32,
+      "memory_current_bytes": 8589914112
+    },
+    {
+      "seconds": 114.32,
+      "memory_current_bytes": 8555200512
+    },
+    {
+      "seconds": 115.32,
+      "memory_current_bytes": 8588488704
+    },
+    {
+      "seconds": 116.32,
+      "memory_current_bytes": 8495095808
+    },
+    {
+      "seconds": 117.32,
+      "memory_current_bytes": 6077906944
+    }
+  ],
+  "output_file": "batch-terminal.txt"
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".venv-airflow/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_airflow_orchestration.py",
+    "-q"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:36:35.213806+00:00",
+  "finished_at_utc": "2026-11-28T18:36:39.221639+00:00",
+  "exit_code": 0,
+  "output": "........................................................................ [ 93%]\n.....                                                                    [100%]\n=============================== warnings summary ===============================\n.venv-airflow/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n77 passed, 1 warning in 2.43s\n"
+}

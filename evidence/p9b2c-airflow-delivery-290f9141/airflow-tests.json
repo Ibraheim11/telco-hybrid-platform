@@ -1,0 +1,33 @@
+{
+  "command": [
+    ".venv-airflow/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_airflow_orchestration.py",
+    "-q"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:52:04.135573+00:00",
+  "finished_at_utc": "2026-11-28T18:52:08.143690+00:00",
+  "exit_code": 1,
+  "seconds": 4.01,
+  "samples": [
+    {
+      "seconds": 0.01,
+      "memory_current_bytes": 6405054464
+    },
+    {
+      "seconds": 1.01,
+      "memory_current_bytes": 6576275456
+    },
+    {
+      "seconds": 2.01,
+      "memory_current_bytes": 6556598272
+    },
+    {
+      "seconds": 3.01,
+      "memory_current_bytes": 6651236352
+    }
+  ],
+  "output_file": "airflow-tests.txt"
+}

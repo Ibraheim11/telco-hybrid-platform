@@ -1,0 +1,40 @@
+{
+  "command": [
+    "docker",
+    "build",
+    "--progress=plain",
+    "--add-host",
+    "proxy:172.31.10.109",
+    "--secret",
+    "id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt",
+    "--build-arg",
+    "HTTPS_PROXY",
+    "--build-arg",
+    "HTTP_PROXY",
+    "-f",
+    "/tmp/telco-build-delivery-290f9141/Dockerfile.batch",
+    "-t",
+    "telco-delivery-batch:delivery-290f9141",
+    "/workspace/telco-hybrid-platform"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:42:31.763442+00:00",
+  "finished_at_utc": "2026-11-28T18:42:34.765056+00:00",
+  "exit_code": 1,
+  "seconds": 3.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 960589824
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 1074503680
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 1173782528
+    }
+  ],
+  "output_file": "build-batch-proxy-resolved.txt"
+}

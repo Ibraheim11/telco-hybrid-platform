@@ -1,0 +1,19 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "docker-compose.yml",
+    "-f",
+    "docker-compose.ml.yml",
+    "--profile",
+    "ml",
+    "config",
+    "--quiet"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:34:44.712380+00:00",
+  "finished_at_utc": "2026-11-28T18:34:44.808094+00:00",
+  "exit_code": 0,
+  "output": ""
+}

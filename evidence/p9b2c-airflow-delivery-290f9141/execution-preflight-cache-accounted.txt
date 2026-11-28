@@ -1,0 +1,51 @@
+{
+  "fixture_scope": "80 synthetic customers, 160 events on two dates; fresh volumes/artifact directory",
+  "memory_limit_bytes": 8589934592,
+  "memory_current_bytes": 7912341504,
+  "inactive_file_bytes": 1546625024,
+  "estimated_reclaimable_clean_unmapped_file_bytes": 6127976448,
+  "estimated_effective_headroom_bytes": 6805569536,
+  "memory_events": "low 0\nhigh 0\nmax 68656\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "automatic_cron_scheduling": "False",
+  "queries": [
+    {
+      "command": [
+        "docker",
+        "ps",
+        "-a",
+        "--format",
+        "{{.ID}} {{.Names}} {{.Status}}"
+      ],
+      "exit_code": 0,
+      "output": "4a5afc896aa5 delivery-290f9141-airflow-metadata-1 Up About a minute (healthy)\n3d54e841a6c6 delivery-290f9141-postgres-1 Up About a minute (healthy)\n560260d0f9e7 telco-hybrid-platform-postgres-1 Exited (255) 7 hours ago\n"
+    },
+    {
+      "command": [
+        "docker",
+        "volume",
+        "ls",
+        "--format",
+        "{{.Name}}"
+      ],
+      "exit_code": 0,
+      "output": "delivery-290f9141_airflow_metadata\ndelivery-290f9141_postgres_data\ntelco-hybrid-platform_postgres_data\n"
+    },
+    {
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{{.ID}} {{.Driver}}"
+      ],
+      "exit_code": 0,
+      "output": "328fc26a-9d5e-49f1-ae06-58cf8447ada7 vfs\n"
+    }
+  ],
+  "fixture_source_hashes": {
+    "activity_2026-11-27.csv": "f69f1fb7c454d60b976875fb0b0bbb845387408e64c431d467245f92791968e0",
+    "activity_2026-11-26.csv": "5bdf739cae89257d8c7338498119dd6fd688037408395750f8d0749ab4a8f08e",
+    "customer_profiles.csv": "547f5a4a2477db17316ecb6b94fb8289579ae96fd665ce902badf613316ce828"
+  },
+  "dag_and_launcher_source_matches_local_fix": true,
+  "workload_limits": "Spark 1536 MiB / 1 CPU; dbt 512 MiB / 0.5 CPU; ML 768 MiB / 1 CPU; all steps sequential; no automatic retries"
+}

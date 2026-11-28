@@ -1,0 +1,26 @@
+{
+  "verified_process_groups": [
+    {
+      "pid": 7525,
+      "pgid": 7525,
+      "state": "Z",
+      "command": "airflow api_ser"
+    },
+    {
+      "pid": 7529,
+      "pgid": 7529,
+      "state": "Z",
+      "command": "airflow"
+    },
+    {
+      "pid": 8366,
+      "pgid": 8366,
+      "state": "Z",
+      "command": "airflow"
+    }
+  ],
+  "active_processes": [],
+  "owner_lease_exists": false,
+  "sanitized_airflow_process_logs_preserved": true,
+  "note": "API exited after the stop helper 20-second observation limit; no force or second signal used"
+}

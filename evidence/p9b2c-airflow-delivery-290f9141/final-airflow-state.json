@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_airflow_state.py"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:51:20.643722+00:00",
+  "finished_at_utc": "2026-11-28T18:51:21.645489+00:00",
+  "exit_code": 0,
+  "seconds": 1.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 7073918976
+    }
+  ],
+  "output_file": "final-airflow-state.txt"
+}

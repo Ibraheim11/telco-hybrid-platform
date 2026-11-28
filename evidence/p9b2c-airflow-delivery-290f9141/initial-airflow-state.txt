@@ -1,0 +1,17 @@
+{
+  "dags": [
+    {
+      "dag_id": "telco_batch_pipeline",
+      "is_paused": true
+    },
+    {
+      "dag_id": "telco_ml_training_pipeline",
+      "is_paused": true
+    }
+  ],
+  "runs": [],
+  "tasks": [],
+  "owner_lease_exists": false,
+  "memory_current_bytes": 8481804288,
+  "memory_events": "low 0\nhigh 0\nmax 68656\noom 0\noom_kill 0\noom_group_kill 0\n"
+}

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "airflow",
+    "dags",
+    "list",
+    "-o",
+    "json"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:46:10.305742+00:00",
+  "finished_at_utc": "2026-11-28T18:46:13.309753+00:00",
+  "exit_code": 0,
+  "seconds": 3.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8470224896
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 8554737664
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 8586317824
+    }
+  ],
+  "output_file": "registered-dags.txt"
+}

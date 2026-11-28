@@ -1,0 +1,26 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "docker-compose.yml",
+    "-f",
+    "docker-compose.batch.yml",
+    "--profile",
+    "batch",
+    "config",
+    "--quiet"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:52:14.308775+00:00",
+  "finished_at_utc": "2026-11-28T18:52:15.315241+00:00",
+  "exit_code": 0,
+  "seconds": 1.01,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 6351503360
+    }
+  ],
+  "output_file": "compose-batch.txt"
+}

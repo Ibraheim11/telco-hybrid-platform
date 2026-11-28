@@ -1,0 +1,63 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--group",
+    "streaming",
+    "--group",
+    "ml",
+    "python",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:52:04.244061+00:00",
+  "finished_at_utc": "2026-11-28T18:52:14.256404+00:00",
+  "exit_code": 1,
+  "seconds": 10.01,
+  "samples": [
+    {
+      "seconds": 0.01,
+      "memory_current_bytes": 6434062336
+    },
+    {
+      "seconds": 1.01,
+      "memory_current_bytes": 6569533440
+    },
+    {
+      "seconds": 2.01,
+      "memory_current_bytes": 6559481856
+    },
+    {
+      "seconds": 3.01,
+      "memory_current_bytes": 6652596224
+    },
+    {
+      "seconds": 4.01,
+      "memory_current_bytes": 6525595648
+    },
+    {
+      "seconds": 5.01,
+      "memory_current_bytes": 6551003136
+    },
+    {
+      "seconds": 6.01,
+      "memory_current_bytes": 6530834432
+    },
+    {
+      "seconds": 7.01,
+      "memory_current_bytes": 6531821568
+    },
+    {
+      "seconds": 8.01,
+      "memory_current_bytes": 6568480768
+    },
+    {
+      "seconds": 9.01,
+      "memory_current_bytes": 6577209344
+    }
+  ],
+  "output_file": "full-tests.txt"
+}

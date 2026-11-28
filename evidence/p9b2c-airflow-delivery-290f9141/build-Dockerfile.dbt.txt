@@ -1,0 +1,12 @@
+FROM python:3.11.18-slim-bookworm
+RUN --mount=type=secret,id=proxy_ca,required=true PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir uv==0.13.7
+WORKDIR /opt/deps
+COPY pyproject.toml uv.lock ./
+RUN --mount=type=secret,id=proxy_ca,required=true SSL_CERT_FILE=/run/secrets/proxy_ca uv sync --locked --only-group gold --no-dev --link-mode copy
+ENV PATH="/opt/deps/.venv/bin:${PATH}" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DBT_SEND_ANONYMOUS_USAGE_STATS=false
+RUN --mount=type=secret,id=proxy_ca,required=true sed -i 's|http://|https://|g' /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca update && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca install -y --no-install-recommends git
+WORKDIR /workspace/dbt/telco
+CMD ["dbt", "build", "--profiles-dir", "."]

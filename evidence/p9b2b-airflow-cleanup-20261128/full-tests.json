@@ -1,0 +1,20 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--group",
+    "streaming",
+    "--group",
+    "ml",
+    "python",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:36:35.247856+00:00",
+  "finished_at_utc": "2026-11-28T18:36:45.297229+00:00",
+  "exit_code": 0,
+  "output": "..................s..................................................... [ 17%]\n..................................................................s..... [ 35%]\n....................................s................................... [ 52%]\n............................................ssss........s...........ssss [ 70%]\nss..............s....................................................... [ 87%]\n...................................................                      [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /workspace/telco-hybrid-platform/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_airflow_orchestration.py:240: could not import 'airflow': No module named 'airflow'\nSKIPPED [1] tests/test_api.py:294: Requires fresh disposable PostgreSQL with explicit settings\nSKIPPED [1] tests/test_foundation.py:113: Instructor inputs distributed separately; restore locally first\nSKIPPED [1] tests/test_raw_ingestion.py:19: Set TELCO_TEST_POSTGRES=1 with explicit database settings\nSKIPPED [1] tests/test_raw_ingestion.py:33: Set TELCO_TEST_POSTGRES=1 with explicit database settings\nSKIPPED [1] tests/test_raw_ingestion.py:45: Set TELCO_TEST_POSTGRES=1 with explicit database settings\nSKIPPED [1] tests/test_raw_ingestion.py:56: Set TELCO_TEST_POSTGRES=1 with explicit database settings\nSKIPPED [1] tests/test_scoring_worker.py:217: Enable only with a fresh disposable PostgreSQL database\nSKIPPED [1] tests/test_spark_batch.py:26: Set TELCO_TEST_SPARK=1 in a Java/PySpark environment\nSKIPPED [1] tests/test_spark_batch.py:41: Set TELCO_TEST_SPARK=1 in a Java/PySpark environment\nSKIPPED [3] tests/test_spark_batch.py:50: Set TELCO_TEST_SPARK=1 in a Java/PySpark environment\nSKIPPED [1] tests/test_spark_batch.py:59: Set TELCO_TEST_SPARK=1 in a Java/PySpark environment\nSKIPPED [1] tests/test_spark_streaming.py:107: Requires a disposable Kafka topic and pristine PostgreSQL database\n396 passed, 15 skipped, 1 warning in 8.49s\n"
+}

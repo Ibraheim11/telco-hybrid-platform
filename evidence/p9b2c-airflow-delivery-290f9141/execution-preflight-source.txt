@@ -1,0 +1,33 @@
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+import sys
+sys.path.insert(0,'/tmp')
+from telco_delivery import state,work,env,root
+s={k:int(v) for k,v in (line.split() for line in Path('/sys/fs/cgroup/memory.stat').read_text().splitlines())}
+limit=int(Path('/sys/fs/cgroup/memory.max').read_text());current=int(Path('/sys/fs/cgroup/memory.current').read_text())
+reclaimable=max(0,s['file']-s['file_mapped']-s['shmem']-s['file_dirty']-s['file_writeback'])
+effective_headroom=limit-current+reclaimable
+assert effective_headroom>3*1024**3, 'Need three GiB after accounting for clean unmapped reclaimable file cache'
+assert not (work/'runtime/airflow/telco-workload-owner.json').exists()
+assert subprocess.check_output(['docker','ps','-aq','--filter','name=^/telco-phase5-workload$'],env=env).strip()==b''
+queries=[]
+for args in [
+ ['docker','ps','-a','--format','{{.ID}} {{.Names}} {{.Status}}'],
+ ['docker','volume','ls','--format','{{.Name}}'],
+ ['docker','info','--format','{{.ID}} {{.Driver}}'],
+]:
+ p=subprocess.run(args,env=env,capture_output=True,text=True,check=True)
+ queries.append({'command':args,'exit_code':p.returncode,'output':p.stdout})
+for relative in ['dags/01_batch_pipeline.py','dags/02_ml_training_pipeline.py','dags/telco_airflow/runner.py','dags/telco_airflow/operator.py']:
+ assert (work/relative).read_bytes()==(root/relative).read_bytes(),relative
+print(json.dumps({'fixture_scope':'80 synthetic customers, 160 events on two dates; fresh volumes/artifact directory',
+ 'memory_limit_bytes':limit,'memory_current_bytes':current,'inactive_file_bytes':s['inactive_file'],'estimated_reclaimable_clean_unmapped_file_bytes':reclaimable,'estimated_effective_headroom_bytes':effective_headroom,
+ 'memory_events':Path('/sys/fs/cgroup/memory.events').read_text(),
+ 'automatic_cron_scheduling':env['AIRFLOW__SCHEDULER__USE_JOB_SCHEDULE'],
+ 'queries':queries,
+ 'fixture_source_hashes':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (work/'data/source').glob('*.csv')},
+ 'dag_and_launcher_source_matches_local_fix':True,
+ 'workload_limits':'Spark 1536 MiB / 1 CPU; dbt 512 MiB / 0.5 CPU; ML 768 MiB / 1 CPU; all steps sequential; no automatic retries',
+},indent=2))

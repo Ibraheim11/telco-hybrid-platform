@@ -1,0 +1,21 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--group",
+    "streaming",
+    "--group",
+    "ml",
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_airflow_orchestration.py",
+    "-q"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:36:25.134352+00:00",
+  "finished_at_utc": "2026-11-28T18:36:25.679123+00:00",
+  "exit_code": 0,
+  "output": "..................s..................................................... [ 93%]\n.....                                                                    [100%]\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_airflow_orchestration.py:240: could not import 'airflow': No module named 'airflow'\n76 passed, 1 skipped in 0.22s\n"
+}

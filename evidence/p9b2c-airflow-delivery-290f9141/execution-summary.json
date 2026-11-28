@@ -1,0 +1,110 @@
+{
+  "scope": "genuine synthetic fixture; no original instructor data or original trusted model used",
+  "execution_method": "Airflow 3.2.2 scheduler + LocalExecutor + execution API; manual triggers; no mocks, forced success, dags test, or task retries",
+  "project": "delivery-290f9141",
+  "fixture_checkout": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "run_metadata": {
+    "dags": [
+      {
+        "dag_id": "telco_batch_pipeline",
+        "is_paused": true
+      },
+      {
+        "dag_id": "telco_ml_training_pipeline",
+        "is_paused": true
+      }
+    ],
+    "runs": [
+      {
+        "dag_id": "telco_batch_pipeline",
+        "run_id": "batch-delivery-290f9141",
+        "state": "success",
+        "run_type": "manual",
+        "start_date": "2026-11-28 18:47:17.583632+00:00",
+        "end_date": "2026-11-28 18:49:14.459589+00:00"
+      },
+      {
+        "dag_id": "telco_ml_training_pipeline",
+        "run_id": "ml-delivery-290f9141",
+        "state": "success",
+        "run_type": "manual",
+        "start_date": "2026-11-28 18:50:02.383150+00:00",
+        "end_date": "2026-11-28 18:50:48.119114+00:00"
+      }
+    ],
+    "tasks": [
+      {
+        "dag_id": "telco_batch_pipeline",
+        "run_id": "batch-delivery-290f9141",
+        "task_id": "load_and_validate_gold",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-11-28 18:47:17.730025+00:00",
+        "end_date": "2026-11-28 18:49:13.725177+00:00"
+      },
+      {
+        "dag_id": "telco_ml_training_pipeline",
+        "run_id": "ml-delivery-290f9141",
+        "task_id": "validate_gold_and_train",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-11-28 18:50:02.448035+00:00",
+        "end_date": "2026-11-28 18:50:47.927371+00:00"
+      }
+    ],
+    "owner_lease_exists": false,
+    "memory_current_bytes": 7085047808,
+    "memory_events": "low 0\nhigh 0\nmax 186104\noom 0\noom_kill 0\noom_group_kill 0\n"
+  },
+  "sql_counts": {
+    "raw.customers": 80,
+    "raw.daily_activity": 160,
+    "analytics.customer_churn_features": 80
+  },
+  "dbt": {
+    "build_nodes_succeeded": 43,
+    "tests_passed": 40
+  },
+  "model_manifest": {
+    "format_version": 1,
+    "run": "run-52c150e4d403491b8ece3fb700e86d80",
+    "model_version": "churn-918ffc1ab6014583b6fa4ded67138f96",
+    "files": {
+      "churn_model.joblib": "54252acb4f5121e719dd90364edae314f87d471838e30651937fd4147a250024",
+      "metrics.json": "64880eafb7210f4b9cd5f4b86e4d9a5bf79a63155d8f10265063ebf3ddd8c310",
+      "feature_selection.json": "e832ab4a84ed8bdca9a85d3a9383aeb46f42934ab5de1885e8d595053f859fc8"
+    }
+  },
+  "reloaded_inference_rows": 80,
+  "selection_methods": [
+    "filter",
+    "wrapper",
+    "embedded"
+  ],
+  "checks": {
+    "full_locked_suite": {
+      "passed": 396,
+      "skipped": 15
+    },
+    "airflow_3_2_2_suite": {
+      "passed": 77,
+      "skipped": 0
+    },
+    "ruff": "PASS",
+    "black": "PASS",
+    "lock": "PASS",
+    "six_compose_configurations": "PASS",
+    "git_whitespace": "PASS"
+  },
+  "preserved_original_changed_files": 27,
+  "new_airflow_ui_screenshots": "NOT CAPTURED: genuine headless browser attempts failed/timed out; retained logs. Previous genuine Streamlit screenshots reused unchanged.",
+  "pdf_verification": "Original PDF unavailable; no direct PDF compliance claim.",
+  "git": {
+    "head": "cb5e521742bbe70797de438bf322b713067308b4",
+    "branch": "work",
+    "delivery_default": "feature/phase7c-streamlit",
+    "staged": false,
+    "committed": false,
+    "pushed": false
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "command": [
+    "node",
+    "/tmp/telco_ui_login.cjs"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:50:54.359978+00:00",
+  "finished_at_utc": "2026-11-28T18:51:28.522396+00:00",
+  "exit_code": 1,
+  "seconds": 34.16,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 6689951744
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 6932299776
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 7014473728
+    },
+    {
+      "seconds": 3.01,
+      "memory_current_bytes": 7042953216
+    },
+    {
+      "seconds": 4.01,
+      "memory_current_bytes": 7144960000
+    },
+    {
+      "seconds": 5.03,
+      "memory_current_bytes": 7146332160
+    },
+    {
+      "seconds": 6.03,
+      "memory_current_bytes": 7145680896
+    },
+    {
+      "seconds": 7.03,
+      "memory_current_bytes": 7147474944
+    },
+    {
+      "seconds": 8.03,
+      "memory_current_bytes": 7149486080
+    },
+    {
+      "seconds": 9.03,
+      "memory_current_bytes": 7150149632
+    },
+    {
+      "seconds": 10.03,
+      "memory_current_bytes": 7140478976
+    },
+    {
+      "seconds": 11.03,
+      "memory_current_bytes": 7127068672
+    },
+    {
+      "seconds": 12.03,
+      "memory_current_bytes": 7126937600
+    },
+    {
+      "seconds": 13.03,
+      "memory_current_bytes": 7127334912
+    },
+    {
+      "seconds": 14.03,
+      "memory_current_bytes": 7127162880
+    },
+    {
+      "seconds": 15.03,
+      "memory_current_bytes": 7126884352
+    },
+    {
+      "seconds": 16.04,
+      "memory_current_bytes": 7127089152
+    },
+    {
+      "seconds": 17.04,
+      "memory_current_bytes": 7034757120
+    },
+    {
+      "seconds": 18.04,
+      "memory_current_bytes": 7055073280
+    },
+    {
+      "seconds": 19.04,
+      "memory_current_bytes": 7035457536
+    },
+    {
+      "seconds": 20.05,
+      "memory_current_bytes": 7035461632
+    },
+    {
+      "seconds": 21.05,
+      "memory_current_bytes": 7037235200
+    },
+    {
+      "seconds": 22.05,
+      "memory_current_bytes": 7137992704
+    },
+    {
+      "seconds": 23.06,
+      "memory_current_bytes": 7190302720
+    },
+    {
+      "seconds": 24.07,
+      "memory_current_bytes": 7185272832
+    },
+    {
+      "seconds": 25.07,
+      "memory_current_bytes": 7160184832
+    },
+    {
+      "seconds": 26.07,
+      "memory_current_bytes": 7074369536
+    },
+    {
+      "seconds": 27.07,
+      "memory_current_bytes": 7075602432
+    },
+    {
+      "seconds": 28.07,
+      "memory_current_bytes": 7059988480
+    },
+    {
+      "seconds": 29.08,
+      "memory_current_bytes": 7062114304
+    },
+    {
+      "seconds": 30.08,
+      "memory_current_bytes": 7063617536
+    },
+    {
+      "seconds": 31.08,
+      "memory_current_bytes": 7066083328
+    },
+    {
+      "seconds": 32.08,
+      "memory_current_bytes": 7061024768
+    },
+    {
+      "seconds": 33.09,
+      "memory_current_bytes": 7062720512
+    }
+  ],
+  "output_file": "ui-authenticated-inspect.txt"
+}

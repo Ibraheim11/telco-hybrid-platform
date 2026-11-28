@@ -1,0 +1,13 @@
+2026-11-28T18:50:01.434981Z [info     ] setup plugin alembic.autogenerate.schemas [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:50:01.435156Z [info     ] setup plugin alembic.autogenerate.tables [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:50:01.435215Z [info     ] setup plugin alembic.autogenerate.types [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:50:01.435262Z [info     ] setup plugin alembic.autogenerate.constraints [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:50:01.435314Z [info     ] setup plugin alembic.autogenerate.defaults [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:50:01.435354Z [info     ] setup plugin alembic.autogenerate.comments [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:50:01.554208Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=50
+dag_id                     | is_paused
+===========================+==========
+telco_ml_training_pipeline | True     
+                                      

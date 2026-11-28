@@ -1,0 +1,15 @@
+{
+  "source_tool": "mcp__codex_apps__github_get_repo",
+  "arguments": {
+    "repository_full_name": "Ibraheim11/telco-hybrid-platform"
+  },
+  "observed": {
+    "repository_full_name": "Ibraheim11/telco-hybrid-platform",
+    "default_branch": "feature/phase7c-streamlit",
+    "visibility": "private",
+    "archived": false
+  },
+  "local_branch": "work",
+  "local_head": "cb5e521742bbe70797de438bf322b713067308b4",
+  "note": "Selected fields copied from the genuine connector response in this task. No remote mutation performed."
+}

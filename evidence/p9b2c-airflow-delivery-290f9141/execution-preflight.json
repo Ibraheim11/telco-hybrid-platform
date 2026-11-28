@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_execution_preflight.py"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:46:42.252003+00:00",
+  "finished_at_utc": "2026-11-28T18:46:43.253404+00:00",
+  "exit_code": 1,
+  "seconds": 1.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8046743552
+    }
+  ],
+  "output_file": "execution-preflight.txt"
+}

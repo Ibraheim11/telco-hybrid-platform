@@ -1,0 +1,68 @@
+{"sql": "select count(*) from raw.customers", "expected": 80, "observed": 80, "pass": true}
+{"sql": "select count(*) from raw.daily_activity", "expected": 160, "observed": 160, "pass": true}
+{"sql": "select count(distinct customer_id) from raw.daily_activity", "expected": 80, "observed": 80, "pass": true}
+{"sql": "select count(distinct activity_date) from raw.daily_activity", "expected": 2, "observed": 2, "pass": true}
+{"sql": "select count(*) from analytics.customer_churn_features", "expected": 80, "observed": 80, "pass": true}
+{"sql": "select count(*) from (select customer_id,activity_date,count(*) from raw.daily_activity group by 1,2 having count(*)<>1) d", "expected": 0, "observed": 0, "pass": true}
+{"source": "activity_2026-11-26.csv", "bronze": "data/bronze/9a92f888b22f73e2ddda13ba96f411318bd16c13b05387acb56eb230691d3143/activity_2026-11-26.csv", "sha256": "5bdf739cae89257d8c7338498119dd6fd688037408395750f8d0749ab4a8f08e", "integrity": "PASS"}
+{"source": "activity_2026-11-27.csv", "bronze": "data/bronze/9a92f888b22f73e2ddda13ba96f411318bd16c13b05387acb56eb230691d3143/activity_2026-11-27.csv", "sha256": "f69f1fb7c454d60b976875fb0b0bbb845387408e64c431d467245f92791968e0", "integrity": "PASS"}
+{"source": "customer_profiles.csv", "bronze": "data/bronze/9a92f888b22f73e2ddda13ba96f411318bd16c13b05387acb56eb230691d3143/customer_profiles.csv", "sha256": "547f5a4a2477db17316ecb6b94fb8289579ae96fd665ce902badf613316ce828", "integrity": "PASS"}
+{"silver_completed": "data/silver/af1347162475d6bb22d41df57832e152134a2f48fbfaa8fc097676d64cabe72b/completed.json", "parquet_counts": {"customers": 80, "daily_activity": 160}, "parquet_sha256": {"customers/part-00000-3b635ffd-9359-4ff9-9a7d-66da1473d686-c000.snappy.parquet": "31683975f325761876aae89de1eb0225c29ba232712794450bfa54f23f5a5e29", "customers/part-00001-3b635ffd-9359-4ff9-9a7d-66da1473d686-c000.snappy.parquet": "0e32af8cd030bcb856ba109f3236a2b292b82a4aaeff5d7814369f11f53f1a6d", "daily_activity/part-00000-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "ff5d32c6b6d605ef2552545592a25bec52660f68707160a5a69fed09d7cb070f", "daily_activity/part-00001-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "e5c68349540b689130379192cf7543b30b8ad57988cfd751f48e3bc1fc3e0669", "daily_activity/part-00002-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "194c4e8eea5ff04986bc4d65f5d3692e13c2a9d08a90264c8c258d0c541682f3", "daily_activity/part-00003-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "d2744898438ec63bf54f1a3b657bcda0c556ee63ecdcb6597ef3278ca1397200", "daily_activity/part-00004-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "bddf870b12c8f7a91c143ac4b2f57a5d53a45d7bb51cdbc2a92a41f09cc9ceb2", "daily_activity/part-00005-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "04d0e844cb64a51c22749cccad0fd20ab465a6c2c72506af16488e070f05a701", "daily_activity/part-00006-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "9ac26751a969586945522fd68bfdf678cc0d3f86c16662465ace0f2723277736", "daily_activity/part-00007-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "5b285a098fe38f2bda0088ee006c99e27795c44814ffdb483b2321cf8d3bbfa2"}, "integrity": "PASS"}
+{"dbt_test_results": 40, "statuses": ["pass"], "dbt_version": "1.9.10", "generated_at": "2026-11-28T18:48:44.347079Z"}
+{
+  "manifest": {
+    "format_version": 1,
+    "run": "run-52c150e4d403491b8ece3fb700e86d80",
+    "model_version": "churn-918ffc1ab6014583b6fa4ded67138f96",
+    "files": {
+      "churn_model.joblib": "54252acb4f5121e719dd90364edae314f87d471838e30651937fd4147a250024",
+      "metrics.json": "64880eafb7210f4b9cd5f4b86e4d9a5bf79a63155d8f10265063ebf3ddd8c310",
+      "feature_selection.json": "e832ab4a84ed8bdca9a85d3a9383aeb46f42934ab5de1885e8d595053f859fc8"
+    }
+  },
+  "artifact_directory": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/artifacts/runs/run-52c150e4d403491b8ece3fb700e86d80",
+  "selection_methods": [
+    "filter",
+    "wrapper",
+    "embedded"
+  ],
+  "winner": "filter",
+  "metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "average_precision": 1.0,
+    "confusion_matrix": [
+      [
+        12,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "metric_notes": "PR-AUC is trapezoidal precision-recall area; average precision is separate. ROC/PR areas null without both classes; undefined precision/recall/F1 use zero."
+  },
+  "reloaded_inference_rows": 80,
+  "examples": [
+    {
+      "prediction": 0,
+      "churn_probability": 0.05137431876968435,
+      "risk_level": "Low"
+    },
+    {
+      "prediction": 0,
+      "churn_probability": 0.2273865863912693,
+      "risk_level": "Low"
+    },
+    {
+      "prediction": 0,
+      "churn_probability": 0.046384416707041014,
+      "risk_level": "Low"
+    }
+  ]
+}

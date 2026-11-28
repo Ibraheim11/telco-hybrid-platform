@@ -1,0 +1,16 @@
+2026-11-28T18:49:58.509043Z [info     ] setup plugin alembic.autogenerate.schemas [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:49:58.509222Z [info     ] setup plugin alembic.autogenerate.tables [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:49:58.509283Z [info     ] setup plugin alembic.autogenerate.types [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:49:58.509327Z [info     ] setup plugin alembic.autogenerate.constraints [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:49:58.509365Z [info     ] setup plugin alembic.autogenerate.defaults [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:49:58.509402Z [info     ] setup plugin alembic.autogenerate.comments [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:49:58.649288Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=50
+2026-11-28T18:49:59.117298Z [info     ] creating dag run               [airflow.serialization.definitions.dag] loc=dag.py:526 logical_date=None partition_key=None run_after=datetime.datetime(2026, 11, 28, 18, 49, 59, 104551, tzinfo=Timezone('UTC')) run_id=ml-delivery-290f9141
+     |                        |                      |                     |                   |          | last_scheduling_decis |              |          |            |        |                     
+conf | dag_id                 | dag_run_id           | data_interval_start | data_interval_end | end_date | ion                   | logical_date | run_type | start_date | state  | triggering_user_name
+=====+========================+======================+=====================+===================+==========+=======================+==============+==========+============+========+=====================
+{}   | telco_ml_training_pipe | ml-delivery-290f9141 | None                | None              | None     | None                  | None         | manual   | None       | queued | agent               
+     | line                   |                      |                     |                   |          |                       |              |          |            |        |                     
+                                                                                                                                                                                                        

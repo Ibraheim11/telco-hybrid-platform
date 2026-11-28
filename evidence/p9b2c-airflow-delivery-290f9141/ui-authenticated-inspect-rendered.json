@@ -1,0 +1,82 @@
+{
+  "command": [
+    "node",
+    "/tmp/telco_ui_login.cjs"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:51:43.701915+00:00",
+  "finished_at_utc": "2026-11-28T18:52:00.740316+00:00",
+  "exit_code": 0,
+  "seconds": 17.04,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 6468743168
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 6702133248
+    },
+    {
+      "seconds": 2.01,
+      "memory_current_bytes": 6739374080
+    },
+    {
+      "seconds": 3.01,
+      "memory_current_bytes": 6738022400
+    },
+    {
+      "seconds": 4.01,
+      "memory_current_bytes": 6741934080
+    },
+    {
+      "seconds": 5.01,
+      "memory_current_bytes": 6738006016
+    },
+    {
+      "seconds": 6.01,
+      "memory_current_bytes": 6738681856
+    },
+    {
+      "seconds": 7.02,
+      "memory_current_bytes": 6737772544
+    },
+    {
+      "seconds": 8.02,
+      "memory_current_bytes": 6737690624
+    },
+    {
+      "seconds": 9.02,
+      "memory_current_bytes": 6737121280
+    },
+    {
+      "seconds": 10.02,
+      "memory_current_bytes": 6758662144
+    },
+    {
+      "seconds": 11.02,
+      "memory_current_bytes": 6735122432
+    },
+    {
+      "seconds": 12.03,
+      "memory_current_bytes": 6734991360
+    },
+    {
+      "seconds": 13.04,
+      "memory_current_bytes": 6735216640
+    },
+    {
+      "seconds": 14.04,
+      "memory_current_bytes": 6735286272
+    },
+    {
+      "seconds": 15.04,
+      "memory_current_bytes": 6763302912
+    },
+    {
+      "seconds": 16.04,
+      "memory_current_bytes": 6832574464
+    }
+  ],
+  "output_file": "ui-authenticated-inspect-rendered.txt"
+}

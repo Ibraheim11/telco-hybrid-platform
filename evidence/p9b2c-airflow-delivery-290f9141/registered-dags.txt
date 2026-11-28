@@ -1,0 +1,10 @@
+2026-11-28T18:46:11.668753Z [info     ] setup plugin alembic.autogenerate.schemas [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:11.668974Z [info     ] setup plugin alembic.autogenerate.tables [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:11.669037Z [info     ] setup plugin alembic.autogenerate.types [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:11.669084Z [info     ] setup plugin alembic.autogenerate.constraints [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:11.669126Z [info     ] setup plugin alembic.autogenerate.defaults [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:11.669184Z [info     ] setup plugin alembic.autogenerate.comments [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:11.816829Z [warning  ] Could not import graphviz. Rendering graph to the graphical format will not be possible. 
+You might need to install the graphviz package and necessary system packages.
+Run `pip install graphviz` to attempt to install it. [py.warnings] category=UserWarning filename=/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py lineno=50
+[{"dag_id": "telco_batch_pipeline", "fileloc": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags/01_batch_pipeline.py", "owners": ["airflow"], "is_paused": "True", "bundle_name": "dags-folder", "bundle_version": null}, {"dag_id": "telco_ml_training_pipeline", "fileloc": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags/02_ml_training_pipeline.py", "owners": ["airflow"], "is_paused": "True", "bundle_name": "dags-folder", "bundle_version": null}]

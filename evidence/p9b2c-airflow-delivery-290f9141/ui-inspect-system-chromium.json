@@ -1,0 +1,38 @@
+{
+  "command": [
+    "node",
+    "/tmp/telco_ui_inspect.cjs"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:50:23.329825+00:00",
+  "finished_at_utc": "2026-11-28T18:50:29.375439+00:00",
+  "exit_code": 0,
+  "seconds": 6.05,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8586870784
+    },
+    {
+      "seconds": 1.01,
+      "memory_current_bytes": 8589824000
+    },
+    {
+      "seconds": 2.01,
+      "memory_current_bytes": 8524791808
+    },
+    {
+      "seconds": 3.02,
+      "memory_current_bytes": 8566079488
+    },
+    {
+      "seconds": 4.02,
+      "memory_current_bytes": 6965850112
+    },
+    {
+      "seconds": 5.03,
+      "memory_current_bytes": 6905208832
+    }
+  ],
+  "output_file": "ui-inspect-system-chromium.txt"
+}

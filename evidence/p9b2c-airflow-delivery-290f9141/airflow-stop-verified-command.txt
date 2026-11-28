@@ -1,0 +1,8 @@
+SIGTERM sent to verified task-owned process group scheduler 8366
+SIGTERM sent to verified task-owned process group processor 7529
+SIGTERM sent to verified task-owned process group api 7525
+Traceback (most recent call last):
+  File "/tmp/telco_control.py", line 53, in <module>
+    assert not active, active
+           ^^^^^^^^^^
+AssertionError: [7525]

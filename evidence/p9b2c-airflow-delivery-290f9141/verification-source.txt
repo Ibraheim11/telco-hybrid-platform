@@ -1,0 +1,61 @@
+import hashlib
+import json
+from pathlib import Path
+import sys
+import psycopg
+import pyarrow.parquet as pq
+sys.path.insert(0,'/tmp')
+from telco_delivery import state,work,evidence
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+queries=[
+('select count(*) from raw.customers',80),
+('select count(*) from raw.daily_activity',160),
+('select count(distinct customer_id) from raw.daily_activity',80),
+('select count(distinct activity_date) from raw.daily_activity',2),
+('select count(*) from analytics.customer_churn_features',80),
+('select count(*) from (select customer_id,activity_date,count(*) from raw.daily_activity group by 1,2 having count(*)<>1) d',0),
+]
+with psycopg.connect(host='127.0.0.1',port=state['postgres_port'],user='telco',password=state['postgres_password'],dbname='telco',connect_timeout=5) as conn:
+    conn.execute('SET TRANSACTION READ ONLY')
+    for sql,expected in queries:
+        observed=conn.execute(sql).fetchone()[0]
+        print(json.dumps({'sql':sql,'expected':expected,'observed':observed,'pass':observed==expected}),flush=True)
+        assert observed==expected
+for p in sorted((work/'data/source').glob('*.csv')):
+    copies=list((work/'data/bronze').glob('*/'+p.name))
+    assert len(copies)==1 and digest(copies[0])==digest(p)
+    print(json.dumps({'source':p.name,'bronze':str(copies[0].relative_to(work)),'sha256':digest(p),'integrity':'PASS'}))
+markers=list((work/'data/silver').glob('*/completed.json'))
+assert len(markers)==1
+marker=markers[0]; silver=json.loads(marker.read_text()); counts={'customers':0,'daily_activity':0}
+for relative,expected in silver['parquet_files'].items():
+    p=marker.parent/silver['attempt']/relative
+    assert digest(p)==expected
+    counts[relative.split('/')[0]]+=pq.ParquetFile(p).metadata.num_rows
+assert counts=={'customers':80,'daily_activity':160}
+print(json.dumps({'silver_completed':str(marker.relative_to(work)),'parquet_counts':counts,'parquet_sha256':silver['parquet_files'],'integrity':'PASS'}))
+(evidence/'silver-completed.json').write_text(marker.read_text())
+r=work/'runtime/dbt/target/run_results.json'
+result=json.loads(r.read_text()); statuses=[item['status'] for item in result['results']]
+assert len(statuses)==40 and set(statuses)=={'pass'}
+print(json.dumps({'dbt_test_results':len(statuses),'statuses':sorted(set(statuses)),'dbt_version':result['metadata']['dbt_version'],'generated_at':result['metadata']['generated_at']}))
+(evidence/'dbt-run-results.json').write_text(r.read_text())
+if len(sys.argv)>1 and sys.argv[1]=='ml':
+    from ml.artifacts import resolve
+    from ml.data import load_gold
+    from ml.model_service import ModelService
+    from app.config import FEATURES
+    run,manifest=resolve(work/'artifacts')
+    selection=json.loads((run/'feature_selection.json').read_text())
+    metrics=json.loads((run/'metrics.json').read_text())
+    assert set(r['method'] for r in selection['comparisons'])=={'filter','wrapper','embedded'}
+    service=ModelService(work/'artifacts')
+    frame=load_gold()
+    predictions=service.predict_batch(frame[list(FEATURES)].to_dict(orient='records'))
+    assert len(predictions)==80 and all(0<=r['churn_probability']<=1 for r in predictions)
+    print(json.dumps({'manifest':manifest,'artifact_directory':str(run),'selection_methods':[r['method'] for r in selection['comparisons']],'winner':selection['winner'],'metrics':metrics['heldout'],'reloaded_inference_rows':len(predictions),'examples':predictions[:3]},default=str,indent=2))
+    for name,src in [('fixture-model-manifest.json',work/'artifacts/current.json'),('fixture-model-metrics.json',run/'metrics.json'),('fixture-feature-selection.json',run/'feature_selection.json')]:
+        (evidence/name).write_text(src.read_text())

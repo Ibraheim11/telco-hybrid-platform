@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/workspace/telco-hybrid-platform/.venv/bin/python",
+    "/tmp/telco_verify_delivery.py",
+    "ml"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:51:18.639424+00:00",
+  "finished_at_utc": "2026-11-28T18:51:20.643351+00:00",
+  "exit_code": 0,
+  "seconds": 2.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 7068561408
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 7177273344
+    }
+  ],
+  "output_file": "ml-verification.txt"
+}

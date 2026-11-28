@@ -1,0 +1,44 @@
+import json
+from pathlib import Path
+import psycopg2
+import sys
+import time
+sys.path.insert(0,'/tmp')
+from telco_delivery import state,work
+
+def snapshot():
+    with psycopg2.connect(host='127.0.0.1',port=state['metadata_port'],user='airflow',password=state['metadata_password'],dbname='airflow',connect_timeout=5) as conn:
+        with conn.cursor() as cur:
+            result={}
+            for name,sql in [
+                ('dags','select dag_id,is_paused from dag order by dag_id'),
+                ('runs','select dag_id,run_id,state,run_type,start_date,end_date from dag_run order by id'),
+                ('tasks','select dag_id,run_id,task_id,state,try_number,start_date,end_date from task_instance order by dag_id,run_id,task_id'),
+            ]:
+                cur.execute(sql)
+                cols=[d.name for d in cur.description]
+                result[name]=[dict(zip(cols,row)) for row in cur.fetchall()]
+    result['owner_lease_exists']=(work/'runtime/airflow/telco-workload-owner.json').exists()
+    result['memory_current_bytes']=int(Path('/sys/fs/cgroup/memory.current').read_text())
+    result['memory_events']=Path('/sys/fs/cgroup/memory.events').read_text()
+    return result
+
+if __name__=='__main__':
+    if len(sys.argv)==1:
+        print(json.dumps(snapshot(),default=str,indent=2))
+    else:
+        run_id=sys.argv[1]; end=time.monotonic()+900; previous=None
+        while time.monotonic()<end:
+            data=snapshot()
+            runs=[r for r in data['runs'] if r['run_id']==run_id]
+            now=runs[0]['state'] if runs else 'missing'
+            task_states=[t['state'] for t in data['tasks'] if t['run_id']==run_id]
+            status=(now,tuple(task_states))
+            if status!=previous:
+                print(json.dumps(data,default=str),flush=True); previous=status
+            if now in ['success','failed']:
+                assert now=='success' and task_states and all(t=='success' for t in task_states), 'DAG failed'
+                break
+            time.sleep(3)
+        else:
+            raise TimeoutError('DAG did not reach terminal state in 900s; no automatic retry')

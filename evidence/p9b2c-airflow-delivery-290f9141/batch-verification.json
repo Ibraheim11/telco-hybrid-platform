@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/telco-hybrid-platform/.venv/bin/python",
+    "/tmp/telco_verify_delivery.py"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:49:42.068967+00:00",
+  "finished_at_utc": "2026-11-28T18:49:43.071568+00:00",
+  "exit_code": 0,
+  "seconds": 1.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 5867978752
+    }
+  ],
+  "output_file": "batch-verification.txt"
+}

@@ -190,31 +190,108 @@ def write_lease(engine, token):
     sync_lease_directory(path)
 
 
-def clear_lease():
+def verify_lease(engine, token):
+    lease = json.loads(lease_path().read_text())
+    if lease != {"engine": engine, "token": token}:
+        raise RuntimeError("Workload lease ownership mismatch")
+
+
+def clear_lease(engine, token):
+    verify_lease(engine, token)
     path = lease_path()
     path.unlink()
     sync_lease_directory(path)
 
 
-def cleanup_workload(engine, token):
+def removal_timeout():
+    value = os.environ.get("TELCO_DOCKER_REMOVAL_TIMEOUT_SECONDS", "120")
+    if not re.fullmatch(r"[0-9]+", value) or not 1 <= int(value) <= 600:
+        raise ValueError("TELCO_DOCKER_REMOVAL_TIMEOUT_SECONDS must be 1–600 seconds")
+    return int(value)
+
+
+def cleanup_workload(engine, token, *, container=None, allow_running=True):
+    budget = removal_timeout()
+    verify_lease(engine, token)
     if engine_id() != engine:
         raise RuntimeError("Docker engine changed; workload ownership retained")
-    container = workload_container()
-    if not container:
+    project = json.loads(command((*COMPOSE, "config", "--format", "json")))["name"]
+    if not isinstance(project, str) or not project:
+        raise RuntimeError("Missing Compose project")
+    observed = workload_container()
+    if container is not None and observed and observed != container:
+        raise RuntimeError("Workload container identity changed")
+    container = container or observed
+
+    def verify_absent(query=command):
+        verify_lease(engine, token)
+        if query(("docker", "info", "--format", "{{.ID}}")) != engine:
+            raise RuntimeError("Docker engine changed; workload ownership retained")
+        current_project = json.loads(query((*COMPOSE, "config", "--format", "json")))[
+            "name"
+        ]
+        if current_project != project:
+            raise RuntimeError("Compose project changed; workload ownership retained")
+        named = query(
+            (
+                "docker",
+                "ps",
+                "-aq",
+                "--no-trunc",
+                "--filter",
+                f"name=^/{WORKLOAD_CONTAINER}$",
+            )
+        )
+        exact = (
+            query(("docker", "ps", "-aq", "--no-trunc", "--filter", f"id={container}"))
+            if container
+            else ""
+        )
+        if named and named != container:
+            raise RuntimeError("Workload container identity changed")
+        return not named and not exact
+
+    if not observed:
+        if not verify_absent():
+            raise RuntimeError("Workload absence could not be verified")
         return
-    if workload_container(token) != container:
-        raise RuntimeError("Workload container ownership could not be verified")
-    running = command(
-        ("docker", "inspect", "--format", "{{.State.Running}}", container)
+    data = json.loads(
+        command(("docker", "inspect", "--format", "{{json .}}", container))
     )
-    if running == "true":
-        # Cancel without granting the workload a model-publication grace period.
-        command(("docker", "kill", "--signal", "KILL", container), timeout=3)
-    elif running != "false":
+    labels = data["Config"]["Labels"]
+    if (
+        data["Id"] != container
+        or data["Name"] != "/" + WORKLOAD_CONTAINER
+        or labels.get(WORKLOAD_LABEL) != token
+        or labels.get("com.docker.compose.project") != project
+    ):
+        raise RuntimeError("Workload container ownership could not be verified")
+    verify_lease(engine, token)
+    running = data["State"]["Running"]
+    if running is True:
+        if not allow_running:
+            raise RuntimeError("Recovery requires a stopped disposable container")
+        command(("docker", "kill", "--signal", "KILL", container), timeout=20)
+    elif running is not False:
         raise RuntimeError("Unknown workload container state")
-    # Non-forced removal refuses a running container.
-    command(("docker", "rm", container), timeout=3)
-    if workload_container():
+    # Non-forced removal refuses a running container. A timed-out client can
+    # leave a daemon-side removal pending: observe only, never issue another rm.
+    try:
+        command(("docker", "rm", container), timeout=budget)
+    except subprocess.TimeoutExpired:
+        end = time.monotonic() + 10
+
+        def query(args):
+            return command(args, timeout=min(2, remaining_budget(end)))
+
+        for attempt in range(4):
+            if verify_absent(query):
+                logging.warning("Late workload removal verified for %s", container)
+                return
+            if attempt < 3:
+                time.sleep(min(1, remaining_budget(end)))
+        raise
+    if not verify_absent():
         raise RuntimeError("Workload removal could not be verified")
 
 
@@ -297,6 +374,7 @@ def reconcile_launch(engine, token, deadline):
 
 def run_workload(service, profile, args, *, timeout, lifecycle):
     startup_timeout = launch_timeout()
+    removal_timeout()  # Reject invalid cleanup settings before creating anything.
     engine = preflight()
     compose = (*COMPOSE, "-f", f"docker-compose.{service}.yml", "--profile", profile)
     image = command((*compose, "config", "--images", service))
@@ -310,6 +388,7 @@ def run_workload(service, profile, args, *, timeout, lifecycle):
     token = uuid4().hex
     write_lease(engine, token)
     confirmed = False
+    workload_error = None
     try:
         lifecycle.check_cancelled()
         logging.info("Running %s: %s", service, " ".join(args))
@@ -352,21 +431,24 @@ def run_workload(service, profile, args, *, timeout, lifecycle):
             timeout=remaining_budget(deadline),
             capture=False,
         )
-    except subprocess.TimeoutExpired:
-        if not confirmed:
+    except BaseException as exc:
+        workload_error = exc
+        if isinstance(exc, subprocess.TimeoutExpired) and not confirmed:
             reconcile_launch(engine, token, deadline)
         raise
     finally:
         lifecycle.cleaning = True
         try:
             if confirmed:
-                cleanup_workload(engine, token)
-                clear_lease()
+                cleanup_workload(engine, token, container=container)
+                clear_lease(engine, token)
             else:
                 logging.error("Launch outcome uncertain; workload ownership retained")
-        except Exception:
+        except Exception as cleanup_error:
             logging.exception("Cleanup unconfirmed; workload ownership retained")
-            raise
+            if workload_error is None:
+                raise
+            workload_error.add_note(f"Cleanup also failed: {cleanup_error}")
         finally:
             lifecycle.cleaning = False
     lifecycle.check_cancelled()
@@ -399,8 +481,8 @@ def recover_workload():
         lease = json.loads(lease_path().read_text())
         if not re.fullmatch(r"[0-9a-f]{32}", lease["token"]):
             raise RuntimeError("Invalid workload ownership token")
-        cleanup_workload(lease["engine"], lease["token"])
-        clear_lease()
+        cleanup_workload(lease["engine"], lease["token"], allow_running=False)
+        clear_lease(lease["engine"], lease["token"])
 
 
 GOLD_CHECK = ("ml", "ml", ("python", "-m", "ml.check_gold"), 300)

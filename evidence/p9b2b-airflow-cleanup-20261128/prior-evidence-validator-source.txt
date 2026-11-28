@@ -1,0 +1,38 @@
+import hashlib
+import json
+import re
+from pathlib import Path
+
+root = Path('/workspace/telco-hybrid-platform/evidence/p9b2-a262e179')
+entries = json.loads((root / 'inventory.json').read_text())
+for entry in entries:
+    data = (root / entry['file']).read_bytes()
+    assert len(data) == entry['bytes'], entry['file']
+    assert hashlib.sha256(data).hexdigest() == entry['sha256'], entry['file']
+manifest_hash = hashlib.sha256((root / 'inventory.json').read_bytes()).hexdigest()
+assert manifest_hash == 'dce0eb32936d700bd9f981b750e5d7149ae4ed3d6f7d313fd6dfcfb9737c3816'
+# Report paths/line numbers only; never print suspected secret values.
+patterns = {
+    'private_key': r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
+    'github_token': r'\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})',
+    'aws_access_key': r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',
+    'credential_url': r'(?i)(?:postgres(?:ql)?|https?)://[^\s/:]+:[^\s/@]+@',
+}
+findings = []
+for path in root.iterdir():
+    if path.suffix == '.jpg':
+        continue
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        for kind, pattern in patterns.items():
+            if re.search(pattern, line):
+                findings.append({'file': path.name, 'line': number, 'kind': kind})
+print(json.dumps({
+    'verified_inventory_entries': len(entries),
+    'inventory_sha256': manifest_hash,
+    'unmodified_provenance_addendum_outside_original_inventory': 'PROVENANCE.md',
+    'secret_pattern_findings': findings,
+    'scope': 'limited recognizable secret patterns; no claim of exhaustive secret detection',
+    'missing_failure_directories': 'All four p9b2b directories named in request are absent and cannot be reviewed or recovered here',
+    'reused_results': {'raw_customers': 80, 'raw_daily_activity': 160, 'gold_features': 80, 'dbt_build': '43/43', 'dbt_tests': '40/40', 'scope': 'previous committed synthetic integration only; no new SQL/dbt/model execution'},
+}, indent=2))
+assert not findings

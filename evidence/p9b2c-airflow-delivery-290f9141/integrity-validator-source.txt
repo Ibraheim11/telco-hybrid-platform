@@ -1,0 +1,42 @@
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+sys.path.insert(0,'/tmp')
+from telco_delivery import state,root,work,evidence
+
+def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+original=json.loads((evidence/'preserved-inputs.json').read_text())
+for row in original:
+    assert digest(root/row['file'])==row['sha256'],row['file']
+for oldname,layout in [('p9b2-a262e179','list'),('p9b2b-airflow-cleanup-20261128','object')]:
+    old=root/'evidence'/oldname
+    data=json.loads((old/'inventory.json').read_text())
+    for row in (data if layout=='list' else data['entries']):
+        assert digest(old/row['file'])==row['sha256']
+assert not subprocess.check_output(['git','diff','--cached','--name-only'],cwd=root)
+subprocess.run(['git','diff','--check'],cwd=root,check=True)
+checks=['full-tests-clean-env','airflow-tests-clean-env','ruff','black','lock','whitespace','compose-base','compose-batch','compose-dbt','compose-ml','compose-streaming','compose-airflow','batch-terminal','ml-terminal','batch-verification','ml-verification','data-stop','metadata-stop','airflow-quiescence']
+for name in checks:
+    assert json.loads((evidence/(name+'.json')).read_text())['exit_code']==0,name
+passwords=[state[k] for k in ['postgres_password','metadata_password','jwt_secret']]
+passwords.extend(json.loads((work/'runtime/airflow/simple_auth_manager_passwords.json.generated').read_text()).values())
+for p in evidence.iterdir():
+    if not p.is_file():continue
+    text=p.read_text()
+    assert not any(v and v in text for v in passwords),f'Secret literal: {p.name}'
+    assert not re.search(r'\b(?:ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})',text),p.name
+    assert not re.search(r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',text),p.name
+    assert not re.search(r'\bBearer\s+eyJ[A-Za-z0-9_-]+\.',text),p.name
+allowed=(evidence/'PRESERVATION.md').read_text().split('```')[1].strip().splitlines()
+actual=subprocess.check_output(['git','ls-files','--modified','--others','--exclude-standard'],cwd=root,text=True).splitlines()
+assert set(allowed)==set(actual),(set(allowed)-set(actual),set(actual)-set(allowed))
+manifest=json.loads((evidence/'inventory.json').read_text())
+assert {row['file'] for row in manifest['entries']}=={p.name for p in evidence.iterdir() if p.name!='inventory.json'}
+for row in manifest['entries']:
+    p=evidence/row['file']
+    assert p.stat().st_size==row['bytes'] and digest(p)==row['sha256'],p.name
+print(json.dumps({'status':'PASS','new_evidence_files':len(list(evidence.iterdir())),'new_inventory_entries':len(manifest['entries']),'combined_allowlist_files':len(allowed),'preserved_original_changed_files':len(original),'old_inventories_verified':True,'known_secret_scan':'PASS','empty_git_index':True,'exact_changed_file_coverage':True,'inventory_sha256':digest(evidence/'inventory.json')},indent=2))

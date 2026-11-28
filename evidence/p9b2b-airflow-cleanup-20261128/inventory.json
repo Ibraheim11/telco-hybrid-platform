@@ -1,0 +1,123 @@
+{
+  "algorithm": "sha256",
+  "excluded": [
+    "inventory.json"
+  ],
+  "entries": [
+    {
+      "file": "PRESERVATION.md",
+      "bytes": 3307,
+      "sha256": "fd7a7867d9f682e666e4184437c12f5fadda270c1a1d4f247096d3574c6bac23"
+    },
+    {
+      "file": "README.md",
+      "bytes": 6573,
+      "sha256": "75b7fd4ba8e083957dc359b12b550d89de791cd53278085a8c41794b9da56646"
+    },
+    {
+      "file": "airflow-install.json",
+      "bytes": 4454,
+      "sha256": "5b3a084f2aeb4f7b475be59d762ec521d092d9c52d1c0905b7031e8e1c9b5b7d"
+    },
+    {
+      "file": "airflow-tests.json",
+      "bytes": 1145,
+      "sha256": "c9e5f0d62a7f8fa0ba384e0d847c400824242965ad6135a7a1c2e9d0b5e4e3f8"
+    },
+    {
+      "file": "black.json",
+      "bytes": 442,
+      "sha256": "d07569a3cd74f4a675949d21d5eebc887763f4bb3284d4ed90dae9debb149389"
+    },
+    {
+      "file": "collector-source.txt",
+      "bytes": 959,
+      "sha256": "8f47d94e00896603a56bd56225cf3e4a57c416cbaa23af137e2c642f1ff57bd7"
+    },
+    {
+      "file": "compose-airflow.json",
+      "bytes": 316,
+      "sha256": "4daa5dd031ae172f3aa32afd141520c0a4ad759b6e43b270e1eb991fbe9080ea"
+    },
+    {
+      "file": "compose-base.json",
+      "bytes": 272,
+      "sha256": "0246e92121f4706a61380d7d4fb9db48cdcf3f0fd39caa44b478b831b8e2c72d"
+    },
+    {
+      "file": "compose-batch.json",
+      "bytes": 380,
+      "sha256": "d999f64783f5e257937e75dcb91660134e19ea2e2a292c7bab4dc1b5cebdce15"
+    },
+    {
+      "file": "compose-dbt.json",
+      "bytes": 377,
+      "sha256": "78b2ab201ca56a07d679eafd76bda4f87b229aa8a6f4d6174cdef0b2f5537783"
+    },
+    {
+      "file": "compose-ml.json",
+      "bytes": 374,
+      "sha256": "99e353189fcdacbc4c3d51a4818f97d7bba31facb4b383a12b3261c660aaa767"
+    },
+    {
+      "file": "compose-streaming.json",
+      "bytes": 388,
+      "sha256": "da1ad8bc56c820e723bbc0a49efaae0bf7f493f7b573ddd1e3b19922ce84cc64"
+    },
+    {
+      "file": "delivery-branch.json",
+      "bytes": 530,
+      "sha256": "39fd34214153a33095adceb6304401d914ad96fa213e35f755e2ae980b126a89"
+    },
+    {
+      "file": "focused-tests.json",
+      "bytes": 782,
+      "sha256": "b7a48a76340bf0f1162453b76c3716c480dd39826160035a886731e6f5668d46"
+    },
+    {
+      "file": "full-tests.json",
+      "bytes": 2789,
+      "sha256": "639027a4e36eb817a4ff183c35fcdf11f0135c1c84e22efef033583e7363879c"
+    },
+    {
+      "file": "lock.json",
+      "bytes": 281,
+      "sha256": "5f9398be941b30e38b4fa97706415447cb02a9f059e61eee8c5c6d4a8ae1499b"
+    },
+    {
+      "file": "preflight-source.txt",
+      "bytes": 1927,
+      "sha256": "400f778e406bbb658793b82c1efcb3d9aceddb8ef7e5d2dd14f25d8a88f38248"
+    },
+    {
+      "file": "prior-evidence-validation.json",
+      "bytes": 1039,
+      "sha256": "aedd3ec983805df8ef81890e0994a77182f1b13502bcaaadf5713484f937a253"
+    },
+    {
+      "file": "prior-evidence-validator-source.txt",
+      "bytes": 1995,
+      "sha256": "8c839121e250634d8d769128adb3e6d239787686386141cab4ecca64304f5629"
+    },
+    {
+      "file": "ruff.json",
+      "bytes": 386,
+      "sha256": "c95e80b5e23b943438f85e8fa82a3afe3f80f75621d5824f398fee5ed5606929"
+    },
+    {
+      "file": "runtime-preflight.json",
+      "bytes": 3322,
+      "sha256": "edac71a7e104f47b46bc18d92bf25aa7bad61dd805288d742a2998f367e47b1c"
+    },
+    {
+      "file": "source-state.json",
+      "bytes": 642,
+      "sha256": "5a977036d230eb4d207021d6beb00140a35883ab3c39c311d655b3693d17c797"
+    },
+    {
+      "file": "whitespace.json",
+      "bytes": 252,
+      "sha256": "623a41a97dbcf756e00e83b43f2711a4664ad8af64d4f9ec9418f6f8f27eaa5e"
+    }
+  ]
+}

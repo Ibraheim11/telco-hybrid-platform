@@ -1,0 +1,331 @@
+{"timestamp":"2026-11-28T18:47:17.755706Z","level":"info","event":"::group::Pre Execute","logger":"task","filename":"task_runner.py","lineno":1926}
+{"timestamp":"2026-11-28T18:47:20.593400Z","level":"info","event":"DAG bundles loaded: dags-folder","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":209}
+{"timestamp":"2026-11-28T18:47:20.594454Z","level":"info","event":"Filling up the DagBag from /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags/01_batch_pipeline.py","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"logger":"airflow.dag_processing.dagbag.BundleDagBag","filename":"dagbag.py","lineno":469}
+{"timestamp":"2026-11-28T18:47:20.660388Z","level":"info","event":"::endgroup::","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"logger":"task","filename":"task_runner.py","lineno":1727}
+{"timestamp":"2026-11-28T18:47:21.268010Z","level":"info","event":"Running batch: python -m spark.batch_etl --load","logger":"root","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"filename":"runner.py","lineno":394}
+{"timestamp":"2026-11-28T18:47:58.937987Z","level":"error","event":"/opt/deps/.venv/lib/python3.11/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found","logger":"task.stderr"}
+{"timestamp":"2026-11-28T18:47:58.943364Z","level":"error","event":"Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -Xss512k","logger":"task.stderr"}
+{"timestamp":"2026-11-28T18:47:59.275798Z","level":"error","event":"Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -Xss512k","logger":"task.stderr"}
+{"timestamp":"2026-11-28T18:48:00.755622Z","level":"error","event":"Setting default log level to \"WARN\".","logger":"task.stderr"}
+{"timestamp":"2026-11-28T18:48:00.755863Z","level":"error","event":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).","logger":"task.stderr"}
+{"timestamp":"2026-11-28T18:48:00.985685Z","level":"error","event":"26/11/28 18:48:00 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable","logger":"task.stderr"}
+{"timestamp":"2026-11-28T18:48:12.278405Z","level":"info","event":"{","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.278678Z","level":"info","event":"  \"bronze\": \"/workspace/data/bronze/9a92f888b22f73e2ddda13ba96f411318bd16c13b05387acb56eb230691d3143\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.278730Z","level":"info","event":"  \"silver\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.278767Z","level":"info","event":"    \"attempt\": \"attempt-b7962603bc4d463f908539190109d3ba\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.278802Z","level":"info","event":"    \"counts\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.278836Z","level":"info","event":"      \"customers\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.278920Z","level":"info","event":"      \"customer_days\": 160,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.278970Z","level":"info","event":"      \"events\": 160,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279004Z","level":"info","event":"      \"usage_minutes\": 3120.0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279035Z","level":"info","event":"      \"data_gb\": 489.99999999999943,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279066Z","level":"info","event":"      \"support_call\": 40,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279106Z","level":"info","event":"      \"late_payment\": 40","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279134Z","level":"info","event":"    },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279162Z","level":"info","event":"    \"validation\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279190Z","level":"info","event":"      \"valid\": true,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279217Z","level":"info","event":"      \"error_count\": 0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279246Z","level":"info","event":"      \"errors\": [],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279276Z","level":"info","event":"      \"files\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279304Z","level":"info","event":"        \"customer_profiles.csv\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279331Z","level":"info","event":"          \"rows\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279359Z","level":"info","event":"          \"sha256\": \"547f5a4a2477db17316ecb6b94fb8289579ae96fd665ce902badf613316ce828\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279390Z","level":"info","event":"          \"size_bytes\": 3153","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279417Z","level":"info","event":"        },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279443Z","level":"info","event":"        \"activity_2026-11-26.csv\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279473Z","level":"info","event":"          \"rows\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279499Z","level":"info","event":"          \"sha256\": \"5bdf739cae89257d8c7338498119dd6fd688037408395750f8d0749ab4a8f08e\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279565Z","level":"info","event":"          \"size_bytes\": 3986","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279592Z","level":"info","event":"        },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279618Z","level":"info","event":"        \"activity_2026-11-27.csv\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279646Z","level":"info","event":"          \"rows\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279691Z","level":"info","event":"          \"sha256\": \"f69f1fb7c454d60b976875fb0b0bbb845387408e64c431d467245f92791968e0\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279717Z","level":"info","event":"          \"size_bytes\": 3986","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279745Z","level":"info","event":"        }","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279772Z","level":"info","event":"      },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279799Z","level":"info","event":"      \"profile_rows\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279826Z","level":"info","event":"      \"activity_rows\": 160,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279853Z","level":"info","event":"      \"unique_events\": 160,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279880Z","level":"info","event":"      \"identical_duplicate_events\": 0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279906Z","level":"info","event":"      \"conflicting_duplicate_events\": 0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279933Z","level":"info","event":"      \"activity_files\": 2,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.279975Z","level":"info","event":"      \"observed_dates\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280005Z","level":"info","event":"        \"2026-11-26\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280033Z","level":"info","event":"        \"2026-11-27\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280060Z","level":"info","event":"      ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280092Z","level":"info","event":"      \"unique_event_totals\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280127Z","level":"info","event":"        \"usage_minutes\": \"3120\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280155Z","level":"info","event":"        \"data_gb\": \"490.0\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280182Z","level":"info","event":"        \"support_call\": \"40\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280209Z","level":"info","event":"        \"late_payment\": \"40\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280236Z","level":"info","event":"      },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280262Z","level":"info","event":"      \"snapshot_date\": \"2026-11-27\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280289Z","level":"info","event":"      \"lookback_start\": \"2026-10-29\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280317Z","level":"info","event":"      \"lookback_calendar_days\": 30,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280343Z","level":"info","event":"      \"observed_dates_in_window\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280374Z","level":"info","event":"        \"2026-11-26\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280401Z","level":"info","event":"        \"2026-11-27\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280429Z","level":"info","event":"      ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280455Z","level":"info","event":"      \"daily_average_denominator\": 2,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280483Z","level":"info","event":"      \"unobserved_window_days\": 28,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280525Z","level":"info","event":"      \"daily_average_rule\": \"sum in inclusive 30-day window / observed date count\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280554Z","level":"info","event":"    },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280581Z","level":"info","event":"    \"parquet_files\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280608Z","level":"info","event":"      \"customers/part-00000-3b635ffd-9359-4ff9-9a7d-66da1473d686-c000.snappy.parquet\": \"31683975f325761876aae89de1eb0225c29ba232712794450bfa54f23f5a5e29\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280639Z","level":"info","event":"      \"customers/part-00001-3b635ffd-9359-4ff9-9a7d-66da1473d686-c000.snappy.parquet\": \"0e32af8cd030bcb856ba109f3236a2b292b82a4aaeff5d7814369f11f53f1a6d\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280668Z","level":"info","event":"      \"daily_activity/part-00000-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet\": \"ff5d32c6b6d605ef2552545592a25bec52660f68707160a5a69fed09d7cb070f\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280697Z","level":"info","event":"      \"daily_activity/part-00001-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet\": \"e5c68349540b689130379192cf7543b30b8ad57988cfd751f48e3bc1fc3e0669\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280723Z","level":"info","event":"      \"daily_activity/part-00002-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet\": \"194c4e8eea5ff04986bc4d65f5d3692e13c2a9d08a90264c8c258d0c541682f3\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280749Z","level":"info","event":"      \"daily_activity/part-00003-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet\": \"d2744898438ec63bf54f1a3b657bcda0c556ee63ecdcb6597ef3278ca1397200\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280780Z","level":"info","event":"      \"daily_activity/part-00004-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet\": \"bddf870b12c8f7a91c143ac4b2f57a5d53a45d7bb51cdbc2a92a41f09cc9ceb2\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280807Z","level":"info","event":"      \"daily_activity/part-00005-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet\": \"04d0e844cb64a51c22749cccad0fd20ab465a6c2c72506af16488e070f05a701\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280834Z","level":"info","event":"      \"daily_activity/part-00006-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet\": \"9ac26751a969586945522fd68bfdf678cc0d3f86c16662465ace0f2723277736\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280861Z","level":"info","event":"      \"daily_activity/part-00007-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet\": \"5b285a098fe38f2bda0088ee006c99e27795c44814ffdb483b2321cf8d3bbfa2\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280886Z","level":"info","event":"    }","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280912Z","level":"info","event":"  },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280938Z","level":"info","event":"  \"database\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280963Z","level":"info","event":"    \"customers_input\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.280989Z","level":"info","event":"    \"customers_inserted\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.281015Z","level":"info","event":"    \"daily_activity_input\": 160,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.281041Z","level":"info","event":"    \"daily_activity_inserted\": 160","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.281067Z","level":"info","event":"  }","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:12.281094Z","level":"info","event":"}","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:14.983736Z","level":"info","event":"Running dbt: dbt build --profiles-dir .","logger":"root","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"filename":"runner.py","lineno":394}
+{"timestamp":"2026-11-28T18:48:27.739337Z","level":"info","event":"18:48:27  Running with dbt=1.9.10","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:27.922060Z","level":"info","event":"18:48:27  Registered adapter: postgres=1.9.1","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:27.964933Z","level":"info","event":"18:48:27  Unable to do partial parsing because saved manifest not found. Starting full parse.","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.372382Z","level":"info","event":"18:48:29  Found 3 models, 38 data tests, 2 sources, 476 macros, 2 unit tests","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.376453Z","level":"info","event":"18:48:29","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.376726Z","level":"info","event":"18:48:29  Concurrency: 1 threads (target='local')","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.377010Z","level":"info","event":"18:48:29","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.593867Z","level":"info","event":"18:48:29  1 of 43 START test source_accepted_values_raw_customers_churned__False__0__1 ... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.631706Z","level":"info","event":"18:48:29  1 of 43 PASS source_accepted_values_raw_customers_churned__False__0__1 ......... [PASS in 0.04s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.632966Z","level":"info","event":"18:48:29  2 of 43 START test source_not_null_raw_customers_churned ....................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.653970Z","level":"info","event":"18:48:29  2 of 43 PASS source_not_null_raw_customers_churned ............................. [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.655461Z","level":"info","event":"18:48:29  3 of 43 START test source_not_null_raw_customers_customer_id ................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.672501Z","level":"info","event":"18:48:29  3 of 43 PASS source_not_null_raw_customers_customer_id ......................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.673771Z","level":"info","event":"18:48:29  4 of 43 START test source_not_null_raw_daily_activity_activity_date ............ [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.690914Z","level":"info","event":"18:48:29  4 of 43 PASS source_not_null_raw_daily_activity_activity_date .................. [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.692016Z","level":"info","event":"18:48:29  5 of 43 START test source_not_null_raw_daily_activity_customer_id .............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.709969Z","level":"info","event":"18:48:29  5 of 43 PASS source_not_null_raw_daily_activity_customer_id .................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.710273Z","level":"info","event":"18:48:29  6 of 43 START test source_relationships_raw_daily_activity_customer_id__customer_id__source_raw_customers_  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.733273Z","level":"info","event":"18:48:29  6 of 43 PASS source_relationships_raw_daily_activity_customer_id__customer_id__source_raw_customers_  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.733792Z","level":"info","event":"18:48:29  7 of 43 START test source_unique_raw_customers_customer_id ..................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.753101Z","level":"info","event":"18:48:29  7 of 43 PASS source_unique_raw_customers_customer_id ........................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.754038Z","level":"info","event":"18:48:29  8 of 43 START sql view model analytics_staging.stg_daily_activity .............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.831751Z","level":"info","event":"18:48:29  8 of 43 OK created sql view model analytics_staging.stg_daily_activity ......... [CREATE VIEW in 0.07s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.832901Z","level":"info","event":"18:48:29  9 of 43 START sql view model analytics_staging.stg_customers ................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.869765Z","level":"info","event":"18:48:29  9 of 43 OK created sql view model analytics_staging.stg_customers .............. [CREATE VIEW in 0.04s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.870658Z","level":"info","event":"18:48:29  10 of 43 START test customer_day_grain ......................................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.891180Z","level":"info","event":"18:48:29  10 of 43 PASS customer_day_grain ............................................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.891987Z","level":"info","event":"18:48:29  11 of 43 START test historical_coverage_required ............................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.921075Z","level":"info","event":"18:48:29  11 of 43 PASS historical_coverage_required ..................................... [PASS in 0.03s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.925708Z","level":"info","event":"18:48:29  12 of 43 START test not_null_stg_daily_activity_activity_date .................. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.945795Z","level":"info","event":"18:48:29  12 of 43 PASS not_null_stg_daily_activity_activity_date ........................ [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.949768Z","level":"info","event":"18:48:29  13 of 43 START test not_null_stg_daily_activity_customer_id .................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.970890Z","level":"info","event":"18:48:29  13 of 43 PASS not_null_stg_daily_activity_customer_id .......................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.971481Z","level":"info","event":"18:48:29  14 of 43 START test not_null_stg_customers_customer_id ......................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:29.997762Z","level":"info","event":"18:48:29  14 of 43 PASS not_null_stg_customers_customer_id ............................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.015398Z","level":"info","event":"18:48:29  15 of 43 START test unique_stg_customers_customer_id ........................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.022065Z","level":"info","event":"18:48:30  15 of 43 PASS unique_stg_customers_customer_id ................................. [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.023822Z","level":"info","event":"18:48:30  16 of 43 START unit_test customer_churn_features::historical_window_coverage_and_inactive_customers  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.189360Z","level":"info","event":"18:48:30  16 of 43 PASS customer_churn_features::historical_window_coverage_and_inactive_customers  [PASS in 0.16s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.189699Z","level":"info","event":"18:48:30  17 of 43 START unit_test customer_churn_features::labels_do_not_change_historical_features  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.290155Z","level":"info","event":"18:48:30  17 of 43 PASS customer_churn_features::labels_do_not_change_historical_features  [PASS in 0.10s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.291644Z","level":"info","event":"18:48:30  18 of 43 START sql table model analytics.customer_churn_features ............... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.383166Z","level":"info","event":"18:48:30  18 of 43 OK created sql table model analytics.customer_churn_features .......... [INSERT 0 80 in 0.09s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.384209Z","level":"info","event":"18:48:30  19 of 43 START test accepted_values_customer_churn_features_autopay__False__0__1  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.401742Z","level":"info","event":"18:48:30  19 of 43 PASS accepted_values_customer_churn_features_autopay__False__0__1 ..... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.402536Z","level":"info","event":"18:48:30  20 of 43 START test accepted_values_customer_churn_features_churned__False__0__1  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.420607Z","level":"info","event":"18:48:30  20 of 43 PASS accepted_values_customer_churn_features_churned__False__0__1 ..... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.420776Z","level":"info","event":"18:48:30  21 of 43 START test accepted_values_customer_churn_features_contract_type__Monthly__Annual  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.442069Z","level":"info","event":"18:48:30  21 of 43 PASS accepted_values_customer_churn_features_contract_type__Monthly__Annual  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.442964Z","level":"info","event":"18:48:30  22 of 43 START test accepted_values_customer_churn_features_plan_type__Basic__Plus__Premium  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.460821Z","level":"info","event":"18:48:30  22 of 43 PASS accepted_values_customer_churn_features_plan_type__Basic__Plus__Premium  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.461779Z","level":"info","event":"18:48:30  23 of 43 START test accepted_values_customer_churn_features_region__Cairo__Alex__Delta__UpperEgypt  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.481819Z","level":"info","event":"18:48:30  23 of 43 PASS accepted_values_customer_churn_features_region__Cairo__Alex__Delta__UpperEgypt  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.482014Z","level":"info","event":"18:48:30  24 of 43 START test gold_customer_values ....................................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.505804Z","level":"info","event":"18:48:30  24 of 43 PASS gold_customer_values ............................................. [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.505995Z","level":"info","event":"18:48:30  25 of 43 START test gold_reconciliation ........................................ [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.524791Z","level":"info","event":"18:48:30  25 of 43 PASS gold_reconciliation .............................................. [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.526062Z","level":"info","event":"18:48:30  26 of 43 START test gold_schema ................................................ [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.549103Z","level":"info","event":"18:48:30  26 of 43 PASS gold_schema ...................................................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.550388Z","level":"info","event":"18:48:30  27 of 43 START test not_null_customer_churn_features_age ....................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.567400Z","level":"info","event":"18:48:30  27 of 43 PASS not_null_customer_churn_features_age ............................. [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.568670Z","level":"info","event":"18:48:30  28 of 43 START test not_null_customer_churn_features_autopay ................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.585380Z","level":"info","event":"18:48:30  28 of 43 PASS not_null_customer_churn_features_autopay ......................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.586703Z","level":"info","event":"18:48:30  29 of 43 START test not_null_customer_churn_features_avg_daily_data_gb ......... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.604920Z","level":"info","event":"18:48:30  29 of 43 PASS not_null_customer_churn_features_avg_daily_data_gb ............... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.606285Z","level":"info","event":"18:48:30  30 of 43 START test not_null_customer_churn_features_avg_daily_minutes ......... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.622345Z","level":"info","event":"18:48:30  30 of 43 PASS not_null_customer_churn_features_avg_daily_minutes ............... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.623687Z","level":"info","event":"18:48:30  31 of 43 START test not_null_customer_churn_features_churned ................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.639213Z","level":"info","event":"18:48:30  31 of 43 PASS not_null_customer_churn_features_churned ......................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.640548Z","level":"info","event":"18:48:30  32 of 43 START test not_null_customer_churn_features_contract_type ............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.659873Z","level":"info","event":"18:48:30  32 of 43 PASS not_null_customer_churn_features_contract_type ................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.660943Z","level":"info","event":"18:48:30  33 of 43 START test not_null_customer_churn_features_customer_id ............... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.678683Z","level":"info","event":"18:48:30  33 of 43 PASS not_null_customer_churn_features_customer_id ..................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.680011Z","level":"info","event":"18:48:30  34 of 43 START test not_null_customer_churn_features_days_since_last_activity .. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.696288Z","level":"info","event":"18:48:30  34 of 43 PASS not_null_customer_churn_features_days_since_last_activity ........ [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.697715Z","level":"info","event":"18:48:30  35 of 43 START test not_null_customer_churn_features_late_payments_30d ......... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.716961Z","level":"info","event":"18:48:30  35 of 43 PASS not_null_customer_churn_features_late_payments_30d ............... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.717491Z","level":"info","event":"18:48:30  36 of 43 START test not_null_customer_churn_features_monthly_fee ............... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.733378Z","level":"info","event":"18:48:30  36 of 43 PASS not_null_customer_churn_features_monthly_fee ..................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.734663Z","level":"info","event":"18:48:30  37 of 43 START test not_null_customer_churn_features_plan_type ................. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.750458Z","level":"info","event":"18:48:30  37 of 43 PASS not_null_customer_churn_features_plan_type ....................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.751762Z","level":"info","event":"18:48:30  38 of 43 START test not_null_customer_churn_features_region .................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.768027Z","level":"info","event":"18:48:30  38 of 43 PASS not_null_customer_churn_features_region .......................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.769294Z","level":"info","event":"18:48:30  39 of 43 START test not_null_customer_churn_features_snapshot_date ............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.786013Z","level":"info","event":"18:48:30  39 of 43 PASS not_null_customer_churn_features_snapshot_date ................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.787318Z","level":"info","event":"18:48:30  40 of 43 START test not_null_customer_churn_features_support_calls_30d ......... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.806634Z","level":"info","event":"18:48:30  40 of 43 PASS not_null_customer_churn_features_support_calls_30d ............... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.808035Z","level":"info","event":"18:48:30  41 of 43 START test not_null_customer_churn_features_tenure_months ............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.824140Z","level":"info","event":"18:48:30  41 of 43 PASS not_null_customer_churn_features_tenure_months ................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.825420Z","level":"info","event":"18:48:30  42 of 43 START test relationships_customer_churn_features_customer_id__customer_id__ref_stg_customers_  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.843584Z","level":"info","event":"18:48:30  42 of 43 PASS relationships_customer_churn_features_customer_id__customer_id__ref_stg_customers_  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.844787Z","level":"info","event":"18:48:30  43 of 43 START test unique_customer_churn_features_customer_id ................. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.861585Z","level":"info","event":"18:48:30  43 of 43 PASS unique_customer_churn_features_customer_id ....................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.871948Z","level":"info","event":"18:48:30","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.872251Z","level":"info","event":"18:48:30  Finished running 1 table model, 38 data tests, 2 unit tests, 2 view models in 0 hours 0 minutes and 1.49 seconds (1.49s).","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.904701Z","level":"info","event":"18:48:30","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.905067Z","level":"info","event":"18:48:30  Completed successfully","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.905442Z","level":"info","event":"18:48:30","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:30.905799Z","level":"info","event":"18:48:30  Done. PASS=43 WARN=0 ERROR=0 SKIP=0 TOTAL=43","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:32.756023Z","level":"info","event":"Running dbt: dbt test --profiles-dir .","logger":"root","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"filename":"runner.py","lineno":394}
+{"timestamp":"2026-11-28T18:48:42.525371Z","level":"info","event":"18:48:42  Running with dbt=1.9.10","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:42.683998Z","level":"info","event":"18:48:42  Registered adapter: postgres=1.9.1","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.146787Z","level":"info","event":"18:48:43  Found 3 models, 38 data tests, 2 sources, 476 macros, 2 unit tests","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.160044Z","level":"info","event":"18:48:43","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.160177Z","level":"info","event":"18:48:43  Concurrency: 1 threads (target='local')","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.160217Z","level":"info","event":"18:48:43","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.320666Z","level":"info","event":"18:48:43  1 of 40 START test accepted_values_customer_churn_features_autopay__False__0__1  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.365886Z","level":"info","event":"18:48:43  1 of 40 PASS accepted_values_customer_churn_features_autopay__False__0__1 ...... [PASS in 0.04s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.370491Z","level":"info","event":"18:48:43  2 of 40 START test accepted_values_customer_churn_features_churned__False__0__1  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.385898Z","level":"info","event":"18:48:43  2 of 40 PASS accepted_values_customer_churn_features_churned__False__0__1 ...... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.387223Z","level":"info","event":"18:48:43  3 of 40 START test accepted_values_customer_churn_features_contract_type__Monthly__Annual  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.407009Z","level":"info","event":"18:48:43  3 of 40 PASS accepted_values_customer_churn_features_contract_type__Monthly__Annual  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.409654Z","level":"info","event":"18:48:43  4 of 40 START test accepted_values_customer_churn_features_plan_type__Basic__Plus__Premium  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.429918Z","level":"info","event":"18:48:43  4 of 40 PASS accepted_values_customer_churn_features_plan_type__Basic__Plus__Premium  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.431588Z","level":"info","event":"18:48:43  5 of 40 START test accepted_values_customer_churn_features_region__Cairo__Alex__Delta__UpperEgypt  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.451299Z","level":"info","event":"18:48:43  5 of 40 PASS accepted_values_customer_churn_features_region__Cairo__Alex__Delta__UpperEgypt  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.452018Z","level":"info","event":"18:48:43  6 of 40 START test customer_day_grain .......................................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.467895Z","level":"info","event":"18:48:43  6 of 40 PASS customer_day_grain ................................................ [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.469413Z","level":"info","event":"18:48:43  7 of 40 START test gold_customer_values ........................................ [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.495897Z","level":"info","event":"18:48:43  7 of 40 PASS gold_customer_values .............................................. [PASS in 0.03s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.496413Z","level":"info","event":"18:48:43  8 of 40 START test gold_reconciliation ......................................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.516498Z","level":"info","event":"18:48:43  8 of 40 PASS gold_reconciliation ............................................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.517833Z","level":"info","event":"18:48:43  9 of 40 START test gold_schema ................................................. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.538707Z","level":"info","event":"18:48:43  9 of 40 PASS gold_schema ....................................................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.538992Z","level":"info","event":"18:48:43  10 of 40 START test historical_coverage_required ............................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.554964Z","level":"info","event":"18:48:43  10 of 40 PASS historical_coverage_required ..................................... [PASS in 0.01s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.555556Z","level":"info","event":"18:48:43  11 of 40 START test not_null_customer_churn_features_age ....................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.574602Z","level":"info","event":"18:48:43  11 of 40 PASS not_null_customer_churn_features_age ............................. [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.575113Z","level":"info","event":"18:48:43  12 of 40 START test not_null_customer_churn_features_autopay ................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.591390Z","level":"info","event":"18:48:43  12 of 40 PASS not_null_customer_churn_features_autopay ......................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.592012Z","level":"info","event":"18:48:43  13 of 40 START test not_null_customer_churn_features_avg_daily_data_gb ......... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.609877Z","level":"info","event":"18:48:43  13 of 40 PASS not_null_customer_churn_features_avg_daily_data_gb ............... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.610488Z","level":"info","event":"18:48:43  14 of 40 START test not_null_customer_churn_features_avg_daily_minutes ......... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.625858Z","level":"info","event":"18:48:43  14 of 40 PASS not_null_customer_churn_features_avg_daily_minutes ............... [PASS in 0.01s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.626920Z","level":"info","event":"18:48:43  15 of 40 START test not_null_customer_churn_features_churned ................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.642213Z","level":"info","event":"18:48:43  15 of 40 PASS not_null_customer_churn_features_churned ......................... [PASS in 0.01s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.643207Z","level":"info","event":"18:48:43  16 of 40 START test not_null_customer_churn_features_contract_type ............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.658788Z","level":"info","event":"18:48:43  16 of 40 PASS not_null_customer_churn_features_contract_type ................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.659954Z","level":"info","event":"18:48:43  17 of 40 START test not_null_customer_churn_features_customer_id ............... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.675772Z","level":"info","event":"18:48:43  17 of 40 PASS not_null_customer_churn_features_customer_id ..................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.676804Z","level":"info","event":"18:48:43  18 of 40 START test not_null_customer_churn_features_days_since_last_activity .. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.693167Z","level":"info","event":"18:48:43  18 of 40 PASS not_null_customer_churn_features_days_since_last_activity ........ [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.694401Z","level":"info","event":"18:48:43  19 of 40 START test not_null_customer_churn_features_late_payments_30d ......... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.712890Z","level":"info","event":"18:48:43  19 of 40 PASS not_null_customer_churn_features_late_payments_30d ............... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.713756Z","level":"info","event":"18:48:43  20 of 40 START test not_null_customer_churn_features_monthly_fee ............... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.731143Z","level":"info","event":"18:48:43  20 of 40 PASS not_null_customer_churn_features_monthly_fee ..................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.732263Z","level":"info","event":"18:48:43  21 of 40 START test not_null_customer_churn_features_plan_type ................. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.748862Z","level":"info","event":"18:48:43  21 of 40 PASS not_null_customer_churn_features_plan_type ....................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.750138Z","level":"info","event":"18:48:43  22 of 40 START test not_null_customer_churn_features_region .................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.765695Z","level":"info","event":"18:48:43  22 of 40 PASS not_null_customer_churn_features_region .......................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.766569Z","level":"info","event":"18:48:43  23 of 40 START test not_null_customer_churn_features_snapshot_date ............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.782205Z","level":"info","event":"18:48:43  23 of 40 PASS not_null_customer_churn_features_snapshot_date ................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.783308Z","level":"info","event":"18:48:43  24 of 40 START test not_null_customer_churn_features_support_calls_30d ......... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.801389Z","level":"info","event":"18:48:43  24 of 40 PASS not_null_customer_churn_features_support_calls_30d ............... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.802573Z","level":"info","event":"18:48:43  25 of 40 START test not_null_customer_churn_features_tenure_months ............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.819034Z","level":"info","event":"18:48:43  25 of 40 PASS not_null_customer_churn_features_tenure_months ................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.820743Z","level":"info","event":"18:48:43  26 of 40 START test not_null_stg_customers_customer_id ......................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.839369Z","level":"info","event":"18:48:43  26 of 40 PASS not_null_stg_customers_customer_id ............................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.840720Z","level":"info","event":"18:48:43  27 of 40 START test not_null_stg_daily_activity_activity_date .................. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.862135Z","level":"info","event":"18:48:43  27 of 40 PASS not_null_stg_daily_activity_activity_date ........................ [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.863137Z","level":"info","event":"18:48:43  28 of 40 START test not_null_stg_daily_activity_customer_id .................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.880605Z","level":"info","event":"18:48:43  28 of 40 PASS not_null_stg_daily_activity_customer_id .......................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.881894Z","level":"info","event":"18:48:43  29 of 40 START test relationships_customer_churn_features_customer_id__customer_id__ref_stg_customers_  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.901719Z","level":"info","event":"18:48:43  29 of 40 PASS relationships_customer_churn_features_customer_id__customer_id__ref_stg_customers_  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.902906Z","level":"info","event":"18:48:43  30 of 40 START test source_accepted_values_raw_customers_churned__False__0__1 .. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.921388Z","level":"info","event":"18:48:43  30 of 40 PASS source_accepted_values_raw_customers_churned__False__0__1 ........ [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.922561Z","level":"info","event":"18:48:43  31 of 40 START test source_not_null_raw_customers_churned ...................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.938496Z","level":"info","event":"18:48:43  31 of 40 PASS source_not_null_raw_customers_churned ............................ [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.939697Z","level":"info","event":"18:48:43  32 of 40 START test source_not_null_raw_customers_customer_id .................. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.955137Z","level":"info","event":"18:48:43  32 of 40 PASS source_not_null_raw_customers_customer_id ........................ [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.956241Z","level":"info","event":"18:48:43  33 of 40 START test source_not_null_raw_daily_activity_activity_date ........... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.971481Z","level":"info","event":"18:48:43  33 of 40 PASS source_not_null_raw_daily_activity_activity_date ................. [PASS in 0.01s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.972729Z","level":"info","event":"18:48:43  34 of 40 START test source_not_null_raw_daily_activity_customer_id ............. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.988700Z","level":"info","event":"18:48:43  34 of 40 PASS source_not_null_raw_daily_activity_customer_id ................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:43.990105Z","level":"info","event":"18:48:43  35 of 40 START test source_relationships_raw_daily_activity_customer_id__customer_id__source_raw_customers_  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.008418Z","level":"info","event":"18:48:44  35 of 40 PASS source_relationships_raw_daily_activity_customer_id__customer_id__source_raw_customers_  [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.009472Z","level":"info","event":"18:48:44  36 of 40 START test source_unique_raw_customers_customer_id .................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.027481Z","level":"info","event":"18:48:44  36 of 40 PASS source_unique_raw_customers_customer_id .......................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.028646Z","level":"info","event":"18:48:44  37 of 40 START test unique_customer_churn_features_customer_id ................. [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.044563Z","level":"info","event":"18:48:44  37 of 40 PASS unique_customer_churn_features_customer_id ....................... [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.045741Z","level":"info","event":"18:48:44  38 of 40 START test unique_stg_customers_customer_id ........................... [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.063368Z","level":"info","event":"18:48:44  38 of 40 PASS unique_stg_customers_customer_id ................................. [PASS in 0.02s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.064589Z","level":"info","event":"18:48:44  39 of 40 START unit_test customer_churn_features::historical_window_coverage_and_inactive_customers  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.244281Z","level":"info","event":"18:48:44  39 of 40 PASS customer_churn_features::historical_window_coverage_and_inactive_customers  [PASS in 0.18s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.246269Z","level":"info","event":"18:48:44  40 of 40 START unit_test customer_churn_features::labels_do_not_change_historical_features  [RUN]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.336626Z","level":"info","event":"18:48:44  40 of 40 PASS customer_churn_features::labels_do_not_change_historical_features  [PASS in 0.09s]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.346828Z","level":"info","event":"18:48:44","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.347212Z","level":"info","event":"18:48:44  Finished running 38 data tests, 2 unit tests in 0 hours 0 minutes and 1.20 seconds (1.20s).","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.380482Z","level":"info","event":"18:48:44","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.380905Z","level":"info","event":"18:48:44  Completed successfully","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.381123Z","level":"info","event":"18:48:44","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:44.381359Z","level":"info","event":"18:48:44  Done. PASS=40 WARN=0 ERROR=0 SKIP=0 TOTAL=40","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:48:45.960143Z","level":"info","event":"Running ml: python -m ml.check_gold","logger":"root","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"filename":"runner.py","lineno":394}
+{"timestamp":"2026-11-28T18:49:12.497793Z","level":"info","event":"{","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498499Z","level":"info","event":"  \"rows\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498605Z","level":"info","event":"  \"features\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498652Z","level":"info","event":"    \"region\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498686Z","level":"info","event":"    \"plan_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498717Z","level":"info","event":"    \"contract_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498747Z","level":"info","event":"    \"age\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498786Z","level":"info","event":"    \"tenure_months\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498815Z","level":"info","event":"    \"monthly_fee\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498845Z","level":"info","event":"    \"autopay\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498873Z","level":"info","event":"    \"avg_daily_minutes\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498902Z","level":"info","event":"    \"avg_daily_data_gb\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498930Z","level":"info","event":"    \"support_calls_30d\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498960Z","level":"info","event":"    \"late_payments_30d\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.498989Z","level":"info","event":"    \"days_since_last_activity\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499018Z","level":"info","event":"  ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499046Z","level":"info","event":"  \"snapshot_date\": \"2026-11-27\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499074Z","level":"info","event":"  \"class_counts\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499102Z","level":"info","event":"    \"0\": 60,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499130Z","level":"info","event":"    \"1\": 20","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499158Z","level":"info","event":"  },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499189Z","level":"info","event":"  \"missing_values\": 0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499215Z","level":"info","event":"  \"categories\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499240Z","level":"info","event":"    \"region\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499265Z","level":"info","event":"      \"Alex\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499294Z","level":"info","event":"      \"Cairo\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499319Z","level":"info","event":"      \"Delta\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499345Z","level":"info","event":"      \"UpperEgypt\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499371Z","level":"info","event":"    ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499397Z","level":"info","event":"    \"plan_type\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499423Z","level":"info","event":"      \"Basic\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499448Z","level":"info","event":"      \"Plus\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499491Z","level":"info","event":"      \"Premium\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499534Z","level":"info","event":"    ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499560Z","level":"info","event":"    \"contract_type\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499585Z","level":"info","event":"      \"Annual\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499610Z","level":"info","event":"      \"Monthly\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499635Z","level":"info","event":"    ]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499660Z","level":"info","event":"  },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499685Z","level":"info","event":"  \"recency_sentinel\": 30,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499711Z","level":"info","event":"  \"caveat\": \"Loaded Gold only; sentinel 30 is ambiguous with actual 30-day recency.\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:12.499738Z","level":"info","event":"}","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:49:13.724847Z","level":"info","event":"Done. Returned value was: None","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"logger":"airflow.task.operators.telco_airflow.operator.TelcoPipelineOperator","filename":"python.py","lineno":233}
+{"timestamp":"2026-11-28T18:49:13.725053Z","level":"info","event":"::group::Post Execute","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"logger":"task","filename":"task_runner.py","lineno":1288}
+{"timestamp":"2026-11-28T18:49:13.834091Z","level":"info","event":"::endgroup::","run_id":"batch-delivery-290f9141","task_id":"load_and_validate_gold","dag_id":"telco_batch_pipeline","map_index":-1,"ti_id":"01a2237b-2f86-7943-8bea-ab04667723f7","try_number":1,"logger":"task","filename":"task_runner.py","lineno":1896}

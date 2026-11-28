@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "run": "run-52c150e4d403491b8ece3fb700e86d80",
+  "model_version": "churn-918ffc1ab6014583b6fa4ded67138f96",
+  "files": {
+    "churn_model.joblib": "54252acb4f5121e719dd90364edae314f87d471838e30651937fd4147a250024",
+    "metrics.json": "64880eafb7210f4b9cd5f4b86e4d9a5bf79a63155d8f10265063ebf3ddd8c310",
+    "feature_selection.json": "e832ab4a84ed8bdca9a85d3a9383aeb46f42934ab5de1885e8d595053f859fc8"
+  }
+}

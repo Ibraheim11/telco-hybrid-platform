@@ -1,0 +1,28 @@
+{
+  "command": [
+    "airflow",
+    "dags",
+    "unpause",
+    "telco_ml_training_pipeline"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:50:00.176466+00:00",
+  "finished_at_utc": "2026-11-28T18:50:03.188983+00:00",
+  "exit_code": 0,
+  "seconds": 3.01,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 5870563328
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 5960626176
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 5991956480
+    }
+  ],
+  "output_file": "ml-unpause.txt"
+}

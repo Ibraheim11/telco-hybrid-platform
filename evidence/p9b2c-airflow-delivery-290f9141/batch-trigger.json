@@ -1,0 +1,30 @@
+{
+  "command": [
+    "airflow",
+    "dags",
+    "trigger",
+    "--run-id",
+    "batch-delivery-290f9141",
+    "telco_batch_pipeline"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:46:43.287660+00:00",
+  "finished_at_utc": "2026-11-28T18:46:46.290071+00:00",
+  "exit_code": 0,
+  "seconds": 3.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8046960640
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 8124583936
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 8165851136
+    }
+  ],
+  "output_file": "batch-trigger.txt"
+}

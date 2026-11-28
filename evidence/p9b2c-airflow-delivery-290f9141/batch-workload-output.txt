@@ -1,0 +1,331 @@
+::group::Pre Execute
+DAG bundles loaded: dags-folder
+Filling up the DagBag from /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags/01_batch_pipeline.py
+::endgroup::
+Running batch: python -m spark.batch_etl --load
+/opt/deps/.venv/lib/python3.11/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -Xss512k
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1 -Xss512k
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/28 18:48:00 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+{
+  "bronze": "/workspace/data/bronze/9a92f888b22f73e2ddda13ba96f411318bd16c13b05387acb56eb230691d3143",
+  "silver": {
+    "attempt": "attempt-b7962603bc4d463f908539190109d3ba",
+    "counts": {
+      "customers": 80,
+      "customer_days": 160,
+      "events": 160,
+      "usage_minutes": 3120.0,
+      "data_gb": 489.99999999999943,
+      "support_call": 40,
+      "late_payment": 40
+    },
+    "validation": {
+      "valid": true,
+      "error_count": 0,
+      "errors": [],
+      "files": {
+        "customer_profiles.csv": {
+          "rows": 80,
+          "sha256": "547f5a4a2477db17316ecb6b94fb8289579ae96fd665ce902badf613316ce828",
+          "size_bytes": 3153
+        },
+        "activity_2026-11-26.csv": {
+          "rows": 80,
+          "sha256": "5bdf739cae89257d8c7338498119dd6fd688037408395750f8d0749ab4a8f08e",
+          "size_bytes": 3986
+        },
+        "activity_2026-11-27.csv": {
+          "rows": 80,
+          "sha256": "f69f1fb7c454d60b976875fb0b0bbb845387408e64c431d467245f92791968e0",
+          "size_bytes": 3986
+        }
+      },
+      "profile_rows": 80,
+      "activity_rows": 160,
+      "unique_events": 160,
+      "identical_duplicate_events": 0,
+      "conflicting_duplicate_events": 0,
+      "activity_files": 2,
+      "observed_dates": [
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "unique_event_totals": {
+        "usage_minutes": "3120",
+        "data_gb": "490.0",
+        "support_call": "40",
+        "late_payment": "40"
+      },
+      "snapshot_date": "2026-11-27",
+      "lookback_start": "2026-10-29",
+      "lookback_calendar_days": 30,
+      "observed_dates_in_window": [
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "daily_average_denominator": 2,
+      "unobserved_window_days": 28,
+      "daily_average_rule": "sum in inclusive 30-day window / observed date count"
+    },
+    "parquet_files": {
+      "customers/part-00000-3b635ffd-9359-4ff9-9a7d-66da1473d686-c000.snappy.parquet": "31683975f325761876aae89de1eb0225c29ba232712794450bfa54f23f5a5e29",
+      "customers/part-00001-3b635ffd-9359-4ff9-9a7d-66da1473d686-c000.snappy.parquet": "0e32af8cd030bcb856ba109f3236a2b292b82a4aaeff5d7814369f11f53f1a6d",
+      "daily_activity/part-00000-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "ff5d32c6b6d605ef2552545592a25bec52660f68707160a5a69fed09d7cb070f",
+      "daily_activity/part-00001-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "e5c68349540b689130379192cf7543b30b8ad57988cfd751f48e3bc1fc3e0669",
+      "daily_activity/part-00002-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "194c4e8eea5ff04986bc4d65f5d3692e13c2a9d08a90264c8c258d0c541682f3",
+      "daily_activity/part-00003-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "d2744898438ec63bf54f1a3b657bcda0c556ee63ecdcb6597ef3278ca1397200",
+      "daily_activity/part-00004-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "bddf870b12c8f7a91c143ac4b2f57a5d53a45d7bb51cdbc2a92a41f09cc9ceb2",
+      "daily_activity/part-00005-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "04d0e844cb64a51c22749cccad0fd20ab465a6c2c72506af16488e070f05a701",
+      "daily_activity/part-00006-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "9ac26751a969586945522fd68bfdf678cc0d3f86c16662465ace0f2723277736",
+      "daily_activity/part-00007-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "5b285a098fe38f2bda0088ee006c99e27795c44814ffdb483b2321cf8d3bbfa2"
+    }
+  },
+  "database": {
+    "customers_input": 80,
+    "customers_inserted": 80,
+    "daily_activity_input": 160,
+    "daily_activity_inserted": 160
+  }
+}
+Running dbt: dbt build --profiles-dir .
+18:48:27  Running with dbt=1.9.10
+18:48:27  Registered adapter: postgres=1.9.1
+18:48:27  Unable to do partial parsing because saved manifest not found. Starting full parse.
+18:48:29  Found 3 models, 38 data tests, 2 sources, 476 macros, 2 unit tests
+18:48:29
+18:48:29  Concurrency: 1 threads (target='local')
+18:48:29
+18:48:29  1 of 43 START test source_accepted_values_raw_customers_churned__False__0__1 ... [RUN]
+18:48:29  1 of 43 PASS source_accepted_values_raw_customers_churned__False__0__1 ......... [PASS in 0.04s]
+18:48:29  2 of 43 START test source_not_null_raw_customers_churned ....................... [RUN]
+18:48:29  2 of 43 PASS source_not_null_raw_customers_churned ............................. [PASS in 0.02s]
+18:48:29  3 of 43 START test source_not_null_raw_customers_customer_id ................... [RUN]
+18:48:29  3 of 43 PASS source_not_null_raw_customers_customer_id ......................... [PASS in 0.02s]
+18:48:29  4 of 43 START test source_not_null_raw_daily_activity_activity_date ............ [RUN]
+18:48:29  4 of 43 PASS source_not_null_raw_daily_activity_activity_date .................. [PASS in 0.02s]
+18:48:29  5 of 43 START test source_not_null_raw_daily_activity_customer_id .............. [RUN]
+18:48:29  5 of 43 PASS source_not_null_raw_daily_activity_customer_id .................... [PASS in 0.02s]
+18:48:29  6 of 43 START test source_relationships_raw_daily_activity_customer_id__customer_id__source_raw_customers_  [RUN]
+18:48:29  6 of 43 PASS source_relationships_raw_daily_activity_customer_id__customer_id__source_raw_customers_  [PASS in 0.02s]
+18:48:29  7 of 43 START test source_unique_raw_customers_customer_id ..................... [RUN]
+18:48:29  7 of 43 PASS source_unique_raw_customers_customer_id ........................... [PASS in 0.02s]
+18:48:29  8 of 43 START sql view model analytics_staging.stg_daily_activity .............. [RUN]
+18:48:29  8 of 43 OK created sql view model analytics_staging.stg_daily_activity ......... [CREATE VIEW in 0.07s]
+18:48:29  9 of 43 START sql view model analytics_staging.stg_customers ................... [RUN]
+18:48:29  9 of 43 OK created sql view model analytics_staging.stg_customers .............. [CREATE VIEW in 0.04s]
+18:48:29  10 of 43 START test customer_day_grain ......................................... [RUN]
+18:48:29  10 of 43 PASS customer_day_grain ............................................... [PASS in 0.02s]
+18:48:29  11 of 43 START test historical_coverage_required ............................... [RUN]
+18:48:29  11 of 43 PASS historical_coverage_required ..................................... [PASS in 0.03s]
+18:48:29  12 of 43 START test not_null_stg_daily_activity_activity_date .................. [RUN]
+18:48:29  12 of 43 PASS not_null_stg_daily_activity_activity_date ........................ [PASS in 0.02s]
+18:48:29  13 of 43 START test not_null_stg_daily_activity_customer_id .................... [RUN]
+18:48:29  13 of 43 PASS not_null_stg_daily_activity_customer_id .......................... [PASS in 0.02s]
+18:48:29  14 of 43 START test not_null_stg_customers_customer_id ......................... [RUN]
+18:48:29  14 of 43 PASS not_null_stg_customers_customer_id ............................... [PASS in 0.02s]
+18:48:29  15 of 43 START test unique_stg_customers_customer_id ........................... [RUN]
+18:48:30  15 of 43 PASS unique_stg_customers_customer_id ................................. [PASS in 0.02s]
+18:48:30  16 of 43 START unit_test customer_churn_features::historical_window_coverage_and_inactive_customers  [RUN]
+18:48:30  16 of 43 PASS customer_churn_features::historical_window_coverage_and_inactive_customers  [PASS in 0.16s]
+18:48:30  17 of 43 START unit_test customer_churn_features::labels_do_not_change_historical_features  [RUN]
+18:48:30  17 of 43 PASS customer_churn_features::labels_do_not_change_historical_features  [PASS in 0.10s]
+18:48:30  18 of 43 START sql table model analytics.customer_churn_features ............... [RUN]
+18:48:30  18 of 43 OK created sql table model analytics.customer_churn_features .......... [INSERT 0 80 in 0.09s]
+18:48:30  19 of 43 START test accepted_values_customer_churn_features_autopay__False__0__1  [RUN]
+18:48:30  19 of 43 PASS accepted_values_customer_churn_features_autopay__False__0__1 ..... [PASS in 0.02s]
+18:48:30  20 of 43 START test accepted_values_customer_churn_features_churned__False__0__1  [RUN]
+18:48:30  20 of 43 PASS accepted_values_customer_churn_features_churned__False__0__1 ..... [PASS in 0.02s]
+18:48:30  21 of 43 START test accepted_values_customer_churn_features_contract_type__Monthly__Annual  [RUN]
+18:48:30  21 of 43 PASS accepted_values_customer_churn_features_contract_type__Monthly__Annual  [PASS in 0.02s]
+18:48:30  22 of 43 START test accepted_values_customer_churn_features_plan_type__Basic__Plus__Premium  [RUN]
+18:48:30  22 of 43 PASS accepted_values_customer_churn_features_plan_type__Basic__Plus__Premium  [PASS in 0.02s]
+18:48:30  23 of 43 START test accepted_values_customer_churn_features_region__Cairo__Alex__Delta__UpperEgypt  [RUN]
+18:48:30  23 of 43 PASS accepted_values_customer_churn_features_region__Cairo__Alex__Delta__UpperEgypt  [PASS in 0.02s]
+18:48:30  24 of 43 START test gold_customer_values ....................................... [RUN]
+18:48:30  24 of 43 PASS gold_customer_values ............................................. [PASS in 0.02s]
+18:48:30  25 of 43 START test gold_reconciliation ........................................ [RUN]
+18:48:30  25 of 43 PASS gold_reconciliation .............................................. [PASS in 0.02s]
+18:48:30  26 of 43 START test gold_schema ................................................ [RUN]
+18:48:30  26 of 43 PASS gold_schema ...................................................... [PASS in 0.02s]
+18:48:30  27 of 43 START test not_null_customer_churn_features_age ....................... [RUN]
+18:48:30  27 of 43 PASS not_null_customer_churn_features_age ............................. [PASS in 0.02s]
+18:48:30  28 of 43 START test not_null_customer_churn_features_autopay ................... [RUN]
+18:48:30  28 of 43 PASS not_null_customer_churn_features_autopay ......................... [PASS in 0.02s]
+18:48:30  29 of 43 START test not_null_customer_churn_features_avg_daily_data_gb ......... [RUN]
+18:48:30  29 of 43 PASS not_null_customer_churn_features_avg_daily_data_gb ............... [PASS in 0.02s]
+18:48:30  30 of 43 START test not_null_customer_churn_features_avg_daily_minutes ......... [RUN]
+18:48:30  30 of 43 PASS not_null_customer_churn_features_avg_daily_minutes ............... [PASS in 0.02s]
+18:48:30  31 of 43 START test not_null_customer_churn_features_churned ................... [RUN]
+18:48:30  31 of 43 PASS not_null_customer_churn_features_churned ......................... [PASS in 0.02s]
+18:48:30  32 of 43 START test not_null_customer_churn_features_contract_type ............. [RUN]
+18:48:30  32 of 43 PASS not_null_customer_churn_features_contract_type ................... [PASS in 0.02s]
+18:48:30  33 of 43 START test not_null_customer_churn_features_customer_id ............... [RUN]
+18:48:30  33 of 43 PASS not_null_customer_churn_features_customer_id ..................... [PASS in 0.02s]
+18:48:30  34 of 43 START test not_null_customer_churn_features_days_since_last_activity .. [RUN]
+18:48:30  34 of 43 PASS not_null_customer_churn_features_days_since_last_activity ........ [PASS in 0.02s]
+18:48:30  35 of 43 START test not_null_customer_churn_features_late_payments_30d ......... [RUN]
+18:48:30  35 of 43 PASS not_null_customer_churn_features_late_payments_30d ............... [PASS in 0.02s]
+18:48:30  36 of 43 START test not_null_customer_churn_features_monthly_fee ............... [RUN]
+18:48:30  36 of 43 PASS not_null_customer_churn_features_monthly_fee ..................... [PASS in 0.02s]
+18:48:30  37 of 43 START test not_null_customer_churn_features_plan_type ................. [RUN]
+18:48:30  37 of 43 PASS not_null_customer_churn_features_plan_type ....................... [PASS in 0.02s]
+18:48:30  38 of 43 START test not_null_customer_churn_features_region .................... [RUN]
+18:48:30  38 of 43 PASS not_null_customer_churn_features_region .......................... [PASS in 0.02s]
+18:48:30  39 of 43 START test not_null_customer_churn_features_snapshot_date ............. [RUN]
+18:48:30  39 of 43 PASS not_null_customer_churn_features_snapshot_date ................... [PASS in 0.02s]
+18:48:30  40 of 43 START test not_null_customer_churn_features_support_calls_30d ......... [RUN]
+18:48:30  40 of 43 PASS not_null_customer_churn_features_support_calls_30d ............... [PASS in 0.02s]
+18:48:30  41 of 43 START test not_null_customer_churn_features_tenure_months ............. [RUN]
+18:48:30  41 of 43 PASS not_null_customer_churn_features_tenure_months ................... [PASS in 0.02s]
+18:48:30  42 of 43 START test relationships_customer_churn_features_customer_id__customer_id__ref_stg_customers_  [RUN]
+18:48:30  42 of 43 PASS relationships_customer_churn_features_customer_id__customer_id__ref_stg_customers_  [PASS in 0.02s]
+18:48:30  43 of 43 START test unique_customer_churn_features_customer_id ................. [RUN]
+18:48:30  43 of 43 PASS unique_customer_churn_features_customer_id ....................... [PASS in 0.02s]
+18:48:30
+18:48:30  Finished running 1 table model, 38 data tests, 2 unit tests, 2 view models in 0 hours 0 minutes and 1.49 seconds (1.49s).
+18:48:30
+18:48:30  Completed successfully
+18:48:30
+18:48:30  Done. PASS=43 WARN=0 ERROR=0 SKIP=0 TOTAL=43
+Running dbt: dbt test --profiles-dir .
+18:48:42  Running with dbt=1.9.10
+18:48:42  Registered adapter: postgres=1.9.1
+18:48:43  Found 3 models, 38 data tests, 2 sources, 476 macros, 2 unit tests
+18:48:43
+18:48:43  Concurrency: 1 threads (target='local')
+18:48:43
+18:48:43  1 of 40 START test accepted_values_customer_churn_features_autopay__False__0__1  [RUN]
+18:48:43  1 of 40 PASS accepted_values_customer_churn_features_autopay__False__0__1 ...... [PASS in 0.04s]
+18:48:43  2 of 40 START test accepted_values_customer_churn_features_churned__False__0__1  [RUN]
+18:48:43  2 of 40 PASS accepted_values_customer_churn_features_churned__False__0__1 ...... [PASS in 0.02s]
+18:48:43  3 of 40 START test accepted_values_customer_churn_features_contract_type__Monthly__Annual  [RUN]
+18:48:43  3 of 40 PASS accepted_values_customer_churn_features_contract_type__Monthly__Annual  [PASS in 0.02s]
+18:48:43  4 of 40 START test accepted_values_customer_churn_features_plan_type__Basic__Plus__Premium  [RUN]
+18:48:43  4 of 40 PASS accepted_values_customer_churn_features_plan_type__Basic__Plus__Premium  [PASS in 0.02s]
+18:48:43  5 of 40 START test accepted_values_customer_churn_features_region__Cairo__Alex__Delta__UpperEgypt  [RUN]
+18:48:43  5 of 40 PASS accepted_values_customer_churn_features_region__Cairo__Alex__Delta__UpperEgypt  [PASS in 0.02s]
+18:48:43  6 of 40 START test customer_day_grain .......................................... [RUN]
+18:48:43  6 of 40 PASS customer_day_grain ................................................ [PASS in 0.02s]
+18:48:43  7 of 40 START test gold_customer_values ........................................ [RUN]
+18:48:43  7 of 40 PASS gold_customer_values .............................................. [PASS in 0.03s]
+18:48:43  8 of 40 START test gold_reconciliation ......................................... [RUN]
+18:48:43  8 of 40 PASS gold_reconciliation ............................................... [PASS in 0.02s]
+18:48:43  9 of 40 START test gold_schema ................................................. [RUN]
+18:48:43  9 of 40 PASS gold_schema ....................................................... [PASS in 0.02s]
+18:48:43  10 of 40 START test historical_coverage_required ............................... [RUN]
+18:48:43  10 of 40 PASS historical_coverage_required ..................................... [PASS in 0.01s]
+18:48:43  11 of 40 START test not_null_customer_churn_features_age ....................... [RUN]
+18:48:43  11 of 40 PASS not_null_customer_churn_features_age ............................. [PASS in 0.02s]
+18:48:43  12 of 40 START test not_null_customer_churn_features_autopay ................... [RUN]
+18:48:43  12 of 40 PASS not_null_customer_churn_features_autopay ......................... [PASS in 0.02s]
+18:48:43  13 of 40 START test not_null_customer_churn_features_avg_daily_data_gb ......... [RUN]
+18:48:43  13 of 40 PASS not_null_customer_churn_features_avg_daily_data_gb ............... [PASS in 0.02s]
+18:48:43  14 of 40 START test not_null_customer_churn_features_avg_daily_minutes ......... [RUN]
+18:48:43  14 of 40 PASS not_null_customer_churn_features_avg_daily_minutes ............... [PASS in 0.01s]
+18:48:43  15 of 40 START test not_null_customer_churn_features_churned ................... [RUN]
+18:48:43  15 of 40 PASS not_null_customer_churn_features_churned ......................... [PASS in 0.01s]
+18:48:43  16 of 40 START test not_null_customer_churn_features_contract_type ............. [RUN]
+18:48:43  16 of 40 PASS not_null_customer_churn_features_contract_type ................... [PASS in 0.02s]
+18:48:43  17 of 40 START test not_null_customer_churn_features_customer_id ............... [RUN]
+18:48:43  17 of 40 PASS not_null_customer_churn_features_customer_id ..................... [PASS in 0.02s]
+18:48:43  18 of 40 START test not_null_customer_churn_features_days_since_last_activity .. [RUN]
+18:48:43  18 of 40 PASS not_null_customer_churn_features_days_since_last_activity ........ [PASS in 0.02s]
+18:48:43  19 of 40 START test not_null_customer_churn_features_late_payments_30d ......... [RUN]
+18:48:43  19 of 40 PASS not_null_customer_churn_features_late_payments_30d ............... [PASS in 0.02s]
+18:48:43  20 of 40 START test not_null_customer_churn_features_monthly_fee ............... [RUN]
+18:48:43  20 of 40 PASS not_null_customer_churn_features_monthly_fee ..................... [PASS in 0.02s]
+18:48:43  21 of 40 START test not_null_customer_churn_features_plan_type ................. [RUN]
+18:48:43  21 of 40 PASS not_null_customer_churn_features_plan_type ....................... [PASS in 0.02s]
+18:48:43  22 of 40 START test not_null_customer_churn_features_region .................... [RUN]
+18:48:43  22 of 40 PASS not_null_customer_churn_features_region .......................... [PASS in 0.02s]
+18:48:43  23 of 40 START test not_null_customer_churn_features_snapshot_date ............. [RUN]
+18:48:43  23 of 40 PASS not_null_customer_churn_features_snapshot_date ................... [PASS in 0.02s]
+18:48:43  24 of 40 START test not_null_customer_churn_features_support_calls_30d ......... [RUN]
+18:48:43  24 of 40 PASS not_null_customer_churn_features_support_calls_30d ............... [PASS in 0.02s]
+18:48:43  25 of 40 START test not_null_customer_churn_features_tenure_months ............. [RUN]
+18:48:43  25 of 40 PASS not_null_customer_churn_features_tenure_months ................... [PASS in 0.02s]
+18:48:43  26 of 40 START test not_null_stg_customers_customer_id ......................... [RUN]
+18:48:43  26 of 40 PASS not_null_stg_customers_customer_id ............................... [PASS in 0.02s]
+18:48:43  27 of 40 START test not_null_stg_daily_activity_activity_date .................. [RUN]
+18:48:43  27 of 40 PASS not_null_stg_daily_activity_activity_date ........................ [PASS in 0.02s]
+18:48:43  28 of 40 START test not_null_stg_daily_activity_customer_id .................... [RUN]
+18:48:43  28 of 40 PASS not_null_stg_daily_activity_customer_id .......................... [PASS in 0.02s]
+18:48:43  29 of 40 START test relationships_customer_churn_features_customer_id__customer_id__ref_stg_customers_  [RUN]
+18:48:43  29 of 40 PASS relationships_customer_churn_features_customer_id__customer_id__ref_stg_customers_  [PASS in 0.02s]
+18:48:43  30 of 40 START test source_accepted_values_raw_customers_churned__False__0__1 .. [RUN]
+18:48:43  30 of 40 PASS source_accepted_values_raw_customers_churned__False__0__1 ........ [PASS in 0.02s]
+18:48:43  31 of 40 START test source_not_null_raw_customers_churned ...................... [RUN]
+18:48:43  31 of 40 PASS source_not_null_raw_customers_churned ............................ [PASS in 0.02s]
+18:48:43  32 of 40 START test source_not_null_raw_customers_customer_id .................. [RUN]
+18:48:43  32 of 40 PASS source_not_null_raw_customers_customer_id ........................ [PASS in 0.02s]
+18:48:43  33 of 40 START test source_not_null_raw_daily_activity_activity_date ........... [RUN]
+18:48:43  33 of 40 PASS source_not_null_raw_daily_activity_activity_date ................. [PASS in 0.01s]
+18:48:43  34 of 40 START test source_not_null_raw_daily_activity_customer_id ............. [RUN]
+18:48:43  34 of 40 PASS source_not_null_raw_daily_activity_customer_id ................... [PASS in 0.02s]
+18:48:43  35 of 40 START test source_relationships_raw_daily_activity_customer_id__customer_id__source_raw_customers_  [RUN]
+18:48:44  35 of 40 PASS source_relationships_raw_daily_activity_customer_id__customer_id__source_raw_customers_  [PASS in 0.02s]
+18:48:44  36 of 40 START test source_unique_raw_customers_customer_id .................... [RUN]
+18:48:44  36 of 40 PASS source_unique_raw_customers_customer_id .......................... [PASS in 0.02s]
+18:48:44  37 of 40 START test unique_customer_churn_features_customer_id ................. [RUN]
+18:48:44  37 of 40 PASS unique_customer_churn_features_customer_id ....................... [PASS in 0.02s]
+18:48:44  38 of 40 START test unique_stg_customers_customer_id ........................... [RUN]
+18:48:44  38 of 40 PASS unique_stg_customers_customer_id ................................. [PASS in 0.02s]
+18:48:44  39 of 40 START unit_test customer_churn_features::historical_window_coverage_and_inactive_customers  [RUN]
+18:48:44  39 of 40 PASS customer_churn_features::historical_window_coverage_and_inactive_customers  [PASS in 0.18s]
+18:48:44  40 of 40 START unit_test customer_churn_features::labels_do_not_change_historical_features  [RUN]
+18:48:44  40 of 40 PASS customer_churn_features::labels_do_not_change_historical_features  [PASS in 0.09s]
+18:48:44
+18:48:44  Finished running 38 data tests, 2 unit tests in 0 hours 0 minutes and 1.20 seconds (1.20s).
+18:48:44
+18:48:44  Completed successfully
+18:48:44
+18:48:44  Done. PASS=40 WARN=0 ERROR=0 SKIP=0 TOTAL=40
+Running ml: python -m ml.check_gold
+{
+  "rows": 80,
+  "features": [
+    "region",
+    "plan_type",
+    "contract_type",
+    "age",
+    "tenure_months",
+    "monthly_fee",
+    "autopay",
+    "avg_daily_minutes",
+    "avg_daily_data_gb",
+    "support_calls_30d",
+    "late_payments_30d",
+    "days_since_last_activity"
+  ],
+  "snapshot_date": "2026-11-27",
+  "class_counts": {
+    "0": 60,
+    "1": 20
+  },
+  "missing_values": 0,
+  "categories": {
+    "region": [
+      "Alex",
+      "Cairo",
+      "Delta",
+      "UpperEgypt"
+    ],
+    "plan_type": [
+      "Basic",
+      "Plus",
+      "Premium"
+    ],
+    "contract_type": [
+      "Annual",
+      "Monthly"
+    ]
+  },
+  "recency_sentinel": 30,
+  "caveat": "Loaded Gold only; sentinel 30 is ambiguous with actual 30-day recency."
+}
+Done. Returned value was: None
+::group::Post Execute
+::endgroup::

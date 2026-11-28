@@ -1,0 +1,20 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "config",
+    "--quiet"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:52:13.307420+00:00",
+  "finished_at_utc": "2026-11-28T18:52:14.308453+00:00",
+  "exit_code": 0,
+  "seconds": 1.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 6595555328
+    }
+  ],
+  "output_file": "compose-base.txt"
+}

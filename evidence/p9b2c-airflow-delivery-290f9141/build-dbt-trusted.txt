@@ -1,0 +1,260 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.dbt
+#1 transferring dockerfile: 917B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11.18-slim-bookworm
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 98B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/7] FROM docker.io/library/python:3.11.18-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 64B done
+#5 DONE 0.0s
+
+#6 [stage-0 2/7] RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir uv==0.13.7
+#6 2.750 Collecting uv==0.13.7
+#6 2.822   Downloading uv-0.13.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#6 2.853 Downloading uv-0.13.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.2 MB)
+#6 3.375    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.2/17.2 MB 69.9 MB/s eta 0:00:00
+#6 3.452 Installing collected packages: uv
+#6 3.628 Successfully installed uv-0.13.7
+#6 3.628 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#6 3.771 
+#6 3.771 [notice] A new release of pip is available: 24.0 -> 26.3
+#6 3.771 [notice] To update, run: pip install --upgrade pip
+#6 DONE 3.9s
+
+#7 [stage-0 3/7] WORKDIR /opt/deps
+#7 DONE 0.6s
+
+#8 [stage-0 4/7] COPY pyproject.toml uv.lock ./
+#8 DONE 0.4s
+
+#9 [stage-0 5/7] RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 SSL_CERT_FILE=/run/secrets/proxy_ca uv sync --locked --only-group gold --no-dev --link-mode copy
+#9 0.604 Using CPython 3.11.18 interpreter at: /usr/local/bin/python3
+#9 0.604 Creating virtual environment at: .venv
+#9 0.607 Resolved 102 packages in 1ms
+#9 1.003 Downloading psycopg2-binary (4.1MiB)
+#9 1.098 Downloading babel (9.7MiB)
+#9 1.099 Downloading networkx (2.0MiB)
+#9 1.307  Downloaded networkx
+#9 1.315  Downloaded psycopg2-binary
+#9 1.471 Downloading pydantic-core (2.2MiB)
+#9 1.565  Downloaded babel
+#9 1.568  Downloaded pydantic-core
+#9 1.570 Prepared 54 packages in 961ms
+#9 1.958 Installed 54 packages in 388ms
+#9 1.959  + agate==1.9.1
+#9 1.959  + annotated-types==0.8.0
+#9 1.959  + attrs==26.1.0
+#9 1.959  + babel==2.18.0
+#9 1.959  + certifi==2026.11.20
+#9 1.959  + charset-normalizer==3.5.3
+#9 1.959  + click==8.5.1
+#9 1.959  + colorama==0.4.6
+#9 1.959  + daff==1.4.2
+#9 1.959  + dbt-adapters==1.24.6
+#9 1.959  + dbt-common==1.39.0
+#9 1.959  + dbt-core==1.9.10
+#9 1.959  + dbt-extractor==0.6.0
+#9 1.959  + dbt-postgres==1.9.1
+#9 1.960  + dbt-protos==1.0.615
+#9 1.960  + dbt-semantic-interfaces==0.7.5
+#9 1.960  + deepdiff==8.6.2
+#9 1.960  + idna==3.20
+#9 1.960  + importlib-metadata==8.9.0
+#9 1.960  + isodate==0.7.2
+#9 1.960  + jinja2==3.1.6
+#9 1.960  + jsonschema==4.26.0
+#9 1.960  + jsonschema-specifications==2025.9.1
+#9 1.960  + leather==0.4.1
+#9 1.960  + markupsafe==3.0.4
+#9 1.960  + mashumaro==3.14
+#9 1.960  + more-itertools==10.8.0
+#9 1.960  + msgpack==1.2.4
+#9 1.960  + networkx==3.6.1
+#9 1.960  + opentelemetry-api==1.45.2
+#9 1.960  + orderly-set==5.5.0
+#9 1.960  + packaging==26.3
+#9 1.960  + parsedatetime==2.6
+#9 1.960  + pathspec==0.12.1
+#9 1.960  + protobuf==6.33.6
+#9 1.960  + psycopg2-binary==2.9.13
+#9 1.960  + pydantic==2.14.4
+#9 1.960  + pydantic-core==2.50.5
+#9 1.960  + python-dateutil==2.9.0.post0
+#9 1.960  + python-slugify==9.2.0
+#9 1.960  + pytimeparse==1.1.10
+#9 1.960  + pytz==2026.6
+#9 1.960  + pyyaml==6.0.4
+#9 1.960  + referencing==0.37.0
+#9 1.960  + requests==2.34.2
+#9 1.960  + rpds-py==2026.9.1
+#9 1.960  + six==1.17.0
+#9 1.960  + snowplow-tracker==1.1.0
+#9 1.960  + sqlparse==0.5.5
+#9 1.960  + text-unidecode==1.3
+#9 1.960  + typing-extensions==4.16.0
+#9 1.960  + typing-inspection==0.4.5
+#9 1.960  + urllib3==2.8.0
+#9 1.960  + zipp==4.1.2
+#9 DONE 2.0s
+
+#10 [stage-0 6/7] RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 sed -i 's|http://|https://|g' /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca update && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca install -y --no-install-recommends git
+#10 1.176 Get:1 https://deb.debian.org/debian bookworm InRelease [151 kB]
+#10 1.239 Get:2 https://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#10 1.280 Get:3 https://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#10 1.333 Get:4 https://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#10 1.555 Get:5 https://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#10 1.574 Get:6 https://deb.debian.org/debian-security bookworm-security/main amd64 Packages [383 kB]
+#10 2.351 Fetched 9422 kB in 1s (7405 kB/s)
+#10 2.351 Reading package lists...
+#10 2.829 Reading package lists...
+#10 3.452 Building dependency tree...
+#10 3.600 Reading state information...
+#10 3.707 The following additional packages will be installed:
+#10 3.707   git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1 libgdbm-compat4
+#10 3.707   libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5 librtmp1 libsasl2-2
+#10 3.708   libsasl2-modules-db libssh2-1 perl perl-modules-5.36
+#10 3.708 Suggested packages:
+#10 3.708   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+#10 3.708   gitk gitweb git-cvs git-mediawiki git-svn sensible-utils perl-doc
+#10 3.708   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+#10 3.708   libtap-harness-archive-perl
+#10 3.708 Recommended packages:
+#10 3.708   patch less ssh-client libldap-common publicsuffix libsasl2-modules
+#10 3.772 The following NEW packages will be installed:
+#10 3.772   git git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1
+#10 3.772   libgdbm-compat4 libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5 librtmp1
+#10 3.773   libsasl2-2 libsasl2-modules-db libssh2-1 perl perl-modules-5.36
+#10 3.840 0 upgraded, 17 newly installed, 0 to remove and 5 not upgraded.
+#10 3.840 Need to get 18.1 MB of archives.
+#10 3.840 After this operation, 100 MB of additional disk space will be used.
+#10 3.840 Get:1 https://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#10 3.900 Get:2 https://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]
+#10 3.915 Get:3 https://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]
+#10 3.998 Get:4 https://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]
+#10 4.034 Get:5 https://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#10 4.065 Get:6 https://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#10 4.084 Get:7 https://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#10 4.097 Get:8 https://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#10 4.118 Get:9 https://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#10 4.138 Get:10 https://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#10 4.166 Get:11 https://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#10 4.180 Get:12 https://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#10 4.197 Get:13 https://deb.debian.org/debian bookworm/main amd64 libcurl3-gnutls amd64 7.88.1-10+deb12u15 [386 kB]
+#10 4.215 Get:14 https://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+#10 4.237 Get:15 https://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]
+#10 4.259 Get:16 https://deb.debian.org/debian bookworm/main amd64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+#10 4.298 Get:17 https://deb.debian.org/debian bookworm/main amd64 git amd64 1:2.39.5-0+deb12u3 [7264 kB]
+#10 4.482 debconf: delaying package configuration, since apt-utils is not installed
+#10 4.500 Fetched 18.1 MB in 1s (28.7 MB/s)
+#10 4.513 Selecting previously unselected package perl-modules-5.36.
+#10 4.513 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6701 files and directories currently installed.)
+#10 4.520 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#10 4.522 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#10 4.713 Selecting previously unselected package libgdbm-compat4:amd64.
+#10 4.714 Preparing to unpack .../01-libgdbm-compat4_1.23-3_amd64.deb ...
+#10 4.716 Unpacking libgdbm-compat4:amd64 (1.23-3) ...
+#10 4.734 Selecting previously unselected package libperl5.36:amd64.
+#10 4.734 Preparing to unpack .../02-libperl5.36_5.36.0-7+deb12u4_amd64.deb ...
+#10 4.735 Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#10 4.958 Selecting previously unselected package perl.
+#10 4.960 Preparing to unpack .../03-perl_5.36.0-7+deb12u4_amd64.deb ...
+#10 4.965 Unpacking perl (5.36.0-7+deb12u4) ...
+#10 4.993 Selecting previously unselected package libbrotli1:amd64.
+#10 4.993 Preparing to unpack .../04-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#10 4.994 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#10 5.025 Selecting previously unselected package libsasl2-modules-db:amd64.
+#10 5.025 Preparing to unpack .../05-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#10 5.026 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 5.040 Selecting previously unselected package libsasl2-2:amd64.
+#10 5.040 Preparing to unpack .../06-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#10 5.041 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 5.057 Selecting previously unselected package libldap-2.5-0:amd64.
+#10 5.057 Preparing to unpack .../07-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#10 5.059 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#10 5.083 Selecting previously unselected package libnghttp2-14:amd64.
+#10 5.083 Preparing to unpack .../08-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#10 5.084 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#10 5.103 Selecting previously unselected package libpsl5:amd64.
+#10 5.103 Preparing to unpack .../09-libpsl5_0.21.2-1_amd64.deb ...
+#10 5.104 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#10 5.122 Selecting previously unselected package librtmp1:amd64.
+#10 5.122 Preparing to unpack .../10-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#10 5.123 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 5.141 Selecting previously unselected package libssh2-1:amd64.
+#10 5.141 Preparing to unpack .../11-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#10 5.142 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#10 5.165 Selecting previously unselected package libcurl3-gnutls:amd64.
+#10 5.165 Preparing to unpack .../12-libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb ...
+#10 5.166 Unpacking libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#10 5.196 Selecting previously unselected package libexpat1:amd64.
+#10 5.196 Preparing to unpack .../13-libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+#10 5.198 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#10 5.215 Selecting previously unselected package liberror-perl.
+#10 5.215 Preparing to unpack .../14-liberror-perl_0.17029-2_all.deb ...
+#10 5.216 Unpacking liberror-perl (0.17029-2) ...
+#10 5.229 Selecting previously unselected package git-man.
+#10 5.229 Preparing to unpack .../15-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+#10 5.230 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+#10 5.305 Selecting previously unselected package git.
+#10 5.305 Preparing to unpack .../16-git_1%3a2.39.5-0+deb12u3_amd64.deb ...
+#10 5.310 Unpacking git (1:2.39.5-0+deb12u3) ...
+#10 5.595 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#10 5.598 Setting up libpsl5:amd64 (0.21.2-1) ...
+#10 5.601 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#10 5.603 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#10 5.605 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 5.608 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#10 5.610 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#10 5.612 Setting up libgdbm-compat4:amd64 (1.23-3) ...
+#10 5.615 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#10 5.617 Setting up git-man (1:2.39.5-0+deb12u3) ...
+#10 5.619 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#10 5.622 Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#10 5.624 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#10 5.626 Setting up perl (5.36.0-7+deb12u4) ...
+#10 5.634 Setting up libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#10 5.636 Setting up liberror-perl (0.17029-2) ...
+#10 5.638 Setting up git (1:2.39.5-0+deb12u3) ...
+#10 5.646 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#10 DONE 5.7s
+
+#11 [stage-0 7/7] WORKDIR /workspace/dbt/telco
+#11 DONE 1.0s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 1.7s done
+#12 writing image sha256:c86f6f5f7db366b6282a3544cbfaa6f17cae31d230b15d7199b4a5be27b1dec8 done
+#12 naming to docker.io/library/telco-delivery-dbt:delivery-290f9141 done
+#12 DONE 1.7s

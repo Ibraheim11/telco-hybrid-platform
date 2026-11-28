@@ -146,7 +146,7 @@ def test_detached_launch_and_cleanup_preserve_outcome(runner, monkeypatch, failu
     else:
         runner.run_workload(*args, timeout=60, lifecycle=lifecycle)
     cleanup.assert_called_once()
-    assert not cleanup.call_args.kwargs
+    assert cleanup.call_args.kwargs == {"container": container}
     assert not runner.lease_path().exists()
 
 
@@ -194,18 +194,8 @@ def test_failed_cleanup_and_recovery_hold_admission(runner, monkeypatch):
         runner.batch_pipeline()
     cleanup.side_effect = None
     runner.recover_workload()
-    cleanup.assert_called_with("fixture-engine", token)
+    cleanup.assert_called_with("fixture-engine", token, allow_running=False)
     assert not runner.lease_path().exists()
-
-
-def test_cleanup_refuses_foreign_container(runner, monkeypatch):
-    monkeypatch.setattr(runner, "engine_id", Mock(return_value="fixture-engine"))
-    monkeypatch.setattr(runner, "workload_container", Mock(side_effect=["b" * 64, ""]))
-    docker = Mock()
-    monkeypatch.setattr(runner, "command", docker)
-    with pytest.raises(RuntimeError, match="ownership"):
-        runner.cleanup_workload("fixture-engine", "a" * 32)
-    docker.assert_not_called()
 
 
 def test_repeated_cancellation_and_requests_during_cleanup(runner):
@@ -479,3 +469,291 @@ def test_preexisting_container_blocks_launch(runner, monkeypatch, container_stat
         )
     query.assert_not_called()
     assert not runner.lease_path().exists()
+
+
+@pytest.fixture
+def cleanup_engine(runner, monkeypatch):
+    """A deterministic engine; no real Docker operations or wall-clock waits."""
+    token, cid = "a" * 32, "b" * 64
+    runner.write_lease("engine", token)
+    state = {
+        "engine": "engine",
+        "project": "fixture",
+        "named": cid,
+        "exact": cid,
+        "remove": "success",
+        "calls": [],
+        "clock": 0.0,
+        "late": False,
+        "data": {
+            "Id": cid,
+            "Name": "/" + runner.WORKLOAD_CONTAINER,
+            "Config": {
+                "Labels": {
+                    runner.WORKLOAD_LABEL: token,
+                    "com.docker.compose.project": "fixture",
+                }
+            },
+            "State": {"Running": False},
+        },
+    }
+    monkeypatch.setattr(runner.time, "monotonic", lambda: state["clock"])
+
+    def sleep(seconds):
+        state["clock"] += seconds
+        if state["late"]:
+            state["named"] = state["exact"] = ""
+
+    monkeypatch.setattr(runner.time, "sleep", sleep)
+    monkeypatch.setattr(runner, "engine_id", lambda: state["engine"])
+    monkeypatch.setattr(runner, "workload_container", lambda: state["named"])
+
+    def command(args, *, timeout=20):
+        state["calls"].append((args, timeout))
+        if args[1] == "info":
+            return state["engine"]
+        if "config" in args:
+            return json.dumps({"name": state["project"]})
+        if args[1] == "inspect":
+            return json.dumps(state["data"])
+        if args[1] == "ps":
+            return state["exact"] if args[-1].startswith("id=") else state["named"]
+        if args[1] == "kill":
+            state["data"]["State"]["Running"] = False
+            return cid
+        if args[1] == "rm":
+            if state["remove"] == "timeout":
+                state["clock"] += timeout
+                raise subprocess.TimeoutExpired(args, timeout)
+            if state["remove"] == "success":
+                # Emulate a VFS removal that exceeds the former three-second cap.
+                if timeout < 4:
+                    raise subprocess.TimeoutExpired(args, timeout)
+                state["clock"] += 4
+                state["named"] = state["exact"] = ""
+            return cid
+        pytest.fail(str(args))
+
+    monkeypatch.setattr(runner, "command", command)
+    return state, token, cid
+
+
+@pytest.mark.parametrize("value,expected", [("1", 1), ("120", 120), ("600", 600)])
+def test_removal_timeout_bounds(runner, monkeypatch, value, expected):
+    monkeypatch.setenv("TELCO_DOCKER_REMOVAL_TIMEOUT_SECONDS", value)
+    assert runner.removal_timeout() == expected
+
+
+@pytest.mark.parametrize("value", ["0", "601", "-1", "1.5", "", "true", " 120"])
+def test_invalid_removal_timeout_prevents_launch(runner, monkeypatch, value):
+    monkeypatch.setenv("TELCO_DOCKER_REMOVAL_TIMEOUT_SECONDS", value)
+    preflight = Mock()
+    monkeypatch.setattr(runner, "preflight", preflight)
+    with pytest.raises(ValueError, match="1–600"):
+        runner.run_workload(
+            "ml", "ml", (), timeout=60, lifecycle=runner.WorkloadLifecycle()
+        )
+    preflight.assert_not_called()
+    assert not runner.lease_path().exists()
+
+
+def test_slow_removal_has_separate_configured_budget(
+    runner, cleanup_engine, monkeypatch
+):
+    state, token, cid = cleanup_engine
+    monkeypatch.setenv("TELCO_DOCKER_REMOVAL_TIMEOUT_SECONDS", "240")
+    runner.cleanup_workload("engine", token, container=cid)
+    removals = [(args, timeout) for args, timeout in state["calls"] if args[1] == "rm"]
+    assert removals == [(("docker", "rm", cid), 240)]
+    assert state["clock"] == 4
+    assert all(timeout == 20 for args, timeout in state["calls"] if args[1] != "rm")
+    # Cleanup itself does not clear the lease; its caller does so after verification.
+    assert runner.lease_path().exists()
+
+
+@pytest.mark.parametrize("late", [False, True])
+def test_timed_out_removal_observes_without_retry(runner, cleanup_engine, late):
+    state, token, cid = cleanup_engine
+    state.update(remove="timeout", late=late)
+    if late:
+        runner.recover_workload()
+        assert not runner.lease_path().exists()
+    else:
+        with pytest.raises(subprocess.TimeoutExpired):
+            runner.recover_workload()
+        assert runner.lease_path().exists()
+    assert sum(args[1] == "rm" for args, _ in state["calls"]) == 1
+    removal_index = next(
+        i for i, (args, _) in enumerate(state["calls"]) if args[1] == "rm"
+    )
+    assert all(0 < timeout <= 2 for _, timeout in state["calls"][removal_index + 1 :])
+    assert state["clock"] <= 130
+
+
+@pytest.mark.parametrize("exact", ["", "b" * 64])
+def test_absent_name_requires_exact_id_absence(runner, cleanup_engine, exact):
+    state, token, cid = cleanup_engine
+    state.update(named="", exact=exact)
+    if exact:
+        with pytest.raises(RuntimeError, match="absence"):
+            runner.cleanup_workload("engine", token, container=cid)
+    else:
+        runner.cleanup_workload("engine", token, container=cid)
+    assert all(args[1] != "rm" for args, _ in state["calls"])
+
+
+@pytest.mark.parametrize(
+    "mismatch", ["engine", "token", "project", "id", "name", "lease", "replacement"]
+)
+def test_cleanup_mismatch_never_removes_or_clears(runner, cleanup_engine, mismatch):
+    state, token, cid = cleanup_engine
+    if mismatch == "engine":
+        state["engine"] = "other"
+    elif mismatch in ("token", "project"):
+        label = (
+            runner.WORKLOAD_LABEL
+            if mismatch == "token"
+            else "com.docker.compose.project"
+        )
+        state["data"]["Config"]["Labels"][label] = "other"
+    elif mismatch in ("id", "name"):
+        state["data"]["Id" if mismatch == "id" else "Name"] = "other"
+    elif mismatch == "replacement":
+        state["named"] = "c" * 64
+    else:
+        runner.lease_path().write_text(
+            json.dumps({"engine": "engine", "token": "c" * 32})
+        )
+    original = runner.lease_path().read_bytes()
+    with pytest.raises(RuntimeError):
+        runner.cleanup_workload("engine", token, container=cid)
+    assert runner.lease_path().read_bytes() == original
+    assert all(args[1] not in ("rm", "kill") for args, _ in state["calls"])
+
+
+def test_successful_rm_still_requires_verified_absence(runner, cleanup_engine):
+    state, token, cid = cleanup_engine
+    state["remove"] = "still-present"
+    with pytest.raises(RuntimeError, match="removal could not be verified"):
+        runner.recover_workload()
+    assert runner.lease_path().exists()
+
+
+def test_recovery_refuses_running_container(runner, cleanup_engine):
+    state, token, cid = cleanup_engine
+    state["data"]["State"]["Running"] = True
+    with pytest.raises(RuntimeError, match="stopped"):
+        runner.recover_workload()
+    assert all(args[1] not in ("rm", "kill") for args, _ in state["calls"])
+    assert runner.lease_path().exists()
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [
+        RuntimeError("workload failed"),
+        subprocess.TimeoutExpired("exec", 60),
+        KeyboardInterrupt(),
+    ],
+)
+def test_cleanup_failure_preserves_original_exception(runner, monkeypatch, failure):
+    monkeypatch.setattr(runner, "preflight", Mock(return_value="engine"))
+    monkeypatch.setattr(runner, "workload_container", Mock(return_value="b" * 64))
+    monkeypatch.setattr(
+        runner, "cleanup_workload", Mock(side_effect=RuntimeError("cleanup failed"))
+    )
+
+    def command(args, **kwargs):
+        if "--images" in args:
+            return "image"
+        if "run" in args:
+            return "b" * 64
+        if "exec" in args:
+            raise failure
+
+    monkeypatch.setattr(runner, "command", command)
+    with pytest.raises(type(failure)) as caught:
+        runner.run_workload(
+            "ml", "ml", (), timeout=60, lifecycle=runner.WorkloadLifecycle()
+        )
+    assert caught.value is failure
+    assert "cleanup failed" in failure.__notes__[0]
+    assert runner.lease_path().exists()
+
+
+def test_clear_lease_rechecks_identity(runner, cleanup_engine):
+    state, token, cid = cleanup_engine
+    with pytest.raises(RuntimeError, match="lease ownership"):
+        runner.clear_lease("engine", "c" * 32)
+    assert runner.lease_path().exists()
+
+
+@pytest.mark.parametrize("change", ["engine", "project", "replacement", "lease"])
+def test_late_removal_reconciliation_refuses_changed_ownership(
+    runner, cleanup_engine, monkeypatch, change
+):
+    state, token, cid = cleanup_engine
+    state["remove"] = "timeout"
+
+    def changed_ownership(seconds):
+        state["clock"] += seconds
+        if change == "lease":
+            runner.lease_path().write_text(
+                json.dumps({"engine": "engine", "token": "c" * 32})
+            )
+        elif change == "replacement":
+            state["named"] = "c" * 64
+        else:
+            state[change] = "other"
+
+    monkeypatch.setattr(runner.time, "sleep", changed_ownership)
+    with pytest.raises(RuntimeError):
+        runner.recover_workload()
+    assert runner.lease_path().exists()
+    assert sum(args[1] == "rm" for args, _ in state["calls"]) == 1
+
+
+def test_reconciliation_deadline_bounds_metadata_queries(
+    runner, cleanup_engine, monkeypatch
+):
+    state, token, cid = cleanup_engine
+    state["remove"] = "timeout"
+    original = runner.command
+
+    def slow_query(args, *, timeout=20):
+        if args[1] != "rm" and state["clock"] >= 120:
+            state["clock"] += timeout
+        return original(args, timeout=timeout)
+
+    monkeypatch.setattr(runner, "command", slow_query)
+    with pytest.raises(TimeoutError, match="deadline"):
+        runner.recover_workload()
+    assert state["clock"] == 130
+    assert runner.lease_path().exists()
+
+
+@pytest.mark.parametrize("outer_error", [False, True])
+def test_cleanup_failure_after_success_fails_task(runner, monkeypatch, outer_error):
+    monkeypatch.setattr(runner, "preflight", Mock(return_value="engine"))
+    monkeypatch.setattr(runner, "workload_container", Mock(return_value="b" * 64))
+    monkeypatch.setattr(
+        runner, "cleanup_workload", Mock(side_effect=RuntimeError("cleanup failed"))
+    )
+    monkeypatch.setattr(
+        runner, "command", Mock(side_effect=["image", "image-id", "b" * 64, None])
+    )
+
+    def run():
+        with pytest.raises(RuntimeError, match="cleanup failed"):
+            runner.run_workload(
+                "ml", "ml", (), timeout=60, lifecycle=runner.WorkloadLifecycle()
+            )
+
+    if outer_error:
+        try:
+            raise ValueError("unrelated caller error")
+        except ValueError:
+            run()
+    else:
+        run()
+    assert runner.lease_path().exists()

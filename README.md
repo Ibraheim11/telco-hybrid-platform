@@ -424,7 +424,20 @@ Compose project and launch token and logs a discovered owned container ID.
 It never executes, removes, reuses or retries an uncertain launch. Absence during
 reconciliation is inconclusive; the lease remains and blocks subsequent runs.
 Recovery requires quiescent launch clients and the ownership checks below.
-Cleanup of confirmed workloads retains its existing separate bounded checks.
+Cleanup of confirmed workloads uses a separate removal budget:
+`TELCO_DOCKER_REMOVAL_TIMEOUT_SECONDS` defaults to 120 seconds and accepts
+integers from 1–600, allowing slow rootless Docker VFS removal. Invalid values
+fail before launch. Metadata queries keep their 20-second default and cleanup
+does not consume or extend the workload execution deadline. Killing a confirmed
+running container has a separate 20-second limit.
+
+A removal client timeout starts at most ten seconds of read-only reconciliation
+with queries capped at two seconds. No second removal is issued. Cleanup checks
+the exact container ID, reserved name, Compose project, engine, launch token and
+matching lease. Both the exact ID and reserved name must be absent before the
+lease can be cleared; changed or uncertain ownership retains the lease. A cleanup
+failure is logged and attached as a note to an existing workload exception,
+which remains the task's primary failure.
 
 ### Cancellation and orphan recovery
 
@@ -433,7 +446,8 @@ before Docker creation. It starts an idle, labeled container, verifies its ID,
 and then runs the workload inside it. An independent container lifetime is
 set to the stage timeout plus 30 seconds. For confirmed launches, cancellation,
 workload timeout and normal exit run cleanup that verifies the Docker engine,
-label and container ID, terminates the container, and verifies its removal before
+Compose project, label, matching lease and container ID, terminates the container,
+and verifies its removal before
 clearing the ownership record. Unconfirmed launches retain their lease without
 automatic container removal.
 Cancellation does not undo a model that was already published.
@@ -452,7 +466,9 @@ limit. The failure is logged when the task process can report it.
    ```
 
 3. The recovery command takes the same lock and clears ownership only after
-   verifying the reserved container is absent or removing the verified owner.
+   verifying the reserved container is absent or removing the verified, stopped
+   owner without force. A running container is refused by recovery; wait for its
+   independent lifetime to expire and inspect it again.
    If the engine or label does not match, or the record is unreadable, leave it
    in place and investigate the Docker context and container ownership. A
    reserved-name container without a record also blocks admission and requires

@@ -1,0 +1,199 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_airflow_state.py",
+    "ml-delivery-290f9141"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:50:03.194433+00:00",
+  "finished_at_utc": "2026-11-28T18:50:49.414217+00:00",
+  "exit_code": 0,
+  "seconds": 46.22,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 5917978624
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 6067208192
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 6210539520
+    },
+    {
+      "seconds": 3.0,
+      "memory_current_bytes": 6522396672
+    },
+    {
+      "seconds": 4.0,
+      "memory_current_bytes": 6718418944
+    },
+    {
+      "seconds": 5.0,
+      "memory_current_bytes": 6898167808
+    },
+    {
+      "seconds": 6.0,
+      "memory_current_bytes": 6974210048
+    },
+    {
+      "seconds": 7.0,
+      "memory_current_bytes": 7157604352
+    },
+    {
+      "seconds": 8.0,
+      "memory_current_bytes": 7425327104
+    },
+    {
+      "seconds": 9.0,
+      "memory_current_bytes": 7524274176
+    },
+    {
+      "seconds": 10.01,
+      "memory_current_bytes": 7743524864
+    },
+    {
+      "seconds": 11.01,
+      "memory_current_bytes": 7950573568
+    },
+    {
+      "seconds": 12.01,
+      "memory_current_bytes": 8119566336
+    },
+    {
+      "seconds": 13.01,
+      "memory_current_bytes": 8324079616
+    },
+    {
+      "seconds": 14.01,
+      "memory_current_bytes": 8446480384
+    },
+    {
+      "seconds": 15.01,
+      "memory_current_bytes": 8589881344
+    },
+    {
+      "seconds": 16.01,
+      "memory_current_bytes": 8589828096
+    },
+    {
+      "seconds": 17.01,
+      "memory_current_bytes": 8589873152
+    },
+    {
+      "seconds": 18.01,
+      "memory_current_bytes": 8571166720
+    },
+    {
+      "seconds": 19.02,
+      "memory_current_bytes": 8589889536
+    },
+    {
+      "seconds": 20.02,
+      "memory_current_bytes": 8558313472
+    },
+    {
+      "seconds": 21.03,
+      "memory_current_bytes": 8589660160
+    },
+    {
+      "seconds": 22.05,
+      "memory_current_bytes": 8587993088
+    },
+    {
+      "seconds": 23.08,
+      "memory_current_bytes": 8562950144
+    },
+    {
+      "seconds": 24.14,
+      "memory_current_bytes": 6971121664
+    },
+    {
+      "seconds": 25.16,
+      "memory_current_bytes": 6905208832
+    },
+    {
+      "seconds": 26.18,
+      "memory_current_bytes": 6620602368
+    },
+    {
+      "seconds": 27.18,
+      "memory_current_bytes": 6680924160
+    },
+    {
+      "seconds": 28.18,
+      "memory_current_bytes": 7110234112
+    },
+    {
+      "seconds": 29.18,
+      "memory_current_bytes": 7350337536
+    },
+    {
+      "seconds": 30.18,
+      "memory_current_bytes": 7646638080
+    },
+    {
+      "seconds": 31.18,
+      "memory_current_bytes": 7902752768
+    },
+    {
+      "seconds": 32.18,
+      "memory_current_bytes": 8116285440
+    },
+    {
+      "seconds": 33.19,
+      "memory_current_bytes": 8264982528
+    },
+    {
+      "seconds": 34.19,
+      "memory_current_bytes": 8371761152
+    },
+    {
+      "seconds": 35.19,
+      "memory_current_bytes": 8589860864
+    },
+    {
+      "seconds": 36.19,
+      "memory_current_bytes": 8589836288
+    },
+    {
+      "seconds": 37.2,
+      "memory_current_bytes": 8589889536
+    },
+    {
+      "seconds": 38.2,
+      "memory_current_bytes": 8589910016
+    },
+    {
+      "seconds": 39.2,
+      "memory_current_bytes": 8589856768
+    },
+    {
+      "seconds": 40.2,
+      "memory_current_bytes": 8576360448
+    },
+    {
+      "seconds": 41.21,
+      "memory_current_bytes": 8588046336
+    },
+    {
+      "seconds": 42.21,
+      "memory_current_bytes": 8589918208
+    },
+    {
+      "seconds": 43.21,
+      "memory_current_bytes": 8566730752
+    },
+    {
+      "seconds": 44.21,
+      "memory_current_bytes": 6767226880
+    },
+    {
+      "seconds": 45.22,
+      "memory_current_bytes": 6678704128
+    }
+  ],
+  "output_file": "ml-terminal.txt"
+}

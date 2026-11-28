@@ -1,0 +1,24 @@
+{
+  "command": [
+    "docker",
+    "image",
+    "inspect",
+    "--format",
+    "{{.Id}} {{json .RepoTags}} {{.Config.WorkingDir}}",
+    "telco-delivery-batch:delivery-290f9141",
+    "telco-delivery-dbt:delivery-290f9141",
+    "telco-delivery-ml:delivery-290f9141"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:45:04.211634+00:00",
+  "finished_at_utc": "2026-11-28T18:45:05.218820+00:00",
+  "exit_code": 0,
+  "seconds": 1.01,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8379908096
+    }
+  ],
+  "output_file": "image-identities.txt"
+}

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "docker-compose.yml",
+    "-f",
+    "docker-compose.ml.yml",
+    "--profile",
+    "ml",
+    "config",
+    "--quiet"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:52:16.320977+00:00",
+  "finished_at_utc": "2026-11-28T18:52:17.328086+00:00",
+  "exit_code": 0,
+  "seconds": 1.01,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 6351990784
+    }
+  ],
+  "output_file": "compose-ml.txt"
+}

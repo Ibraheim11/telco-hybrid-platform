@@ -1,0 +1,1 @@
+{"started": "scheduler", "pid": 8366, "command": ["airflow", "scheduler"]}

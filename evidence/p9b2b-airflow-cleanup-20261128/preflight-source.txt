@@ -1,0 +1,36 @@
+import json
+import subprocess
+from pathlib import Path
+
+root = Path('/workspace/telco-hybrid-platform')
+
+def query(args):
+    p = subprocess.run(args, cwd=root, capture_output=True, text=True, timeout=20)
+    return {'command': args, 'exit_code': p.returncode, 'stdout': p.stdout, 'stderr': p.stderr}
+
+missing = [
+'evidence/p9b2b-airflow-p9b2b-c903bb67',
+'evidence/p9b2b-failure-p9b2b2-878f9344',
+'evidence/p9b2b-final-79437746',
+'evidence/p9b2b-urgent-02b49501',
+'runtime/airflow/telco-workload-owner.json',
+'runtime/airflow/airflow.db',
+]
+print(json.dumps({
+'queries': [query(a) for a in [
+['git', 'rev-parse', 'HEAD'],
+['git', 'branch', '--show-current'],
+['docker', 'info', '--format', '{{.ID}} {{.Driver}}'],
+['docker', 'image', 'ls', '--no-trunc', '--format', '{{.Repository}}:{{.Tag}} {{.ID}}'],
+['docker', 'ps', '-a', '--no-trunc', '--format', '{{.ID}} {{.Names}} {{.Status}}'],
+['docker', 'volume', 'ls', '--format', '{{.Name}}'],
+['docker', 'ps', '-a', '--filter', 'label=com.docker.compose.project=urgent-02b49501', '--format', '{{.ID}} {{.Names}}'],
+['docker', 'ps', '-a', '--filter', 'name=^/telco-phase5-workload$', '--format', '{{.ID}} {{.Names}}'],
+]],
+'expected_previous_paths': {s: (root / s).exists() for s in missing},
+'found_owner_leases': [str(p.relative_to(root)) for p in root.rglob('telco-workload-owner.json') if '.venv' not in str(p)],
+'active_processes': [line for line in subprocess.check_output(['ps', '-eo', 'pid,comm'], text=True).splitlines() if 'airflow' in line or line.split()[-1] == 'docker'],
+'paused_state': 'UNVERIFIABLE: previous Airflow metadata/environment not retained; no old scheduler or task launched',
+'recovery': 'NOT ATTEMPTED: no previous lease or owned container exists on the visible engine; do not infer ownership on another engine',
+'dag_execution': 'NOT STARTED: no reusable workload or metadata images; do not fabricate a run or rebuild completed images',
+}, indent=2))

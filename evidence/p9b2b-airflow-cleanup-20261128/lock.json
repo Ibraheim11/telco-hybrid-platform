@@ -1,0 +1,12 @@
+{
+  "command": [
+    "uv",
+    "lock",
+    "--check"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:34:25.435627+00:00",
+  "finished_at_utc": "2026-11-28T18:34:25.478104+00:00",
+  "exit_code": 0,
+  "output": "Resolved 102 packages in 9ms\n"
+}

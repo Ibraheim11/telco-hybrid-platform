@@ -1,0 +1,19 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:52:04.245227+00:00",
+  "finished_at_utc": "2026-11-28T18:52:05.256082+00:00",
+  "exit_code": 0,
+  "seconds": 1.01,
+  "samples": [
+    {
+      "seconds": 0.01,
+      "memory_current_bytes": 6440607744
+    }
+  ],
+  "output_file": "whitespace.txt"
+}

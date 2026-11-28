@@ -1,0 +1,19 @@
+{
+  "command": [
+    "uv",
+    "lock",
+    "--check"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:52:04.244062+00:00",
+  "finished_at_utc": "2026-11-28T18:52:05.245150+00:00",
+  "exit_code": 0,
+  "seconds": 1.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 6429347840
+    }
+  ],
+  "output_file": "lock.txt"
+}

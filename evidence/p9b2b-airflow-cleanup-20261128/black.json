@@ -1,0 +1,21 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--group",
+    "streaming",
+    "--group",
+    "ml",
+    "python",
+    "-m",
+    "black",
+    "--check",
+    "."
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:36:35.160429+00:00",
+  "finished_at_utc": "2026-11-28T18:36:36.721716+00:00",
+  "exit_code": 0,
+  "output": "All done! \u2728 \ud83c\udf70 \u2728\n55 files would be left unchanged.\n"
+}

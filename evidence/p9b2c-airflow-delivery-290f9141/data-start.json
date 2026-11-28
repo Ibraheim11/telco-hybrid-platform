@@ -1,0 +1,58 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "up",
+    "-d",
+    "--wait",
+    "postgres"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:45:05.259238+00:00",
+  "finished_at_utc": "2026-11-28T18:45:15.296168+00:00",
+  "exit_code": 0,
+  "seconds": 10.04,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8379846656
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 8490065920
+    },
+    {
+      "seconds": 2.01,
+      "memory_current_bytes": 8589877248
+    },
+    {
+      "seconds": 3.01,
+      "memory_current_bytes": 8589836288
+    },
+    {
+      "seconds": 4.01,
+      "memory_current_bytes": 8587751424
+    },
+    {
+      "seconds": 5.02,
+      "memory_current_bytes": 8559652864
+    },
+    {
+      "seconds": 6.02,
+      "memory_current_bytes": 8574504960
+    },
+    {
+      "seconds": 7.02,
+      "memory_current_bytes": 8574840832
+    },
+    {
+      "seconds": 8.03,
+      "memory_current_bytes": 8574812160
+    },
+    {
+      "seconds": 9.04,
+      "memory_current_bytes": 8574681088
+    }
+  ],
+  "output_file": "data-start.txt"
+}

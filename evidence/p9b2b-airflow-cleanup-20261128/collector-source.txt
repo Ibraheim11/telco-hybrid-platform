@@ -1,0 +1,17 @@
+import datetime
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path('/workspace/telco-hybrid-platform')
+EVIDENCE = ROOT / 'evidence/p9b2b-airflow-cleanup-20261128'
+label, *args = sys.argv[1:]
+env = dict(os.environ, UV_CACHE_DIR='/workspace/.cache/uv', UV_PYTHON_INSTALL_DIR='/workspace/.local/python', POSTGRES_PASSWORD='compose-validation-only', AIRFLOW_METADATA_PASSWORD='compose-validation-only')
+start = datetime.datetime.now(datetime.timezone.utc).isoformat()
+result = subprocess.run(args, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+record = {'command': args, 'cwd': str(ROOT), 'started_at_utc': start, 'finished_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'exit_code': result.returncode, 'output': result.stdout}
+(EVIDENCE / (label + '.json')).write_text(json.dumps(record, indent=2) + '\n')
+print(json.dumps(record, indent=2))
+sys.exit(result.returncode)

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "docker-compose.airflow.yml",
+    "config",
+    "--quiet"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:34:44.940592+00:00",
+  "finished_at_utc": "2026-11-28T18:34:45.027251+00:00",
+  "exit_code": 0,
+  "output": ""
+}

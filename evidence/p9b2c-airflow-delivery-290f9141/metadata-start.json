@@ -1,0 +1,52 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "docker-compose.airflow.yml",
+    "up",
+    "-d",
+    "--wait",
+    "airflow-metadata"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:45:19.491770+00:00",
+  "finished_at_utc": "2026-11-28T18:45:27.498226+00:00",
+  "exit_code": 0,
+  "seconds": 8.01,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8551591936
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 8589897728
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 8589930496
+    },
+    {
+      "seconds": 3.0,
+      "memory_current_bytes": 8504782848
+    },
+    {
+      "seconds": 4.0,
+      "memory_current_bytes": 8520032256
+    },
+    {
+      "seconds": 5.0,
+      "memory_current_bytes": 8520433664
+    },
+    {
+      "seconds": 6.0,
+      "memory_current_bytes": 8520507392
+    },
+    {
+      "seconds": 7.0,
+      "memory_current_bytes": 8520630272
+    }
+  ],
+  "output_file": "metadata-start.txt"
+}

@@ -1,0 +1,302 @@
+{"timestamp":"2026-11-28T18:50:02.464358Z","level":"info","event":"::group::Pre Execute","logger":"task","filename":"task_runner.py","lineno":1926}
+{"timestamp":"2026-11-28T18:50:02.485948Z","level":"info","event":"DAG bundles loaded: dags-folder","map_index":-1,"ti_id":"01a2237e-2465-7e50-a45e-c01fbd949d32","try_number":1,"task_id":"validate_gold_and_train","dag_id":"telco_ml_training_pipeline","run_id":"ml-delivery-290f9141","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":209}
+{"timestamp":"2026-11-28T18:50:02.488227Z","level":"info","event":"Filling up the DagBag from /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags/02_ml_training_pipeline.py","map_index":-1,"ti_id":"01a2237e-2465-7e50-a45e-c01fbd949d32","try_number":1,"task_id":"validate_gold_and_train","dag_id":"telco_ml_training_pipeline","run_id":"ml-delivery-290f9141","logger":"airflow.dag_processing.dagbag.BundleDagBag","filename":"dagbag.py","lineno":469}
+{"timestamp":"2026-11-28T18:50:02.533701Z","level":"info","event":"::endgroup::","map_index":-1,"ti_id":"01a2237e-2465-7e50-a45e-c01fbd949d32","try_number":1,"task_id":"validate_gold_and_train","dag_id":"telco_ml_training_pipeline","run_id":"ml-delivery-290f9141","logger":"task","filename":"task_runner.py","lineno":1727}
+{"timestamp":"2026-11-28T18:50:02.987324Z","level":"info","event":"Running ml: python -m ml.check_gold","logger":"root","map_index":-1,"ti_id":"01a2237e-2465-7e50-a45e-c01fbd949d32","try_number":1,"task_id":"validate_gold_and_train","dag_id":"telco_ml_training_pipeline","run_id":"ml-delivery-290f9141","filename":"runner.py","lineno":394}
+{"timestamp":"2026-11-28T18:50:25.193530Z","level":"info","event":"{","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.205673Z","level":"info","event":"  \"rows\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.205789Z","level":"info","event":"  \"features\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.205833Z","level":"info","event":"    \"region\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.205867Z","level":"info","event":"    \"plan_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.205900Z","level":"info","event":"    \"contract_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.205932Z","level":"info","event":"    \"age\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.205962Z","level":"info","event":"    \"tenure_months\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.205990Z","level":"info","event":"    \"monthly_fee\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206018Z","level":"info","event":"    \"autopay\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206045Z","level":"info","event":"    \"avg_daily_minutes\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206074Z","level":"info","event":"    \"avg_daily_data_gb\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206101Z","level":"info","event":"    \"support_calls_30d\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206128Z","level":"info","event":"    \"late_payments_30d\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206156Z","level":"info","event":"    \"days_since_last_activity\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206184Z","level":"info","event":"  ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206212Z","level":"info","event":"  \"snapshot_date\": \"2026-11-27\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206240Z","level":"info","event":"  \"class_counts\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206268Z","level":"info","event":"    \"0\": 60,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206296Z","level":"info","event":"    \"1\": 20","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206323Z","level":"info","event":"  },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206349Z","level":"info","event":"  \"missing_values\": 0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206383Z","level":"info","event":"  \"categories\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206409Z","level":"info","event":"    \"region\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206436Z","level":"info","event":"      \"Alex\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206462Z","level":"info","event":"      \"Cairo\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206488Z","level":"info","event":"      \"Delta\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206560Z","level":"info","event":"      \"UpperEgypt\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206591Z","level":"info","event":"    ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206619Z","level":"info","event":"    \"plan_type\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206646Z","level":"info","event":"      \"Basic\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206672Z","level":"info","event":"      \"Plus\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206698Z","level":"info","event":"      \"Premium\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206724Z","level":"info","event":"    ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206750Z","level":"info","event":"    \"contract_type\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206777Z","level":"info","event":"      \"Annual\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206804Z","level":"info","event":"      \"Monthly\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206831Z","level":"info","event":"    ]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206857Z","level":"info","event":"  },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206882Z","level":"info","event":"  \"recency_sentinel\": 30,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206908Z","level":"info","event":"  \"caveat\": \"Loaded Gold only; sentinel 30 is ambiguous with actual 30-day recency.\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:25.206940Z","level":"info","event":"}","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:28.753097Z","level":"info","event":"Running ml: python -m ml.train","logger":"root","map_index":-1,"ti_id":"01a2237e-2465-7e50-a45e-c01fbd949d32","try_number":1,"task_id":"validate_gold_and_train","dag_id":"telco_ml_training_pipeline","run_id":"ml-delivery-290f9141","filename":"runner.py","lineno":394}
+{"timestamp":"2026-11-28T18:50:46.289892Z","level":"info","event":"{","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.290853Z","level":"info","event":"  \"metadata\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.290941Z","level":"info","event":"    \"format_version\": 1,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.290986Z","level":"info","event":"    \"model_version\": \"churn-918ffc1ab6014583b6fa4ded67138f96\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291023Z","level":"info","event":"    \"trained_at_utc\": \"2026-11-28T18:50:46.254531+00:00\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291057Z","level":"info","event":"    \"seed\": 42,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291092Z","level":"info","event":"    \"features\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291124Z","level":"info","event":"      \"region\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291153Z","level":"info","event":"      \"plan_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291182Z","level":"info","event":"      \"contract_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291220Z","level":"info","event":"      \"age\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291332Z","level":"info","event":"      \"tenure_months\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291366Z","level":"info","event":"      \"monthly_fee\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291400Z","level":"info","event":"      \"autopay\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291428Z","level":"info","event":"      \"avg_daily_minutes\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291475Z","level":"info","event":"      \"avg_daily_data_gb\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291503Z","level":"info","event":"      \"support_calls_30d\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291564Z","level":"info","event":"      \"late_payments_30d\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291594Z","level":"info","event":"      \"days_since_last_activity\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291624Z","level":"info","event":"    ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291792Z","level":"info","event":"    \"prediction_threshold\": 0.5,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291837Z","level":"info","event":"    \"risk_boundaries\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291869Z","level":"info","event":"      \"Low\": \"p < 0.30\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291896Z","level":"info","event":"      \"Medium\": \"0.30 <= p < 0.70\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291924Z","level":"info","event":"      \"High\": \"p >= 0.70\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291951Z","level":"info","event":"    },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.291978Z","level":"info","event":"    \"versions\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292004Z","level":"info","event":"      \"scikit-learn\": \"1.7.2\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292031Z","level":"info","event":"      \"pandas\": \"2.3.3\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292057Z","level":"info","event":"      \"numpy\": \"2.4.6\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292084Z","level":"info","event":"      \"joblib\": \"1.5.2\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292111Z","level":"info","event":"      \"threadpoolctl\": \"3.6.0\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292137Z","level":"info","event":"      \"psycopg\": \"3.3.9\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292163Z","level":"info","event":"    },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292189Z","level":"info","event":"    \"gold\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292217Z","level":"info","event":"      \"rows\": 80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292243Z","level":"info","event":"      \"features\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292269Z","level":"info","event":"        \"region\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292296Z","level":"info","event":"        \"plan_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292322Z","level":"info","event":"        \"contract_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292348Z","level":"info","event":"        \"age\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292374Z","level":"info","event":"        \"tenure_months\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292406Z","level":"info","event":"        \"monthly_fee\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292433Z","level":"info","event":"        \"autopay\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292461Z","level":"info","event":"        \"avg_daily_minutes\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292487Z","level":"info","event":"        \"avg_daily_data_gb\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292547Z","level":"info","event":"        \"support_calls_30d\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292578Z","level":"info","event":"        \"late_payments_30d\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292606Z","level":"info","event":"        \"days_since_last_activity\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292632Z","level":"info","event":"      ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292658Z","level":"info","event":"      \"snapshot_date\": \"2026-11-27\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292684Z","level":"info","event":"      \"class_counts\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292709Z","level":"info","event":"        \"0\": 60,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292734Z","level":"info","event":"        \"1\": 20","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292759Z","level":"info","event":"      },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292784Z","level":"info","event":"      \"missing_values\": 0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292810Z","level":"info","event":"      \"categories\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292836Z","level":"info","event":"        \"region\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292861Z","level":"info","event":"          \"Alex\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292887Z","level":"info","event":"          \"Cairo\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292912Z","level":"info","event":"          \"Delta\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292937Z","level":"info","event":"          \"UpperEgypt\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292961Z","level":"info","event":"        ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.292987Z","level":"info","event":"        \"plan_type\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293013Z","level":"info","event":"          \"Basic\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293038Z","level":"info","event":"          \"Plus\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293062Z","level":"info","event":"          \"Premium\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293087Z","level":"info","event":"        ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293112Z","level":"info","event":"        \"contract_type\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293138Z","level":"info","event":"          \"Annual\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293163Z","level":"info","event":"          \"Monthly\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293188Z","level":"info","event":"        ]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293213Z","level":"info","event":"      },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293238Z","level":"info","event":"      \"recency_sentinel\": 30,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293264Z","level":"info","event":"      \"caveat\": \"Loaded Gold only; sentinel 30 is ambiguous with actual 30-day recency.\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293293Z","level":"info","event":"    },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293318Z","level":"info","event":"    \"gold_fingerprint\": \"5b45fdf284d25809a64d7f8b62212dedfc5bff568edea2e6671078d260371ea1\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293344Z","level":"info","event":"    \"selected_method\": \"filter\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293370Z","level":"info","event":"    \"selection\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293396Z","level":"info","event":"      \"selected_numeric_original_features\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293423Z","level":"info","event":"        \"age\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293448Z","level":"info","event":"        \"tenure_months\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293474Z","level":"info","event":"        \"autopay\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293501Z","level":"info","event":"        \"avg_daily_minutes\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293545Z","level":"info","event":"        \"avg_daily_data_gb\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293602Z","level":"info","event":"      ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293632Z","level":"info","event":"      \"selected_original_features\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293658Z","level":"info","event":"        \"region\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293683Z","level":"info","event":"        \"plan_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293711Z","level":"info","event":"        \"contract_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293737Z","level":"info","event":"        \"age\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293762Z","level":"info","event":"        \"tenure_months\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293787Z","level":"info","event":"        \"autopay\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293812Z","level":"info","event":"        \"avg_daily_minutes\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293837Z","level":"info","event":"        \"avg_daily_data_gb\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293862Z","level":"info","event":"      ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293892Z","level":"info","event":"      \"encoded_feature_columns\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293919Z","level":"info","event":"        \"numeric__age\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293944Z","level":"info","event":"        \"numeric__tenure_months\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.293977Z","level":"info","event":"        \"numeric__autopay\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294080Z","level":"info","event":"        \"numeric__avg_daily_minutes\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294108Z","level":"info","event":"        \"numeric__avg_daily_data_gb\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294134Z","level":"info","event":"        \"categorical__region_Alex\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294159Z","level":"info","event":"        \"categorical__region_Cairo\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294257Z","level":"info","event":"        \"categorical__region_Delta\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294288Z","level":"info","event":"        \"categorical__region_UpperEgypt\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294314Z","level":"info","event":"        \"categorical__plan_type_Basic\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294340Z","level":"info","event":"        \"categorical__plan_type_Plus\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294365Z","level":"info","event":"        \"categorical__plan_type_Premium\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294390Z","level":"info","event":"        \"categorical__contract_type_Annual\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294417Z","level":"info","event":"        \"categorical__contract_type_Monthly\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294443Z","level":"info","event":"      ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294470Z","level":"info","event":"      \"categorical_encoded_columns\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294495Z","level":"info","event":"        \"region_Alex\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294554Z","level":"info","event":"        \"region_Cairo\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294580Z","level":"info","event":"        \"region_Delta\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294726Z","level":"info","event":"        \"region_UpperEgypt\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294767Z","level":"info","event":"        \"plan_type_Basic\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294843Z","level":"info","event":"        \"plan_type_Plus\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294872Z","level":"info","event":"        \"plan_type_Premium\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294899Z","level":"info","event":"        \"contract_type_Annual\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294929Z","level":"info","event":"        \"contract_type_Monthly\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294957Z","level":"info","event":"      ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.294984Z","level":"info","event":"      \"categorical_original_features\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295014Z","level":"info","event":"        \"region\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295040Z","level":"info","event":"        \"plan_type\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295067Z","level":"info","event":"        \"contract_type\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295092Z","level":"info","event":"      ]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295118Z","level":"info","event":"    },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295143Z","level":"info","event":"    \"split\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295169Z","level":"info","event":"      \"strategy\": \"stratified shuffled 80/20 customer split; sorted input; seed fixed\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295197Z","level":"info","event":"      \"train_rows\": 64,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295293Z","level":"info","event":"      \"test_rows\": 16,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295324Z","level":"info","event":"      \"train_classes\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295351Z","level":"info","event":"        \"0\": 48,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295380Z","level":"info","event":"        \"1\": 16","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295406Z","level":"info","event":"      },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295432Z","level":"info","event":"      \"test_classes\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295458Z","level":"info","event":"        \"0\": 12,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295485Z","level":"info","event":"        \"1\": 4","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295539Z","level":"info","event":"      },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295569Z","level":"info","event":"      \"train_customer_ids\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295595Z","level":"info","event":"        68,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295621Z","level":"info","event":"        41,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295656Z","level":"info","event":"        26,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295760Z","level":"info","event":"        40,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295788Z","level":"info","event":"        44,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295815Z","level":"info","event":"        53,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295840Z","level":"info","event":"        73,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295866Z","level":"info","event":"        61,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295892Z","level":"info","event":"        55,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295918Z","level":"info","event":"        20,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295947Z","level":"info","event":"        37,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295972Z","level":"info","event":"        42,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.295998Z","level":"info","event":"        2,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296023Z","level":"info","event":"        22,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296048Z","level":"info","event":"        7,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296073Z","level":"info","event":"        67,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296098Z","level":"info","event":"        21,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296123Z","level":"info","event":"        6,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296147Z","level":"info","event":"        64,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296173Z","level":"info","event":"        52,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296199Z","level":"info","event":"        71,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296223Z","level":"info","event":"        72,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296249Z","level":"info","event":"        18,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296274Z","level":"info","event":"        8,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296303Z","level":"info","event":"        16,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296327Z","level":"info","event":"        49,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296352Z","level":"info","event":"        33,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296377Z","level":"info","event":"        11,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296402Z","level":"info","event":"        54,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296426Z","level":"info","event":"        62,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296451Z","level":"info","event":"        24,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296476Z","level":"info","event":"        15,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296500Z","level":"info","event":"        36,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296561Z","level":"info","event":"        50,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296586Z","level":"info","event":"        47,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296611Z","level":"info","event":"        17,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296636Z","level":"info","event":"        45,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296662Z","level":"info","event":"        29,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296687Z","level":"info","event":"        1,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296712Z","level":"info","event":"        80,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296737Z","level":"info","event":"        13,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296764Z","level":"info","event":"        59,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296790Z","level":"info","event":"        34,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296902Z","level":"info","event":"        4,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296940Z","level":"info","event":"        78,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296969Z","level":"info","event":"        12,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.296996Z","level":"info","event":"        63,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297022Z","level":"info","event":"        23,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297048Z","level":"info","event":"        58,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297088Z","level":"info","event":"        39,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297113Z","level":"info","event":"        46,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297139Z","level":"info","event":"        76,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297165Z","level":"info","event":"        65,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297203Z","level":"info","event":"        70,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297324Z","level":"info","event":"        31,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297355Z","level":"info","event":"        35,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297383Z","level":"info","event":"        5,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297409Z","level":"info","event":"        43,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297435Z","level":"info","event":"        77,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297478Z","level":"info","event":"        74,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297530Z","level":"info","event":"        3,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297564Z","level":"info","event":"        75,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297737Z","level":"info","event":"        9,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297769Z","level":"info","event":"        56","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297801Z","level":"info","event":"      ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297831Z","level":"info","event":"      \"test_customer_ids\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297858Z","level":"info","event":"        51,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297884Z","level":"info","event":"        57,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297909Z","level":"info","event":"        19,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297935Z","level":"info","event":"        25,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297960Z","level":"info","event":"        27,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.297984Z","level":"info","event":"        14,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298010Z","level":"info","event":"        60,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298036Z","level":"info","event":"        28,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298062Z","level":"info","event":"        69,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298088Z","level":"info","event":"        10,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298115Z","level":"info","event":"        38,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298141Z","level":"info","event":"        79,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298166Z","level":"info","event":"        66,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298191Z","level":"info","event":"        30,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298216Z","level":"info","event":"        32,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298241Z","level":"info","event":"        48","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298266Z","level":"info","event":"      ]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298291Z","level":"info","event":"    },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298317Z","level":"info","event":"    \"scope\": \"Loaded Gold subset only; not full-dataset/production or temporal generalization evidence\",","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298345Z","level":"info","event":"    \"model\": \"balanced L2 logistic regression; liblinear; C=1; max_iter=1000; single native thread\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298372Z","level":"info","event":"  },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298401Z","level":"info","event":"  \"heldout\": {","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298430Z","level":"info","event":"    \"accuracy\": 1.0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298456Z","level":"info","event":"    \"precision\": 1.0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298482Z","level":"info","event":"    \"recall\": 1.0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298543Z","level":"info","event":"    \"f1\": 1.0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298574Z","level":"info","event":"    \"roc_auc\": 1.0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298601Z","level":"info","event":"    \"pr_auc\": 1.0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298627Z","level":"info","event":"    \"average_precision\": 1.0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298653Z","level":"info","event":"    \"confusion_matrix\": [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298679Z","level":"info","event":"      [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298704Z","level":"info","event":"        12,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298729Z","level":"info","event":"        0","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298754Z","level":"info","event":"      ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298780Z","level":"info","event":"      [","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298805Z","level":"info","event":"        0,","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298831Z","level":"info","event":"        4","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298856Z","level":"info","event":"      ]","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298880Z","level":"info","event":"    ],","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298906Z","level":"info","event":"    \"metric_notes\": \"PR-AUC is trapezoidal precision-recall area; average precision is separate. ROC/PR areas null without both classes; undefined precision/recall/F1 use zero.\"","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.298941Z","level":"info","event":"  },","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.299057Z","level":"info","event":"  \"reload_verified\": true","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:46.299087Z","level":"info","event":"}","logger":"task.stdout"}
+{"timestamp":"2026-11-28T18:50:47.924561Z","level":"info","event":"Done. Returned value was: None","map_index":-1,"ti_id":"01a2237e-2465-7e50-a45e-c01fbd949d32","try_number":1,"task_id":"validate_gold_and_train","dag_id":"telco_ml_training_pipeline","run_id":"ml-delivery-290f9141","logger":"airflow.task.operators.telco_airflow.operator.TelcoPipelineOperator","filename":"python.py","lineno":233}
+{"timestamp":"2026-11-28T18:50:47.925812Z","level":"info","event":"::group::Post Execute","map_index":-1,"ti_id":"01a2237e-2465-7e50-a45e-c01fbd949d32","try_number":1,"task_id":"validate_gold_and_train","dag_id":"telco_ml_training_pipeline","run_id":"ml-delivery-290f9141","logger":"task","filename":"task_runner.py","lineno":1288}
+{"timestamp":"2026-11-28T18:50:47.950924Z","level":"info","event":"::endgroup::","map_index":-1,"ti_id":"01a2237e-2465-7e50-a45e-c01fbd949d32","try_number":1,"task_id":"validate_gold_and_train","dag_id":"telco_ml_training_pipeline","run_id":"ml-delivery-290f9141","logger":"task","filename":"task_runner.py","lineno":1896}

@@ -1,0 +1,20 @@
+{
+  "head": "cb5e521742bbe70797de438bf322b713067308b4",
+  "branch": "work",
+  "modified_source": [
+    {
+      "file": "README.md",
+      "sha256": "e88dcd30af683849db93ecfde12f14d9a30d543f27025846051a9a2ad769b3cf"
+    },
+    {
+      "file": "dags/telco_airflow/runner.py",
+      "sha256": "92854a8fadbef53ece8538b3ccce2edb4b7930e52c82de1ccc86a5e3603c0959"
+    },
+    {
+      "file": "tests/test_airflow_orchestration.py",
+      "sha256": "577b96e027f6985b7e72734d51b12cec9f5cb8fd7d5572e9feb67fe1c285ddf1"
+    }
+  ],
+  "index": "unchanged; no staging, commit, push, merge or branch change",
+  "pre_existing_evidence": "preserved unchanged"
+}

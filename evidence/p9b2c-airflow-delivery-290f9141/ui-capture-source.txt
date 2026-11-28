@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');
+const fs=require('fs');
+let browser;
+(async()=>{
+ const s=JSON.parse(fs.readFileSync('/tmp/telco-delivery-state.json','utf8'));
+ const passwords=JSON.parse(fs.readFileSync(s.work+'/runtime/airflow/simple_auth_manager_passwords.json.generated','utf8'));
+ browser=await chromium.launch({headless:true,executablePath:'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
+ const page=await browser.newPage({viewport:{width:1440,height:1100}});
+ await page.goto('http://127.0.0.1:38080',{waitUntil:'domcontentloaded',timeout:30000});
+ await page.locator('input[name=username]').fill('admin');
+ await page.locator('input[name=password]').fill(passwords.admin);
+ await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.waitForURL(url=>!url.pathname.startsWith('/auth'),{timeout:30000});
+ await page.locator('a[href="/dags"]').first().click();
+ await page.getByText('telco_batch_pipeline',{exact:true}).first().waitFor({timeout:30000});
+ await page.getByText('telco_ml_training_pipeline',{exact:true}).first().waitFor({timeout:30000});
+ await page.screenshot({path:s.evidence+'/airflow-dags.png',fullPage:true});
+ const list={url:page.url(),captured_at_utc:new Date().toISOString(),body:await page.locator('body').innerText(),links:await page.locator('a').evaluateAll(xs=>xs.map(x=>({text:x.innerText,href:x.getAttribute('href')})).filter(x=>x.text.includes('telco')))};
+ console.log(JSON.stringify(list,null,2));
+ fs.writeFileSync(s.evidence+'/ui-dags-provenance.json',JSON.stringify(list,null,2)+'\n');
+})().catch(e=>{console.error(e.message);process.exitCode=1}).finally(async()=>{if(browser)await browser.close()});

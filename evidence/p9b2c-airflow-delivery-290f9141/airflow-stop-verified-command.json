@@ -1,0 +1,99 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_control.py",
+    "stop"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:55:18.932957+00:00",
+  "finished_at_utc": "2026-11-28T18:55:40.000211+00:00",
+  "exit_code": 1,
+  "seconds": 21.07,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 5183451136
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 4933083136
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 4802224128
+    },
+    {
+      "seconds": 3.01,
+      "memory_current_bytes": 4566560768
+    },
+    {
+      "seconds": 4.02,
+      "memory_current_bytes": 4566417408
+    },
+    {
+      "seconds": 5.03,
+      "memory_current_bytes": 4566749184
+    },
+    {
+      "seconds": 6.03,
+      "memory_current_bytes": 4566749184
+    },
+    {
+      "seconds": 7.03,
+      "memory_current_bytes": 4566929408
+    },
+    {
+      "seconds": 8.04,
+      "memory_current_bytes": 4566929408
+    },
+    {
+      "seconds": 9.04,
+      "memory_current_bytes": 4567265280
+    },
+    {
+      "seconds": 10.05,
+      "memory_current_bytes": 4575395840
+    },
+    {
+      "seconds": 11.05,
+      "memory_current_bytes": 4566937600
+    },
+    {
+      "seconds": 12.05,
+      "memory_current_bytes": 4567404544
+    },
+    {
+      "seconds": 13.05,
+      "memory_current_bytes": 4567404544
+    },
+    {
+      "seconds": 14.05,
+      "memory_current_bytes": 4567445504
+    },
+    {
+      "seconds": 15.06,
+      "memory_current_bytes": 4567695360
+    },
+    {
+      "seconds": 16.06,
+      "memory_current_bytes": 4567416832
+    },
+    {
+      "seconds": 17.06,
+      "memory_current_bytes": 4567277568
+    },
+    {
+      "seconds": 18.06,
+      "memory_current_bytes": 4378943488
+    },
+    {
+      "seconds": 19.06,
+      "memory_current_bytes": 4378943488
+    },
+    {
+      "seconds": 20.06,
+      "memory_current_bytes": 4379205632
+    }
+  ],
+  "output_file": "airflow-stop-verified-command.txt"
+}

@@ -1,0 +1,22 @@
+2026-11-28T18:45:37.666860Z [info     ] setup plugin alembic.autogenerate.schemas [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:45:37.667046Z [info     ] setup plugin alembic.autogenerate.tables [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:45:37.667106Z [info     ] setup plugin alembic.autogenerate.types [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:45:37.667150Z [info     ] setup plugin alembic.autogenerate.constraints [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:45:37.667270Z [info     ] setup plugin alembic.autogenerate.defaults [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:45:37.667453Z [info     ] setup plugin alembic.autogenerate.comments [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:45:38.264624Z [info     ] Performing upgrade to the metadata database [airflow.cli.commands.db_command] loc=db_command.py:134 url=postgresql+psycopg2://airflow:***@127.0.0.1:35434/airflow
+2026-11-28T18:45:38.273854Z [info     ] Context impl PostgresqlImpl.   [alembic.runtime.migration] loc=migration.py:210
+2026-11-28T18:45:38.273989Z [info     ] Will assume transactional DDL. [alembic.runtime.migration] loc=migration.py:213
+2026-11-28T18:45:38.698052Z [info     ] Context impl PostgresqlImpl.   [alembic.runtime.migration] loc=migration.py:210
+2026-11-28T18:45:38.698179Z [info     ] Will assume transactional DDL. [alembic.runtime.migration] loc=migration.py:213
+2026-11-28T18:45:38.699541Z [info     ] Creating Airflow database tables from the ORM [airflow.utils.db] loc=db.py:739
+2026-11-28T18:45:38.699651Z [info     ] Creating global lock context   [airflow.utils.db] loc=db.py:720
+2026-11-28T18:45:38.712963Z [info     ] Pool status: Pool size: 2  Connections in pool: 0 Current Overflow: 0 Current Checked out connections: 2 [airflow.utils.db] loc=db.py:723
+2026-11-28T18:45:38.713150Z [info     ] Creating metadata              [airflow.utils.db] loc=db.py:725
+2026-11-28T18:45:38.968149Z [info     ] Getting alembic config         [airflow.utils.db] loc=db.py:728
+2026-11-28T18:45:38.968904Z [info     ] Stamping migration head        [airflow.utils.db] loc=db.py:731
+2026-11-28T18:45:38.971434Z [info     ] Context impl PostgresqlImpl.   [alembic.runtime.migration] loc=migration.py:210
+2026-11-28T18:45:38.971581Z [info     ] Will assume transactional DDL. [alembic.runtime.migration] loc=migration.py:213
+2026-11-28T18:45:39.063789Z [info     ] Running stamp_revision  -> 1d6611b6ab7c [alembic.runtime.migration] loc=migration.py:621
+2026-11-28T18:45:39.067746Z [info     ] Airflow database tables created [airflow.utils.db] loc=db.py:734
+2026-11-28T18:45:39.112226Z [info     ] Database migration done!       [airflow.cli.commands.db_command] loc=db_command.py:152

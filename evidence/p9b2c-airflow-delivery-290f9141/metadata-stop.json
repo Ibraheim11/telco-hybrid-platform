@@ -1,0 +1,22 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "-f",
+    "docker-compose.airflow.yml",
+    "stop",
+    "airflow-metadata"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:56:18.139673+00:00",
+  "finished_at_utc": "2026-11-28T18:56:19.141003+00:00",
+  "exit_code": 0,
+  "seconds": 1.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 4167712768
+    }
+  ],
+  "output_file": "metadata-stop.txt"
+}

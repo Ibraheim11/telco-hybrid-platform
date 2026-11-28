@@ -1,0 +1,2 @@
+ Container delivery-290f9141-airflow-metadata-1  Stopping
+ Container delivery-290f9141-airflow-metadata-1  Stopped

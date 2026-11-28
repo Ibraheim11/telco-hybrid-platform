@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_control.py",
+    "start",
+    "api"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:46:01.432717+00:00",
+  "finished_at_utc": "2026-11-28T18:46:02.433810+00:00",
+  "exit_code": 0,
+  "seconds": 1.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8326647808
+    }
+  ],
+  "output_file": "start-api.txt"
+}

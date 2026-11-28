@@ -1,0 +1,31 @@
+services:
+  ml:
+    profiles:
+    - ml
+    build:
+      context: .
+      dockerfile: Dockerfile.ml
+    init: true
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: '5432'
+      POSTGRES_DB: ${POSTGRES_DB:-telco}
+      POSTGRES_USER: ${POSTGRES_USER:-telco}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      PGOPTIONS: -c statement_timeout=60000 -c lock_timeout=5000 -c work_mem=4MB -c
+        jit=off
+    volumes:
+    - .:/workspace:ro
+    - ./artifacts:/workspace/artifacts
+    - ./runtime:/workspace/runtime
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 1.0
+    pids_limit: 128
+    restart: 'no'
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '2'
+    image: telco-delivery-ml:delivery-290f9141

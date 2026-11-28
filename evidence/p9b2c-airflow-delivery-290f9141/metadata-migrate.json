@@ -1,0 +1,31 @@
+{
+  "command": [
+    "airflow",
+    "db",
+    "migrate"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:45:36.109127+00:00",
+  "finished_at_utc": "2026-11-28T18:45:40.112160+00:00",
+  "exit_code": 0,
+  "seconds": 4.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8501366784
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 8589873152
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 8580861952
+    },
+    {
+      "seconds": 3.0,
+      "memory_current_bytes": 8589930496
+    }
+  ],
+  "output_file": "metadata-migrate.txt"
+}

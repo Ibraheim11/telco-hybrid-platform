@@ -1,0 +1,142 @@
+{
+  "command": [
+    "node",
+    "/tmp/telco_ui_debug.cjs"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:53:33.185359+00:00",
+  "finished_at_utc": "2026-11-28T18:54:05.224891+00:00",
+  "exit_code": 1,
+  "seconds": 32.04,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 6044651520
+    },
+    {
+      "seconds": 1.02,
+      "memory_current_bytes": 5941518336
+    },
+    {
+      "seconds": 2.02,
+      "memory_current_bytes": 5978566656
+    },
+    {
+      "seconds": 3.02,
+      "memory_current_bytes": 5978722304
+    },
+    {
+      "seconds": 4.02,
+      "memory_current_bytes": 5979017216
+    },
+    {
+      "seconds": 5.02,
+      "memory_current_bytes": 5979049984
+    },
+    {
+      "seconds": 6.02,
+      "memory_current_bytes": 5979856896
+    },
+    {
+      "seconds": 7.02,
+      "memory_current_bytes": 5977706496
+    },
+    {
+      "seconds": 8.02,
+      "memory_current_bytes": 5977591808
+    },
+    {
+      "seconds": 9.02,
+      "memory_current_bytes": 5977559040
+    },
+    {
+      "seconds": 10.02,
+      "memory_current_bytes": 5977657344
+    },
+    {
+      "seconds": 11.02,
+      "memory_current_bytes": 5975027712
+    },
+    {
+      "seconds": 12.03,
+      "memory_current_bytes": 5975183360
+    },
+    {
+      "seconds": 13.03,
+      "memory_current_bytes": 5975334912
+    },
+    {
+      "seconds": 14.03,
+      "memory_current_bytes": 5975552000
+    },
+    {
+      "seconds": 15.03,
+      "memory_current_bytes": 5975580672
+    },
+    {
+      "seconds": 16.03,
+      "memory_current_bytes": 5975605248
+    },
+    {
+      "seconds": 17.03,
+      "memory_current_bytes": 5975646208
+    },
+    {
+      "seconds": 18.03,
+      "memory_current_bytes": 5976424448
+    },
+    {
+      "seconds": 19.03,
+      "memory_current_bytes": 5975531520
+    },
+    {
+      "seconds": 20.03,
+      "memory_current_bytes": 5975687168
+    },
+    {
+      "seconds": 21.03,
+      "memory_current_bytes": 5975650304
+    },
+    {
+      "seconds": 22.03,
+      "memory_current_bytes": 5975429120
+    },
+    {
+      "seconds": 23.03,
+      "memory_current_bytes": 5975719936
+    },
+    {
+      "seconds": 24.03,
+      "memory_current_bytes": 5975502848
+    },
+    {
+      "seconds": 25.03,
+      "memory_current_bytes": 5975724032
+    },
+    {
+      "seconds": 26.03,
+      "memory_current_bytes": 5975588864
+    },
+    {
+      "seconds": 27.03,
+      "memory_current_bytes": 5975937024
+    },
+    {
+      "seconds": 28.04,
+      "memory_current_bytes": 5975949312
+    },
+    {
+      "seconds": 29.04,
+      "memory_current_bytes": 5976408064
+    },
+    {
+      "seconds": 30.04,
+      "memory_current_bytes": 5976383488
+    },
+    {
+      "seconds": 31.04,
+      "memory_current_bytes": 5976707072
+    }
+  ],
+  "output_file": "ui-dags-render-inspect.txt"
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "pre-inventory preservation and final runtime inspection",
+  "original_27_changed_file_hashes": "PASS",
+  "data_and_metadata_stopped_cleanly": true,
+  "container_query": {
+    "command": [
+      "docker",
+      "ps",
+      "-a",
+      "--format",
+      "{{.Names}} {{.Status}}"
+    ],
+    "exit_code": 0,
+    "output": "delivery-290f9141-airflow-metadata-1 Exited (0) 2 minutes ago\ndelivery-290f9141-postgres-1 Exited (0) 2 minutes ago\ntelco-hybrid-platform-postgres-1 Exited (255) 7 hours ago\n"
+  },
+  "volume_query": {
+    "command": [
+      "docker",
+      "volume",
+      "ls",
+      "--format",
+      "{{.Name}}"
+    ],
+    "exit_code": 0,
+    "output": "delivery-290f9141_airflow_metadata\ndelivery-290f9141_postgres_data\ntelco-hybrid-platform_postgres_data\n"
+  },
+  "memory_events": "low 0\nhigh 0\nmax 186104\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "owner_lease_exists": false,
+  "full_inventory_verification_command": "python /tmp/telco_integrity.py; source preserved in integrity-validator-source.txt"
+}

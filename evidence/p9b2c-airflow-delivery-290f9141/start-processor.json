@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_control.py",
+    "start",
+    "processor"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:46:02.480860+00:00",
+  "finished_at_utc": "2026-11-28T18:46:03.485927+00:00",
+  "exit_code": 0,
+  "seconds": 1.01,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8408891392
+    }
+  ],
+  "output_file": "start-processor.txt"
+}

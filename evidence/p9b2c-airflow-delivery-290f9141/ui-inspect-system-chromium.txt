@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:38080/auth/login?next=%2F",
+  "title": "Airflow",
+  "inputs": [
+    {
+      "type": "text",
+      "name": "username",
+      "placeholder": ""
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "placeholder": ""
+    }
+  ],
+  "body": "Sign into Airflow\n\nEnter your username and password below:\n\nUsername\nPassword\nSign in\nSimple auth manager enabled\nThe Simple auth manager is intended for development and testing. If you're using it in production, ensure that access is controlled through other means. Please read the documentation to learn more about simple auth manager."
+}

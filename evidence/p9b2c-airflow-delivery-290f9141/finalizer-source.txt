@@ -1,0 +1,265 @@
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+sys.path.insert(0,'/tmp')
+from telco_delivery import state,root,work,evidence,redact
+
+def digest(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+original=json.loads((evidence/'preserved-inputs.json').read_text())
+assert len(original)==27
+for row in original:
+    assert digest(root/row['file'])==row['sha256'],row['file']
+old=root/'evidence/p9b2-a262e179'
+for row in json.loads((old/'inventory.json').read_text()):
+    assert digest(old/row['file'])==row['sha256']
+prior=root/'evidence/p9b2b-airflow-cleanup-20261128'
+for row in json.loads((prior/'inventory.json').read_text())['entries']:
+    assert digest(prior/row['file'])==row['sha256']
+assert not subprocess.check_output(['git','diff','--cached','--name-only'],cwd=root)
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()=='cb5e521742bbe70797de438bf322b713067308b4'
+assert subprocess.check_output(['git','branch','--show-current'],cwd=root,text=True).strip()=='work'
+final_state=json.loads((evidence/'final-airflow-state.txt').read_text())
+assert len(final_state['runs'])==2 and all(r['state']=='success' for r in final_state['runs'])
+assert len(final_state['tasks'])==2 and all(t['state']=='success' and t['try_number']==1 for t in final_state['tasks'])
+assert all(d['is_paused'] for d in final_state['dags']) and not final_state['owner_lease_exists']
+model=json.loads((evidence/'fixture-model-manifest.json').read_text())
+for name,expected in model['files'].items():
+    assert digest(work/'artifacts/runs'/model['run']/name)==expected
+for source,name in [('telco_control.py','control-process-final-source.txt'),('telco_quiesced.py','shutdown-verification-source.txt'),('telco_ui_capture.cjs','ui-capture-source.txt')]:
+    (evidence/name).write_text((Path('/tmp')/source).read_text())
+summary={
+ 'scope':'genuine synthetic fixture; no original instructor data or original trusted model used',
+ 'execution_method':'Airflow 3.2.2 scheduler + LocalExecutor + execution API; manual triggers; no mocks, forced success, dags test, or task retries',
+ 'project':state['tag'],'fixture_checkout':str(work),'run_metadata':final_state,
+ 'sql_counts':{'raw.customers':80,'raw.daily_activity':160,'analytics.customer_churn_features':80},
+ 'dbt':{'build_nodes_succeeded':43,'tests_passed':40},
+ 'model_manifest':model,'reloaded_inference_rows':80,'selection_methods':['filter','wrapper','embedded'],
+ 'checks':{'full_locked_suite':{'passed':396,'skipped':15},'airflow_3_2_2_suite':{'passed':77,'skipped':0},'ruff':'PASS','black':'PASS','lock':'PASS','six_compose_configurations':'PASS','git_whitespace':'PASS'},
+ 'preserved_original_changed_files':len(original),
+ 'new_airflow_ui_screenshots':'NOT CAPTURED: genuine headless browser attempts failed/timed out; retained logs. Previous genuine Streamlit screenshots reused unchanged.',
+ 'pdf_verification':'Original PDF unavailable; no direct PDF compliance claim.',
+ 'git':{'head':'cb5e521742bbe70797de438bf322b713067308b4','branch':'work','delivery_default':'feature/phase7c-streamlit','staged':False,'committed':False,'pushed':False},
+}
+(evidence/'execution-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+(evidence/'README.md').write_text('''# Final Airflow delivery evidence — synthetic fixture
+
+Status: PASS for the requested synthetic execution and automated checks.
+Baseline HEAD: cb5e521742bbe70797de438bf322b713067308b4; branch: work.
+This package supersedes the missing-runtime status of the earlier cleanup report;
+all 27 earlier changed files and all committed integration evidence remain unchanged.
+
+## Actual Airflow execution
+
+Airflow 3.2.2 ran with Python 3.12.14, a real scheduler, LocalExecutor, DAG
+processor, execution API and fresh PostgreSQL metadata. These were explicit manual
+triggers, not dag.test, mocks, manually written success states or task clears.
+Automatic cron scheduling was disabled. Global concurrency was one. ML was
+triggered only after Batch SUCCESS and independent Batch assertions passed.
+
+| DAG | Run ID | Task | State | Attempt |
+| --- | --- | --- | --- | --- |
+| telco_batch_pipeline | batch-delivery-290f9141 | load_and_validate_gold | SUCCESS | 1 |
+| telco_ml_training_pipeline | ml-delivery-290f9141 | validate_gold_and_train | SUCCESS | 1 |
+
+Batch ran 2026-11-28 18:47:17–18:49:14 UTC; ML ran 18:50:02–18:50:48 UTC.
+Use final-airflow-state.txt for exact database timestamps and task states.
+Both DAGs were paused afterward. No ownership lease or reserved workload container
+remained. Both tasks completed cleanup successfully; no DAG retry was needed.
+
+## Historical and model results
+
+- 80 synthetic customers, 160 events/customer-day rows on two historical dates.
+- Source CSV/Bronze SHA-256 equality and all completed Silver Parquet hashes pass.
+- Parquet and PostgreSQL raw counts: customers 80, daily_activity 160.
+- Gold analytics.customer_churn_features: 80 rows; duplicate daily grains: zero.
+- dbt build: PASS=43; subsequent tests: PASS=40, WARN=0, ERROR=0, SKIP=0.
+- Filter, Wrapper and Embedded selection evaluated; Filter selected on train CV.
+- Published fixture model: churn-918ffc1ab6014583b6fa4ded67138f96.
+- Model/metrics/selection hashes and immutable completion manifest verified.
+- Saved model reloaded successfully; inference passed on all 80 Gold records.
+
+Holdout accuracy/F1/ROC-AUC/average precision are 1.0 on this intentionally simple
+synthetic fixture (64 training, 16 holdout rows). These numbers do not establish
+original-data, production or temporal generalization performance.
+
+The saved model binary is retained privately under the fixture checkout's
+artifacts/runs/run-52c150e4d403491b8ece3fb700e86d80/ directory. Its SHA-256 is
+54252acb4f5121e719dd90364edae314f87d471838e30651937fd4147a250024.
+The evidence contains its genuine manifest, metrics, selection and reload output;
+binaries are excluded from Git as required by the repository evidence policy.
+The original trusted-model directory was not used or overwritten.
+
+## Isolated runtime and trusted builds
+
+Project: delivery-290f9141. Data port: 35433; metadata: 35434; local API: 38080.
+Fresh volumes delivery-290f9141_postgres_data and
+ delivery-290f9141_airflow_metadata are preserved. The runtime checkout is:
+/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout.
+Its source DAGs and launcher match the local approved fix byte for byte.
+Runtime-only Compose changes select the rebuilt images and omit the inaccessible
+rootless init.sql bind; the unchanged SQL was applied through psql stdin.
+Recorded runtime Compose files and fixture setup source describe those changes.
+
+No workload images/build cache were available. Batch, dbt and ML were rebuilt
+sequentially from temporary copies of the approved Dockerfiles, retaining the
+original context, ignore rules, pinned dependencies and uv.lock. Environment
+adjustments mounted the existing system CA bundle as an ephemeral BuildKit
+secret, used verified HTTPS Debian/Python sources and resolved the configured
+proxy hostname to the host-observed proxy address. The session CA was not baked
+into layers; TLS verification was never disabled and no untrusted CA imported.
+Image IDs and tags are in image-identities.txt. Approved source Dockerfiles
+remain unchanged.
+
+Build cache caused total cgroup usage to approach the 8 GiB limit. Reclaimable
+file cache was accounted separately before workload admission; this was an
+estimate, not a guarantee. Recorded memory.max pressure events increased, but
+OOM and OOM-kill counters remained zero. Container memory/CPU caps stayed at
+1536 MiB/1 CPU for Spark, 512 MiB/0.5 CPU for dbt and 768 MiB/1 CPU for ML.
+No build overlapped a DAG workload. No generous-memory-headroom claim is made.
+
+Both DAGs were paused, Airflow processes stopped, and fresh database containers
+stopped with exit 0. All volumes, fixture outputs, checkpoints and images remain.
+The unrelated original PostgreSQL container/volume was left untouched.
+No global cleanup, prune, forced removal or volume deletion occurred.
+Private credentials and generated local-login passwords remain outside evidence.
+
+## Checks, attempts and limitations
+
+Final clean-environment locked suite: 396 passed, 15 skipped. Isolated Airflow
+suite: 77 passed. Ruff, Black, lock consistency, all six source Compose configs
+and Git whitespace checks passed. Skipped integration/private-data admission
+checks are explicitly recorded; these counts are not additive across suites.
+
+Genuine failed setup/verification attempts are retained:
+1. Initial build could not resolve the configured proxy; corrected with the
+   host-observed proxy mapping. apt then needed read access to the temporary
+   public CA mount; mode 0444 corrected that without changing trust.
+2. A conservative resource gate counted only inactive cache and refused admission.
+   A read-only calculation then included clean, unmapped reclaimable file cache.
+   The already queued run remained paused, with no scheduler, until this passed.
+3. Test invocations inherited runtime timeout overrides (180/240 seconds), so
+   five default-budget assertions failed. Removing runtime environment settings
+   restored the unchanged suites to 396/77 passes; no source fix was needed.
+4. Headless UI capture attempts failed due missing bundled Chromium and later
+   rendering/timeouts with system Chromium. No screenshot was invented.
+   Existing genuine Streamlit screenshots remain in the prior integration package.
+5. Process-environment inspection was denied during shutdown; recorded PIDs,
+   exact command lines and process groups were verified instead. API shutdown
+   exceeded the helper's 20-second observation limit; later read-only observation
+   confirmed all three groups inactive without a second signal or force.
+
+No DAG execution failed. The original Assignment 05 V2 PDF is unavailable, so
+this report checks the supplied requirements and repository docs rather than
+claiming direct PDF verification. No original instructor data/model was validated.
+There are no known remaining execution blockers in the requested synthetic scope;
+new Airflow UI screenshots remain unavailable. Final Git publication still needs
+explicit approval for the exact file set.
+
+## Reused assignment proof and submission
+
+The unchanged ../p9b2-a262e179/ package supplies genuine Kafka telco.activity.raw
+→ real Spark Structured Streaming → raw.live_events, hybrid worker →
+serving.predictions, FastAPI, Streamlit and duplicate/checkpoint replay proof.
+Its PROVENANCE.md limitations apply. All 29 original inventory entries were
+verified; no completed Kafka/API/UI workflow was rerun for this task.
+
+The historical chain now has genuine real-Airflow proof for CSV → Bronze →
+PySpark Silver → PostgreSQL raw → dbt Gold → Filter/Wrapper/Embedded → saved model.
+Two DAGs, producer/topic setup, Dockerfiles/Compose, uv.lock, tests, CI and README
+are present. Original-data performance and direct PDF compliance remain unclaimed.
+
+Delivery URL:
+https://github.com/Ibraheim11/telco-hybrid-platform/tree/feature/phase7c-streamlit
+GitHub still reports this as the default branch. The new local changes are not
+published yet. PRESERVATION.md gives one exact combined staging allowlist and the
+minimum proposed commit. Nothing is staged, committed, pushed or merged.
+
+## Evidence provenance and integrity
+
+Command JSON files record actual arguments, working directory, UTC start/end,
+exit status, duration, output filename and sampled total cgroup memory. Companion
+text files contain actual merged output. Sources with -source.txt preserve capture
+procedures; draft and corrected procedures are distinguished by their filenames
+and retained failures. Runtime settings and synthetic fixture CSVs are included.
+Password values, JWT material and local login secrets are redacted from logs.
+
+inventory.json covers every other file in this directory and excludes only itself
+for a non-recursive digest. The final preservation check verifies directory
+coverage, all hashes, old manifests, the original 27 changed-file hashes, empty
+Git index and exact allowlist coverage. No generated success state or timestamp
+was substituted for observed evidence.
+''')
+# Prevent accidental credential preservation; print only counts/locations.
+passwords=[state[k] for k in ['postgres_password','metadata_password','jwt_secret']]
+local_passwords=work/'runtime/airflow/simple_auth_manager_passwords.json.generated'
+if local_passwords.exists(): passwords.extend(json.loads(local_passwords.read_text()).values())
+secret_findings=[]
+for p in evidence.iterdir():
+    if not p.is_file():continue
+    text=p.read_text()
+    for value in passwords:
+        if value and value in text: secret_findings.append(p.name)
+assert not secret_findings,secret_findings
+
+reserved={'PRESERVATION.md','inventory.json','integrity-validation.json','integrity-validator-source.txt','finalizer-source.txt'}
+paths=sorted({row['file'] for row in original}|{str(p.relative_to(root)) for p in evidence.iterdir() if p.is_file()}|{str((evidence/name).relative_to(root)) for name in reserved})
+new_count=len([p for p in paths if p.startswith(str(evidence.relative_to(root))+'/')])
+report=f'''# Final combined preservation report
+
+Ready for approval: YES, for the requested synthetic delivery.
+HEAD: cb5e521742bbe70797de438bf322b713067308b4; local branch: work.
+Delivery/default branch: feature/phase7c-streamlit. Nothing staged or published.
+
+Both real scheduler/LocalExecutor DAG runs and tasks succeeded on attempt 1:
+- telco_batch_pipeline / batch-delivery-290f9141
+- telco_ml_training_pipeline / ml-delivery-290f9141
+
+SQL, Bronze/Silver hashes, dbt 43/40, three selection methods, model manifest
+hashes and reload/inference passed. Locked suite 396 passed / 15 skipped;
+isolated Airflow suite 77 passed. All required quality/config checks passed.
+New Airflow screenshots could not be captured; previous genuine UI screenshots
+are reused. Original PDF/data/model verification is not claimed.
+
+The existing 27 changes were preserved byte for byte. New evidence contains
+{new_count} files. Combined exact allowlist: {len(paths)} files (3 tracked edits,
+24 earlier untracked evidence files, {new_count} new untracked evidence files).
+All existing committed evidence and runtime volumes remain intact.
+
+## Exact staging allowlist
+
+Approve precisely these paths. No glob expansion or ignored runtime/model files.
+
+```
+'''+ '\n'.join(paths)+'''
+```
+
+## Minimum proposed commit
+
+One commit containing exactly the allowlist above:
+`fix(airflow): handle slow cleanup and verify both fixture DAGs`
+
+The commit should explain the bounded removal/reconciliation and exception fix,
+77 orchestration checks, real successful Batch/ML run IDs, verified synthetic
+SQL/model outputs, retained failure records and screenshot/PDF limitations.
+
+After explicit approval, preserve this set in the delivery workflow and push only
+the approved commit to feature/phase7c-streamlit. No merge is required by this
+report. Do not infer permission to overwrite a newer remote branch head.
+
+## Preserved runtime (excluded from Git)
+
+Fixture checkout, Bronze/Silver, model binaries and runtime logs:
+/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout
+
+Docker volumes: delivery-290f9141_postgres_data and
+ delivery-290f9141_airflow_metadata; both database containers stopped with exit 0.
+Private runtime credentials: /tmp/telco-delivery-state.json (mode 0600; excluded).
+No old container, volume, checkpoint or trusted-model artifact was deleted.
+'''
+(evidence/'PRESERVATION.md').write_text(report)
+(evidence/'finalizer-source.txt').write_text(Path(__file__).read_text())
+print(json.dumps({'new_evidence_files_planned':new_count,'combined_allowlist_files':len(paths),'original_changes_preserved':27,'known_secret_values_found':0},indent=2))

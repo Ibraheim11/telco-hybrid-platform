@@ -1,0 +1,1 @@
+{"started": "processor", "pid": 7529, "command": ["airflow", "dag-processor"]}

@@ -1,0 +1,28 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--group",
+    "streaming",
+    "--group",
+    "ml",
+    "python",
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:52:04.141203+00:00",
+  "finished_at_utc": "2026-11-28T18:52:05.150688+00:00",
+  "exit_code": 0,
+  "seconds": 1.01,
+  "samples": [
+    {
+      "seconds": 0.01,
+      "memory_current_bytes": 6406918144
+    }
+  ],
+  "output_file": "ruff.txt"
+}

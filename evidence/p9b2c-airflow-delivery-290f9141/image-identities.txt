@@ -1,0 +1,3 @@
+sha256:1b9caceb7bf085b56406b8f27c3beb2f7120536e08354f236dd53f1619744d42 ["telco-delivery-batch:delivery-290f9141"] /workspace
+sha256:c86f6f5f7db366b6282a3544cbfaa6f17cae31d230b15d7199b4a5be27b1dec8 ["telco-delivery-dbt:delivery-290f9141"] /workspace/dbt/telco
+sha256:583c6c88646dcb7698e2a5418a0fd526c9f9d6755d44404c1304928cbff50b68 ["telco-delivery-ml:delivery-290f9141"] /workspace

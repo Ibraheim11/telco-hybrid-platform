@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_control.py",
+    "stop"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:54:44.354294+00:00",
+  "finished_at_utc": "2026-11-28T18:54:45.356458+00:00",
+  "exit_code": 1,
+  "seconds": 1.0,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 5404602368
+    }
+  ],
+  "output_file": "airflow-stop.txt"
+}

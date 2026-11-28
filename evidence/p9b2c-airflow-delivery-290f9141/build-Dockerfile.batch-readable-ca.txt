@@ -1,0 +1,16 @@
+FROM python:3.11.18-slim-bookworm AS batch-base
+RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 sed -i 's|http://|https://|g' /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca update \
+    && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca install -y --no-install-recommends openjdk-17-jre-headless \
+    && rm -rf /var/lib/apt/lists/*
+RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir uv==0.13.7
+FROM batch-base
+WORKDIR /opt/deps
+COPY pyproject.toml uv.lock ./
+RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 SSL_CERT_FILE=/run/secrets/proxy_ca uv sync --locked --group batch --link-mode copy
+ENV PATH="/opt/deps/.venv/bin:${PATH}" \
+    PYSPARK_PYTHON=/opt/deps/.venv/bin/python \
+    SPARK_LOCAL_IP=127.0.0.1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+WORKDIR /workspace
+CMD ["python", "-m", "spark.batch_etl"]

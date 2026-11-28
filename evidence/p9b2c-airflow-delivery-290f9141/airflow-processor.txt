@@ -1,0 +1,855 @@
+2026-11-28T18:46:04.258459Z [info     ] setup plugin alembic.autogenerate.schemas [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:04.258734Z [info     ] setup plugin alembic.autogenerate.tables [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:04.258798Z [info     ] setup plugin alembic.autogenerate.types [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:04.258845Z [info     ] setup plugin alembic.autogenerate.constraints [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:04.258883Z [info     ] setup plugin alembic.autogenerate.defaults [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:04.258919Z [info     ] setup plugin alembic.autogenerate.comments [alembic.runtime.plugins] loc=plugins.py:37
+2026-11-28T18:46:04.741643Z [info     ] Starting the Dag Processor Job [airflow.jobs.dag_processor_job_runner.DagProcessorJobRunner] loc=dag_processor_job_runner.py:59
+2026-11-28T18:46:04.741889Z [info     ] Processing files using up to 1 processes at a time  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:315
+2026-11-28T18:46:04.741933Z [info     ] Process each file at most once every 10 seconds [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:316
+2026-11-28T18:46:04.742920Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:209
+2026-11-28T18:46:04.744645Z [info     ] Added new DAG bundle dags-folder to the database [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:266
+2026-11-28T18:46:04.746819Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:209
+2026-11-28T18:46:04.747044Z [info     ] Checking for new files in bundle dags-folder every 10 seconds [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:325
+2026-11-28T18:46:04.751181Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:46:04.752977Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:46:04.754711Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:46:04.759563Z [info     ] Adding 3 new files to the front of the queue [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:1086
+2026-11-28T18:46:05.053537Z [warning  ] This process (pid=7529) is multi-threaded, use of fork() may lead to deadlocks in the child. [py.warnings] category=DeprecationWarning filename=/workspace/telco-hybrid-platform/.venv-airflow/lib/python3.12/site-packages/airflow/sdk/execution_time/supervisor.py lineno=576
+2026-11-28T18:46:05.071373Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                     PID  Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------
+dags-folder  02_ml_training_pipeline.py                                    0           0
+dags-folder  01_batch_pipeline.py                                          0           0
+dags-folder  telco_airflow/__init__.py    7555  0.02s                      0           0
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:46:05.163956Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:05.173020Z [info     ] Creating ORM DAG for telco_batch_pipeline [airflow.dag_processing.collection] loc=collection.py:102
+2026-11-28T18:46:05.175387Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:46:05.179062Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:46:05.183719Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:46:05.183848Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:05.263334Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:05.265644Z [info     ] Creating ORM DAG for telco_ml_training_pipeline [airflow.dag_processing.collection] loc=collection.py:102
+2026-11-28T18:46:05.266263Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:46:05.266334Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:10.304954Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:46:15.364455Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:46:15.366620Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:46:15.369776Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:46:15.460614Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:15.465037Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:46:15.465155Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:15.533263Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:15.536950Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:46:15.538910Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:46:15.544162Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:46:15.544335Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:20.577275Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:46:25.633309Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:46:25.635469Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:46:25.638667Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:46:25.727579Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:25.731768Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:46:25.731888Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:25.819022Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:25.822960Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:46:25.824596Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:46:25.828320Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:46:25.828485Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:30.884926Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:46:35.926052Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.06s            2026-11-28T18:46:25
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.05s            2026-11-28T18:46:25
+dags-folder  telco_airflow/__init__.py                                     0           0  0.02s            2026-11-28T18:46:25
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:46:35.938328Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:46:35.940121Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:46:35.942267Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:46:36.033870Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:36.037710Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:46:36.037824Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:36.098079Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:36.101905Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:46:36.103283Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:46:36.106632Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:46:36.106750Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:41.145427Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:46:46.179178Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:46:46.180767Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:46:46.183022Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:46:46.257283Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:46.260705Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:46:46.260806Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:46.319789Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:46.323597Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:46:46.325131Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:46:46.328389Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:46:46.328580Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:51.365044Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:46:56.448670Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:46:56.450532Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:46:56.453283Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:46:56.552149Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:56.555148Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:46:56.555262Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:46:56.617200Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:46:56.620187Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:46:56.621544Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:46:56.624811Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:46:56.624938Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:01.734123Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:47:06.796336Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.05s            2026-11-28T18:46:56
+dags-folder  01_batch_pipeline.py                                          1           0  0.04s            2026-11-28T18:46:56
+dags-folder  telco_airflow/__init__.py                                     0           0  0.03s            2026-11-28T18:46:56
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:47:06.802612Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:47:06.804083Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:47:06.806369Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:47:06.888306Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:06.894659Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:47:06.895245Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:07.050612Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:07.053873Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:47:07.055204Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:47:07.059376Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:47:07.059543Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:12.111410Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:47:17.171175Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:47:17.172464Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:47:17.174502Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:47:17.275891Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:17.281229Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:47:17.281379Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:17.396104Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:17.399965Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:47:17.405965Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:47:17.410340Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:47:17.410489Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:22.510702Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:47:27.646048Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:47:27.648422Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:47:27.651388Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:47:27.830283Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:27.835978Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:47:27.836317Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:28.024062Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:28.028060Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:47:28.029856Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:47:28.033366Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:47:28.033499Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:33.100182Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:47:37.165856Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.12s            2026-11-28T18:47:28
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.09s            2026-11-28T18:47:27
+dags-folder  telco_airflow/__init__.py                                     0           0  0.07s            2026-11-28T18:47:27
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:47:38.260119Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:47:38.265320Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:47:38.269319Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:47:38.402581Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:38.405705Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:47:38.405834Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:38.563995Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:38.567043Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:47:38.568381Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:47:38.571661Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:47:38.571791Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:43.966766Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:47:49.037232Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:47:49.039487Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:47:49.041367Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:47:49.175473Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:49.179275Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:47:49.179466Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:49.272676Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:49.276869Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:47:49.278550Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:47:49.283309Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:47:49.283481Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:47:54.333286Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:47:59.594227Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:47:59.595657Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:47:59.597205Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:47:59.824368Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:47:59.832100Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:47:59.832245Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:00.027613Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:00.036980Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:48:00.038809Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:48:00.042188Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:48:00.042427Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:05.108586Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:48:07.171335Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.19s            2026-11-28T18:47:59
+dags-folder  01_batch_pipeline.py                                          1           0  0.08s            2026-11-28T18:48:00
+dags-folder  telco_airflow/__init__.py                                     0           0  0.02s            2026-11-28T18:47:59
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:48:10.218679Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:48:10.223563Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:48:10.225170Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:48:10.415496Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:10.420206Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:48:10.420335Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:10.533731Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:10.539963Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:48:10.541650Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:48:10.546840Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:48:10.546993Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:15.621284Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:48:20.816367Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:48:20.818787Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:48:20.820190Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:48:20.935335Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:20.939431Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:48:20.939584Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:21.068350Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:21.072350Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:48:21.076595Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:48:21.081049Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:48:21.081178Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:26.137218Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:48:31.180293Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:48:31.184532Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:48:31.186117Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:48:31.363294Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:31.366249Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:48:31.366354Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:31.476427Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:31.481190Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:48:31.482644Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:48:31.486191Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:48:31.486321Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:36.524490Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:48:37.527080Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.09s            2026-11-28T18:48:31
+dags-folder  01_batch_pipeline.py                                          1           0  0.07s            2026-11-28T18:48:31
+dags-folder  telco_airflow/__init__.py                                     0           0  0.04s            2026-11-28T18:48:31
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:48:41.601767Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:48:41.603365Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:48:41.604784Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:48:41.726049Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:41.729417Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:48:41.729642Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:41.809195Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:41.812454Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:48:41.813812Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:48:41.817374Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:48:41.817502Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:46.866013Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:48:51.912605Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:48:51.913966Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:48:51.915474Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:48:52.085403Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:52.088275Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:48:52.088364Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:52.172201Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:48:52.176374Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:48:52.177814Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:48:52.181020Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:48:52.181139Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:48:57.225369Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:49:02.267692Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:49:02.270746Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:49:02.272460Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:49:02.382488Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:02.386437Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:49:02.386629Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:02.470602Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:02.475153Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:49:02.477388Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:49:02.481300Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:49:02.481474Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:07.538407Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.06s            2026-11-28T18:49:02
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.06s            2026-11-28T18:49:02
+dags-folder  telco_airflow/__init__.py                                     0           0  0.03s            2026-11-28T18:49:02
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:49:07.543445Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:49:12.603203Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:49:12.606775Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:49:12.608994Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:49:12.727403Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:12.731444Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:49:12.731556Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:12.806569Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:12.810744Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:49:12.812079Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:49:12.815092Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:49:12.815207Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:17.900923Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:49:23.019430Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:49:23.022629Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:49:23.027341Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:49:23.131630Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:23.135715Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:49:23.135914Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:23.197616Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:23.201693Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:49:23.203121Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:49:23.206860Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:49:23.206991Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:28.296482Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:49:33.565095Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:49:33.567242Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:49:33.571894Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:49:33.688899Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:33.692553Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:49:33.692660Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:33.757054Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:33.760281Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:49:33.762187Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:49:33.765895Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:49:33.766073Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:37.860656Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.05s            2026-11-28T18:49:33
+dags-folder  01_batch_pipeline.py                                          1           0  0.05s            2026-11-28T18:49:33
+dags-folder  telco_airflow/__init__.py                                     0           0  0.04s            2026-11-28T18:49:33
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:49:38.875954Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:49:44.021123Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:49:44.022735Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:49:44.024231Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:49:44.105671Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:44.108765Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:49:44.108873Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:44.171674Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:44.175027Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:49:44.176394Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:49:44.179697Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:49:44.179831Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:49.250767Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:49:54.303599Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:49:54.305102Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:49:54.306789Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:49:54.391764Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:54.394973Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:49:54.395089Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:54.465627Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:49:54.468993Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:49:54.470134Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:49:54.473142Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:49:54.473256Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:49:59.527840Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:50:04.572693Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:50:04.574240Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:50:04.575673Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:50:04.688602Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:04.692058Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:50:04.692195Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:04.779481Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:04.783087Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:50:04.784415Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:50:04.787724Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:50:04.787852Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:08.839142Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.06s            2026-11-28T18:50:04
+dags-folder  01_batch_pipeline.py                                          1           0  0.05s            2026-11-28T18:50:04
+dags-folder  telco_airflow/__init__.py                                     0           0  0.03s            2026-11-28T18:50:04
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:50:09.853308Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:50:14.890664Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:50:14.891783Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:50:14.893309Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:50:14.996480Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:14.999418Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:50:14.999547Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:15.054227Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:15.057653Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:50:15.058825Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:50:15.061846Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:50:15.061973Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:20.120704Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:50:25.276080Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:50:25.282250Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:50:25.285553Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:50:25.719439Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:25.733250Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:50:25.733395Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:26.160966Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:26.170837Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:50:26.208425Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:50:26.364897Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:50:26.365853Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:30.645846Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:50:35.684941Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:50:35.686922Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:50:35.689320Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:50:35.815046Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:35.817691Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:50:35.817797Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:36.883610Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:36.886701Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:50:36.888004Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:50:36.891305Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:50:36.891438Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:38.905400Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.06s            2026-11-28T18:50:35
+dags-folder  01_batch_pipeline.py                                          1           0  0.06s            2026-11-28T18:50:36
+dags-folder  telco_airflow/__init__.py                                     0           0  0.04s            2026-11-28T18:50:35
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:50:40.931868Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:50:45.969703Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:50:45.971290Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:50:45.972763Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:50:46.056528Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:46.076951Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:50:46.077090Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:47.113826Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:47.118158Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:50:47.120188Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:50:47.126049Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:50:47.126276Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:51.214139Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:50:56.420362Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:50:56.425078Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:50:56.430593Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:50:56.581682Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:56.587356Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:50:56.587480Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:50:57.670434Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:50:57.707024Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:50:57.709325Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:50:57.714911Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:50:57.715065Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:01.719371Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:51:06.801166Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:51:06.804418Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:51:06.807014Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:51:06.926859Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:06.930349Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:51:06.930436Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:08.007634Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:08.014655Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:51:08.016114Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:51:08.019396Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:51:08.019565Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:09.034719Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.07s            2026-11-28T18:51:08
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.06s            2026-11-28T18:51:06
+dags-folder  telco_airflow/__init__.py                                     0           0  0.04s            2026-11-28T18:51:06
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:51:12.187785Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:51:17.456886Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:51:17.460689Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:51:17.463615Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:51:17.747799Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:17.751945Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:51:17.752078Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:18.862079Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:18.866580Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:51:18.868351Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:51:18.872059Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:51:18.872213Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:22.971356Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:51:28.056437Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:51:28.058145Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:51:28.060414Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:51:28.154785Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:28.158165Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:51:28.158269Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:29.262774Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:29.268014Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:51:29.269859Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:51:29.274650Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:51:29.274794Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:33.329999Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:51:38.449497Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:51:38.451503Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:51:38.453106Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:51:38.528874Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:38.532249Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:51:38.532362Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:39.578082Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.07s            2026-11-28T18:51:29
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.04s            2026-11-28T18:51:38
+dags-folder  telco_airflow/__init__.py                                     0           0  0.02s            2026-11-28T18:51:38
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:51:39.647214Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:39.651216Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:51:39.652684Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:51:39.656163Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:51:39.656389Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:43.718224Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:51:48.801157Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:51:48.802819Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:51:48.804463Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:51:48.901167Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:48.904874Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:51:48.904995Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:49.954378Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:49.958183Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:51:49.959577Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:51:49.962709Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:51:49.962837Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:51:53.992856Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:51:59.041717Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:51:59.043094Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:51:59.044460Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:51:59.155531Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:51:59.159211Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:51:59.159330Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:00.243863Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:00.247634Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:52:00.253660Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:52:00.257376Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:52:00.257550Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:04.342207Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:52:09.419166Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:52:09.420630Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:52:09.422008Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:52:09.516840Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:09.519949Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:52:09.520040Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:10.532974Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.07s            2026-11-28T18:52:00
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.05s            2026-11-28T18:52:09
+dags-folder  telco_airflow/__init__.py                                     0           0  0.03s            2026-11-28T18:52:09
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:52:10.596452Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:10.600085Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:52:10.601306Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:52:10.604631Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:52:10.604755Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:14.682732Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:52:19.806355Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:52:19.807797Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:52:19.809836Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:52:19.890321Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:19.893085Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:52:19.893167Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:20.945700Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:20.948920Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:52:20.950254Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:52:20.953260Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:52:20.953386Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:25.038410Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:52:30.159346Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:52:30.160973Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:52:30.162806Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:52:30.254324Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:30.257903Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:52:30.258014Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:31.309294Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:31.313212Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:52:31.314804Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:52:31.318062Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:52:31.318190Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:35.429230Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:52:40.476722Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:52:40.478265Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:52:40.479707Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:52:40.534562Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.05s            2026-11-28T18:52:30
+dags-folder  01_batch_pipeline.py                                          1           0  0.04s            2026-11-28T18:52:31
+dags-folder  telco_airflow/__init__.py                                     0           0  0.04s            2026-11-28T18:52:40
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:52:40.585050Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:40.588292Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:52:40.588399Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:41.644442Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:41.648003Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:52:41.649260Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:52:41.652256Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:52:41.652383Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:45.680496Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:52:50.724037Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:52:50.725482Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:52:50.726830Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:52:51.027569Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:51.035242Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:52:51.035366Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:52.334539Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:52:52.338484Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:52:52.340544Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:52:52.343745Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:52:52.343869Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:52:56.401718Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:53:01.443734Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:53:01.445067Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:53:01.446589Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:53:01.534856Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:01.539212Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:53:01.539342Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:02.625038Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:02.629453Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:53:02.631035Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:53:02.634500Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:53:02.634710Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:06.693223Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:53:10.751729Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.06s            2026-11-28T18:53:02
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.05s            2026-11-28T18:53:01
+dags-folder  telco_airflow/__init__.py                                     0           0  0.03s            2026-11-28T18:53:01
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:53:11.785834Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:53:11.788107Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:53:11.790950Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:53:11.900216Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:11.903905Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:53:11.904025Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:12.960383Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:12.964370Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:53:12.965738Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:53:12.968661Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:53:12.968814Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:17.043219Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:53:22.176489Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:53:22.178697Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:53:22.182467Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:53:22.288270Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:22.292789Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:53:22.292937Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:23.365238Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:23.369437Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:53:23.372089Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:53:23.376936Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:53:23.377090Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:27.433122Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:53:32.567030Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:53:32.569086Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:53:32.572630Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:53:32.705960Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:32.709669Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:53:32.709852Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:33.828435Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:33.837849Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:53:33.840297Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:53:33.848769Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:53:33.848934Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:37.888887Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:53:40.909425Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.11s            2026-11-28T18:53:33
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.06s            2026-11-28T18:53:32
+dags-folder  telco_airflow/__init__.py                                     0           0  0.05s            2026-11-28T18:53:32
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:53:42.928392Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:53:42.929860Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:53:42.931641Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:53:43.039079Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:43.042171Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:53:43.042274Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:44.092536Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:44.096417Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:53:44.097710Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:53:44.100747Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:53:44.100862Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:48.135667Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:53:53.209090Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:53:53.210947Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:53:53.212585Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:53:53.380895Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:53.384644Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:53:53.384761Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:54.444553Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:53:54.449422Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:53:54.451709Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:53:54.455318Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:53:54.455485Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:53:58.501451Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:54:03.620798Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:54:03.628357Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:54:03.630535Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:54:03.720251Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:03.723572Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:54:03.723689Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:04.782095Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:04.785928Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:54:04.787259Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:54:04.790374Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:54:04.790493Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:08.960343Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:54:10.977442Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.05s            2026-11-28T18:54:03
+dags-folder  01_batch_pipeline.py                                          1           0  0.05s            2026-11-28T18:54:04
+dags-folder  telco_airflow/__init__.py                                     0           0  0.02s            2026-11-28T18:54:03
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:54:14.001487Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:54:14.002864Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:54:14.004402Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:54:14.091805Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:14.095408Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:54:14.095552Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:15.164642Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:15.167988Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:54:15.169784Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:54:15.172883Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:54:15.173012Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:19.211185Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:54:24.292069Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:54:24.293687Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:54:24.295257Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:54:24.375731Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:24.378893Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:54:24.379003Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:25.460537Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:25.464829Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:54:25.466326Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:54:25.469957Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:54:25.470099Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:29.530553Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:54:34.583053Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:54:34.584663Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:54:34.586628Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:54:34.681177Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:34.688382Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:54:34.688561Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:35.773150Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:35.776800Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:54:35.778131Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:54:35.781843Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:54:35.781966Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:39.832139Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:54:41.855970Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.06s            2026-11-28T18:54:35
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.05s            2026-11-28T18:54:34
+dags-folder  telco_airflow/__init__.py                                     0           0  0.03s            2026-11-28T18:54:34
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:54:44.907585Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:54:44.908973Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:54:44.910393Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:54:45.065045Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:45.068599Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:54:45.068704Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:46.141529Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:46.146137Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:54:46.147417Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:54:46.151612Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:54:46.151747Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:50.200865Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:54:55.285219Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:54:55.286994Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:54:55.288464Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:54:55.386680Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:55.390029Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:54:55.390128Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:54:56.460911Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:54:56.465314Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:54:56.466800Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:54:56.470801Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:54:56.470988Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:55:00.512846Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:55:05.582594Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:55:05.585610Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:55:05.587607Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:55:05.686341Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:55:05.689719Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:55:05.689828Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:55:06.753318Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:55:06.757186Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:55:06.758786Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:55:06.762236Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:55:06.762370Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:55:10.815870Z [info     ] Not time to refresh bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:660
+2026-11-28T18:55:12.831385Z [info     ] 
+================================================================================
+DAG File Processing Stats
+
+Bundle       File Path                   PID    Current Duration      # DAGs    # Errors  Last Duration    Last Run At
+-----------  --------------------------  -----  ------------------  --------  ----------  ---------------  -------------------
+dags-folder  01_batch_pipeline.py                                          1           0  0.05s            2026-11-28T18:55:06
+dags-folder  02_ml_training_pipeline.py                                    1           0  0.05s            2026-11-28T18:55:05
+dags-folder  telco_airflow/__init__.py                                     0           0  0.03s            2026-11-28T18:55:05
+================================================================================ [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:898
+2026-11-28T18:55:15.872658Z [info     ] Refreshing bundle dags-folder  [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:663
+2026-11-28T18:55:15.874411Z [info     ] Searching for files in dags-folder at /workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout/dags [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:719
+2026-11-28T18:55:15.876491Z [info     ] Found 3 files for bundle dags-folder [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:721
+2026-11-28T18:55:15.956576Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:55:15.960007Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-11-28T18:55:15.960113Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:55:17.025220Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-11-28T18:55:17.125652Z [info     ] Getting latest run for non-partitioned Dag [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:194
+2026-11-28T18:55:17.127623Z [info     ] no latest run found            [airflow.dag_processing.collection] dag_id=telco_batch_pipeline loc=collection.py:204
+2026-11-28T18:55:17.131278Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=DagRunInfo(run_after=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), data_interval=DataInterval(start=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC')), end=DateTime(2026, 11, 28, 0, 0, 0, tzinfo=Timezone('UTC'))), partition_date=None, partition_key=None)
+2026-11-28T18:55:17.131436Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun='2026-11-28 00:00:00+00:00' next_dagrun_create_after='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_end='2026-11-28 00:00:00+00:00' next_dagrun_data_interval_start='2026-11-28 00:00:00+00:00' next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-11-28T18:55:18.965681Z [info     ] Exiting gracefully upon receiving signal 15 [airflow.dag_processing.manager.DagFileProcessorManager] loc=manager.py:274

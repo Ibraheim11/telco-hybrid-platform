@@ -1,0 +1,144 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.ml
+#1 transferring dockerfile: 624B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11.18-slim-bookworm
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 98B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/6] FROM docker.io/library/python:3.11.18-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 64B done
+#5 DONE 0.0s
+
+#6 [stage-0 2/6] RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir uv==0.13.7
+#6 CACHED
+
+#7 [stage-0 3/6] WORKDIR /opt/deps
+#7 CACHED
+
+#8 [stage-0 4/6] COPY pyproject.toml uv.lock ./
+#8 CACHED
+
+#9 [stage-0 5/6] RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 SSL_CERT_FILE=/run/secrets/proxy_ca uv sync --locked --group ml --link-mode copy
+#9 0.971 Using CPython 3.11.18 interpreter at: /usr/local/bin/python3
+#9 0.971 Creating virtual environment at: .venv
+#9 0.974 Resolved 102 packages in 1ms
+#9 1.490 Downloading psycopg-binary (3.8MiB)
+#9 1.618 Downloading scipy (33.7MiB)
+#9 1.751 Downloading pandas (12.2MiB)
+#9 1.776 Downloading numpy (16.1MiB)
+#9 1.796 Downloading pyarrow (52.5MiB)
+#9 1.802 Downloading ruff (10.2MiB)
+#9 1.802 Downloading pydeck (10.9MiB)
+#9 1.803 Downloading streamlit (10.7MiB)
+#9 1.819 Downloading pydantic-core (2.2MiB)
+#9 1.820 Downloading black (1.7MiB)
+#9 1.820 Downloading pillow (6.8MiB)
+#9 1.820 Downloading scikit-learn (9.3MiB)
+#9 1.820 Downloading pygments (1.2MiB)
+#9 1.829 Downloading virtualenv (5.5MiB)
+#9 2.019  Downloaded psycopg-binary
+#9 2.911  Downloaded pandas
+#9 2.979  Downloaded pydeck
+#9 3.047  Downloaded numpy
+#9 3.233  Downloaded ruff
+#9 3.513  Downloaded streamlit
+#9 3.827  Downloaded scikit-learn
+#9 3.924  Downloaded virtualenv
+#9 4.081  Downloaded pydantic-core
+#9 4.141  Downloaded scipy
+#9 4.158  Downloaded black
+#9 4.190  Downloaded pillow
+#9 4.288  Downloaded pygments
+#9 4.502  Downloaded pyarrow
+#9 4.502 Prepared 70 packages in 3.52s
+#9 5.491 Installed 70 packages in 988ms
+#9 5.492  + altair==6.3.0
+#9 5.492  + annotated-doc==0.0.7
+#9 5.492  + annotated-types==0.8.0
+#9 5.492  + anyio==4.16.0
+#9 5.492  + attrs==26.1.0
+#9 5.492  + black==25.12.0
+#9 5.492  + certifi==2026.11.20
+#9 5.492  + cfgv==3.5.0
+#9 5.492  + charset-normalizer==3.5.3
+#9 5.492  + click==8.5.1
+#9 5.492  + distlib==0.4.4
+#9 5.492  + fastapi==0.165.0
+#9 5.492  + filelock==4.3.0
+#9 5.492  + h11==0.16.0
+#9 5.492  + httpcore==1.0.9
+#9 5.492  + httpx==0.28.1
+#9 5.492  + identify==2.6.20
+#9 5.492  + idna==3.20
+#9 5.492  + iniconfig==2.3.1
+#9 5.492  + itsdangerous==2.2.0
+#9 5.492  + jinja2==3.1.6
+#9 5.492  + joblib==1.5.2
+#9 5.492  + jsonschema==4.26.0
+#9 5.492  + jsonschema-specifications==2025.9.1
+#9 5.492  + markupsafe==3.0.4
+#9 5.492  + mypy-extensions==1.2.0
+#9 5.492  + narwhals==2.29.0
+#9 5.492  + nodeenv==1.12.0
+#9 5.492  + numpy==2.4.6
+#9 5.492  + opentelemetry-api==1.45.2
+#9 5.492  + packaging==26.3
+#9 5.492  + pandas==2.3.3
+#9 5.492  + pathspec==0.12.1
+#9 5.492  + pillow==13.0.0
+#9 5.492  + platformdirs==4.14.8
+#9 5.492  + pluggy==1.7.0
+#9 5.492  + pre-commit==4.7.0
+#9 5.492  + protobuf==6.33.6
+#9 5.492  + psycopg==3.3.9
+#9 5.492  + psycopg-binary==3.3.9
+#9 5.492  + pyarrow==26.0.1
+#9 5.492  + pydantic==2.14.4
+#9 5.492  + pydantic-core==2.50.5
+#9 5.492  + pydeck==0.9.3
+#9 5.492  + pygments==2.21.0
+#9 5.492  + pytest==9.2.0
+#9 5.492  + python-dateutil==2.9.0.post0
+#9 5.492  + python-discovery==1.9.6
+#9 5.492  + python-multipart==0.0.34
+#9 5.492  + pytokens==0.4.1
+#9 5.492  + pytz==2026.6
+#9 5.492  + pyyaml==6.0.4
+#9 5.492  + referencing==0.37.0
+#9 5.492  + requests==2.34.2
+#9 5.492  + rpds-py==2026.9.1
+#9 5.492  + ruff==0.17.6
+#9 5.492  + scikit-learn==1.7.2
+#9 5.492  + scipy==1.17.1
+#9 5.492  + six==1.17.0
+#9 5.492  + starlette==1.10.0
+#9 5.492  + streamlit==1.67.0
+#9 5.492  + threadpoolctl==3.6.0
+#9 5.492  + typing-extensions==4.16.0
+#9 5.492  + typing-inspection==0.4.5
+#9 5.492  + tzdata==2026.6
+#9 5.492  + urllib3==2.8.0
+#9 5.492  + uvicorn==0.54.0
+#9 5.492  + virtualenv==21.15.12
+#9 5.492  + watchdog==7.1.1
+#9 5.492  + websockets==17.4
+#9 DONE 5.5s
+
+#10 [stage-0 6/6] WORKDIR /workspace
+#10 DONE 2.3s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 3.8s done
+#11 writing image sha256:583c6c88646dcb7698e2a5418a0fd526c9f9d6755d44404c1304928cbff50b68 done
+#11 naming to docker.io/library/telco-delivery-ml:delivery-290f9141 done
+#11 DONE 3.8s

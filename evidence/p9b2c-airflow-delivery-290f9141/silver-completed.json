@@ -1,0 +1,72 @@
+{
+  "attempt": "attempt-b7962603bc4d463f908539190109d3ba",
+  "counts": {
+    "customers": 80,
+    "customer_days": 160,
+    "events": 160,
+    "usage_minutes": 3120.0,
+    "data_gb": 489.99999999999943,
+    "support_call": 40,
+    "late_payment": 40
+  },
+  "validation": {
+    "valid": true,
+    "error_count": 0,
+    "errors": [],
+    "files": {
+      "customer_profiles.csv": {
+        "rows": 80,
+        "sha256": "547f5a4a2477db17316ecb6b94fb8289579ae96fd665ce902badf613316ce828",
+        "size_bytes": 3153
+      },
+      "activity_2026-11-26.csv": {
+        "rows": 80,
+        "sha256": "5bdf739cae89257d8c7338498119dd6fd688037408395750f8d0749ab4a8f08e",
+        "size_bytes": 3986
+      },
+      "activity_2026-11-27.csv": {
+        "rows": 80,
+        "sha256": "f69f1fb7c454d60b976875fb0b0bbb845387408e64c431d467245f92791968e0",
+        "size_bytes": 3986
+      }
+    },
+    "profile_rows": 80,
+    "activity_rows": 160,
+    "unique_events": 160,
+    "identical_duplicate_events": 0,
+    "conflicting_duplicate_events": 0,
+    "activity_files": 2,
+    "observed_dates": [
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "unique_event_totals": {
+      "usage_minutes": "3120",
+      "data_gb": "490.0",
+      "support_call": "40",
+      "late_payment": "40"
+    },
+    "snapshot_date": "2026-11-27",
+    "lookback_start": "2026-10-29",
+    "lookback_calendar_days": 30,
+    "observed_dates_in_window": [
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "daily_average_denominator": 2,
+    "unobserved_window_days": 28,
+    "daily_average_rule": "sum in inclusive 30-day window / observed date count"
+  },
+  "parquet_files": {
+    "customers/part-00000-3b635ffd-9359-4ff9-9a7d-66da1473d686-c000.snappy.parquet": "31683975f325761876aae89de1eb0225c29ba232712794450bfa54f23f5a5e29",
+    "customers/part-00001-3b635ffd-9359-4ff9-9a7d-66da1473d686-c000.snappy.parquet": "0e32af8cd030bcb856ba109f3236a2b292b82a4aaeff5d7814369f11f53f1a6d",
+    "daily_activity/part-00000-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "ff5d32c6b6d605ef2552545592a25bec52660f68707160a5a69fed09d7cb070f",
+    "daily_activity/part-00001-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "e5c68349540b689130379192cf7543b30b8ad57988cfd751f48e3bc1fc3e0669",
+    "daily_activity/part-00002-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "194c4e8eea5ff04986bc4d65f5d3692e13c2a9d08a90264c8c258d0c541682f3",
+    "daily_activity/part-00003-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "d2744898438ec63bf54f1a3b657bcda0c556ee63ecdcb6597ef3278ca1397200",
+    "daily_activity/part-00004-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "bddf870b12c8f7a91c143ac4b2f57a5d53a45d7bb51cdbc2a92a41f09cc9ceb2",
+    "daily_activity/part-00005-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "04d0e844cb64a51c22749cccad0fd20ab465a6c2c72506af16488e070f05a701",
+    "daily_activity/part-00006-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "9ac26751a969586945522fd68bfdf678cc0d3f86c16662465ace0f2723277736",
+    "daily_activity/part-00007-0eb7cc67-0839-4ca6-802d-3aa2fb063166-c000.snappy.parquet": "5b285a098fe38f2bda0088ee006c99e27795c44814ffdb483b2321cf8d3bbfa2"
+  }
+}

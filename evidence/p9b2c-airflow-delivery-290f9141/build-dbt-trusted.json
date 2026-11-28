@@ -1,0 +1,92 @@
+{
+  "command": [
+    "docker",
+    "build",
+    "--progress=plain",
+    "--add-host",
+    "proxy:172.31.10.109",
+    "--secret",
+    "id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt",
+    "--build-arg",
+    "HTTPS_PROXY",
+    "--build-arg",
+    "HTTP_PROXY",
+    "-f",
+    "/tmp/telco-build-delivery-290f9141/Dockerfile.dbt",
+    "-t",
+    "telco-delivery-dbt:delivery-290f9141",
+    "/workspace/telco-hybrid-platform"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:44:15.415264+00:00",
+  "finished_at_utc": "2026-11-28T18:44:31.426582+00:00",
+  "exit_code": 0,
+  "seconds": 16.01,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8401895424
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 8511705088
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 8586924032
+    },
+    {
+      "seconds": 3.0,
+      "memory_current_bytes": 8589246464
+    },
+    {
+      "seconds": 4.0,
+      "memory_current_bytes": 8589885440
+    },
+    {
+      "seconds": 5.0,
+      "memory_current_bytes": 8589901824
+    },
+    {
+      "seconds": 6.0,
+      "memory_current_bytes": 8589451264
+    },
+    {
+      "seconds": 7.01,
+      "memory_current_bytes": 8589819904
+    },
+    {
+      "seconds": 8.01,
+      "memory_current_bytes": 8589910016
+    },
+    {
+      "seconds": 9.01,
+      "memory_current_bytes": 8587390976
+    },
+    {
+      "seconds": 10.01,
+      "memory_current_bytes": 8589901824
+    },
+    {
+      "seconds": 11.01,
+      "memory_current_bytes": 8588926976
+    },
+    {
+      "seconds": 12.01,
+      "memory_current_bytes": 8562823168
+    },
+    {
+      "seconds": 13.01,
+      "memory_current_bytes": 8468676608
+    },
+    {
+      "seconds": 14.01,
+      "memory_current_bytes": 8589795328
+    },
+    {
+      "seconds": 15.01,
+      "memory_current_bytes": 8555212800
+    }
+  ],
+  "output_file": "build-dbt-trusted.txt"
+}

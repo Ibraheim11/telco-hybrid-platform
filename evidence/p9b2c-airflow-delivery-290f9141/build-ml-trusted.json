@@ -1,0 +1,80 @@
+{
+  "command": [
+    "docker",
+    "build",
+    "--progress=plain",
+    "--add-host",
+    "proxy:172.31.10.109",
+    "--secret",
+    "id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt",
+    "--build-arg",
+    "HTTPS_PROXY",
+    "--build-arg",
+    "HTTP_PROXY",
+    "-f",
+    "/tmp/telco-build-delivery-290f9141/Dockerfile.ml",
+    "-t",
+    "telco-delivery-ml:delivery-290f9141",
+    "/workspace/telco-hybrid-platform"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:44:38.324070+00:00",
+  "finished_at_utc": "2026-11-28T18:44:51.350073+00:00",
+  "exit_code": 0,
+  "seconds": 13.03,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 8403369984
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 8588849152
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 8589881344
+    },
+    {
+      "seconds": 3.0,
+      "memory_current_bytes": 8589996032
+    },
+    {
+      "seconds": 4.0,
+      "memory_current_bytes": 8590090240
+    },
+    {
+      "seconds": 5.0,
+      "memory_current_bytes": 8589856768
+    },
+    {
+      "seconds": 6.0,
+      "memory_current_bytes": 8573296640
+    },
+    {
+      "seconds": 7.01,
+      "memory_current_bytes": 8589897728
+    },
+    {
+      "seconds": 8.01,
+      "memory_current_bytes": 8589864960
+    },
+    {
+      "seconds": 9.01,
+      "memory_current_bytes": 8589799424
+    },
+    {
+      "seconds": 10.01,
+      "memory_current_bytes": 8482836480
+    },
+    {
+      "seconds": 11.01,
+      "memory_current_bytes": 8486801408
+    },
+    {
+      "seconds": 12.01,
+      "memory_current_bytes": 8490541056
+    }
+  ],
+  "output_file": "build-ml-trusted.txt"
+}

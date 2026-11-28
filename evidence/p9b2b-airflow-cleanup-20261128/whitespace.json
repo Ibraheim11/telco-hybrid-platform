@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:36:35.211935+00:00",
+  "finished_at_utc": "2026-11-28T18:36:35.221182+00:00",
+  "exit_code": 0,
+  "output": ""
+}

@@ -1,0 +1,198 @@
+{
+  "command": [
+    "docker",
+    "build",
+    "--progress=plain",
+    "--secret",
+    "id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt",
+    "--build-arg",
+    "HTTPS_PROXY",
+    "--build-arg",
+    "HTTP_PROXY",
+    "-f",
+    "/tmp/telco-build-delivery-290f9141/Dockerfile.batch",
+    "-t",
+    "telco-delivery-batch:delivery-290f9141",
+    "/workspace/telco-hybrid-platform"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:41:36.016990+00:00",
+  "finished_at_utc": "2026-11-28T18:42:19.032930+00:00",
+  "exit_code": 130,
+  "seconds": 43.02,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 419557376
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 443351040
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 434130944
+    },
+    {
+      "seconds": 3.0,
+      "memory_current_bytes": 508506112
+    },
+    {
+      "seconds": 4.0,
+      "memory_current_bytes": 577884160
+    },
+    {
+      "seconds": 5.0,
+      "memory_current_bytes": 779612160
+    },
+    {
+      "seconds": 6.0,
+      "memory_current_bytes": 870928384
+    },
+    {
+      "seconds": 7.0,
+      "memory_current_bytes": 1156120576
+    },
+    {
+      "seconds": 8.0,
+      "memory_current_bytes": 1156231168
+    },
+    {
+      "seconds": 9.0,
+      "memory_current_bytes": 1156153344
+    },
+    {
+      "seconds": 10.0,
+      "memory_current_bytes": 1156079616
+    },
+    {
+      "seconds": 11.0,
+      "memory_current_bytes": 1156640768
+    },
+    {
+      "seconds": 12.01,
+      "memory_current_bytes": 1156198400
+    },
+    {
+      "seconds": 13.01,
+      "memory_current_bytes": 1156292608
+    },
+    {
+      "seconds": 14.01,
+      "memory_current_bytes": 1166880768
+    },
+    {
+      "seconds": 15.01,
+      "memory_current_bytes": 1166934016
+    },
+    {
+      "seconds": 16.01,
+      "memory_current_bytes": 1166917632
+    },
+    {
+      "seconds": 17.01,
+      "memory_current_bytes": 1166962688
+    },
+    {
+      "seconds": 18.01,
+      "memory_current_bytes": 1166962688
+    },
+    {
+      "seconds": 19.01,
+      "memory_current_bytes": 1156210688
+    },
+    {
+      "seconds": 20.01,
+      "memory_current_bytes": 1160065024
+    },
+    {
+      "seconds": 21.01,
+      "memory_current_bytes": 1156427776
+    },
+    {
+      "seconds": 22.01,
+      "memory_current_bytes": 1156427776
+    },
+    {
+      "seconds": 23.01,
+      "memory_current_bytes": 1156550656
+    },
+    {
+      "seconds": 24.01,
+      "memory_current_bytes": 1155940352
+    },
+    {
+      "seconds": 25.01,
+      "memory_current_bytes": 1155940352
+    },
+    {
+      "seconds": 26.01,
+      "memory_current_bytes": 1155940352
+    },
+    {
+      "seconds": 27.01,
+      "memory_current_bytes": 1156358144
+    },
+    {
+      "seconds": 28.01,
+      "memory_current_bytes": 1156358144
+    },
+    {
+      "seconds": 29.01,
+      "memory_current_bytes": 1156538368
+    },
+    {
+      "seconds": 30.01,
+      "memory_current_bytes": 1156460544
+    },
+    {
+      "seconds": 31.01,
+      "memory_current_bytes": 1156861952
+    },
+    {
+      "seconds": 32.01,
+      "memory_current_bytes": 1156243456
+    },
+    {
+      "seconds": 33.01,
+      "memory_current_bytes": 1156280320
+    },
+    {
+      "seconds": 34.01,
+      "memory_current_bytes": 1156624384
+    },
+    {
+      "seconds": 35.01,
+      "memory_current_bytes": 1156583424
+    },
+    {
+      "seconds": 36.01,
+      "memory_current_bytes": 1156702208
+    },
+    {
+      "seconds": 37.01,
+      "memory_current_bytes": 1156452352
+    },
+    {
+      "seconds": 38.01,
+      "memory_current_bytes": 1156452352
+    },
+    {
+      "seconds": 39.01,
+      "memory_current_bytes": 1156694016
+    },
+    {
+      "seconds": 40.01,
+      "memory_current_bytes": 1156222976
+    },
+    {
+      "seconds": 41.01,
+      "memory_current_bytes": 1156681728
+    },
+    {
+      "seconds": 42.02,
+      "memory_current_bytes": 1154408448
+    }
+  ],
+  "output_file": "build-batch.txt"
+}

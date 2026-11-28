@@ -1,0 +1,51 @@
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, '/tmp')
+from telco_delivery import state,env,work,evidence,redact
+control_file=Path('/tmp/telco-delivery-control.json')
+control=json.loads(control_file.read_text()) if control_file.exists() else {}
+action=sys.argv[1]
+if action=='start':
+    commands={
+        'api':['airflow','api-server','--host','127.0.0.1','--port',str(state['api_port']),'--workers','1'],
+        'processor':['airflow','dag-processor'],
+        'scheduler':['airflow','scheduler'],
+    }
+    name=sys.argv[2]
+    assert name not in control, 'Do not duplicate processes'
+    log=work/'runtime'/f'{name}.private.log'
+    with log.open('w') as f:
+        p=subprocess.Popen(commands[name],cwd=work,env=env,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+    control[name]={'pid':p.pid,'log':str(log),'command':commands[name]}
+    control_file.write_text(json.dumps(control)); control_file.chmod(0o600)
+    print(json.dumps({'started':name,'pid':p.pid,'command':commands[name]}))
+elif action=='inspect':
+    for name,item in control.items():
+        pid=item['pid']
+        path=Path(f'/proc/{pid}/cmdline')
+        print(name,pid,'present' if path.exists() else 'absent')
+        print(redact(Path(item['log']).read_text()[-9000:]))
+elif action=='stop':
+    for name in ['scheduler','processor','api']:
+        item=control.get(name)
+        if not item: continue
+        pid=item['pid']; path=Path(f'/proc/{pid}/environ')
+        if path.exists():
+            data=path.read_bytes()
+            assert str(work).encode() in data, 'Refuse unrelated process'
+            os.killpg(pid,signal.SIGTERM)
+            print('SIGTERM sent to verified task-owned process group',name,pid)
+    for _ in range(20):
+        active=[i['pid'] for i in control.values() if Path(f"/proc/{i['pid']}/stat").exists() and Path(f"/proc/{i['pid']}/stat").read_text().split()[2]!='Z']
+        if not active: break
+        time.sleep(1)
+    assert not active, active
+    for name,item in control.items():
+        (evidence/f'airflow-{name}.txt').write_text(redact(Path(item['log']).read_text()))
+    print('Task-owned Airflow processes stopped and sanitized logs preserved')

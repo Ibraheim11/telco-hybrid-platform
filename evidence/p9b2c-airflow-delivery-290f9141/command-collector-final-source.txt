@@ -1,0 +1,76 @@
+import datetime
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+state=json.loads(Path('/tmp/telco-delivery-state.json').read_text())
+root=Path(state['root']); work=Path(state['work']); evidence=Path(state['evidence'])
+env=dict(os.environ)
+env.update(POSTGRES_PASSWORD=state['postgres_password'], POSTGRES_PORT=str(state['postgres_port']),
+           AIRFLOW_METADATA_PASSWORD=state['metadata_password'], AIRFLOW_METADATA_PORT=str(state['metadata_port']),
+           AIRFLOW__API_AUTH__JWT_SECRET=state['jwt_secret'], COMPOSE_PROJECT_NAME=state['tag'],
+           AIRFLOW_HOME=str(work/'runtime/airflow'), AIRFLOW__CORE__DAGS_FOLDER=str(work/'dags'),
+           AIRFLOW__CORE__EXECUTOR='LocalExecutor', AIRFLOW__CORE__PARALLELISM='1',
+           AIRFLOW__CORE__LOAD_EXAMPLES='False', AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION='True',
+           AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES='1',
+           AIRFLOW__SCHEDULER__USE_JOB_SCHEDULE='False',
+           AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL='10',
+           AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL='10',
+           AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=f"postgresql+psycopg2://airflow:{state['metadata_password']}@127.0.0.1:{state['metadata_port']}/airflow",
+           AIRFLOW__DATABASE__SQL_ALCHEMY_POOL_SIZE='2', AIRFLOW__DATABASE__SQL_ALCHEMY_MAX_OVERFLOW='1',
+           AIRFLOW__API__HOST='127.0.0.1', AIRFLOW__API__WORKERS='1',
+           AIRFLOW__API__BASE_URL=f"http://127.0.0.1:{state['api_port']}",
+           AIRFLOW__CORE__EXECUTION_API_SERVER_URL=f"http://127.0.0.1:{state['api_port']}/execution/",
+           AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS='admin:admin',
+           AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS='False',
+           TELCO_DOCKER_LAUNCH_TIMEOUT_SECONDS='180', TELCO_DOCKER_REMOVAL_TIMEOUT_SECONDS='240',
+           UV_CACHE_DIR='/workspace/.cache/uv', UV_PYTHON_INSTALL_DIR='/workspace/.local/python',
+           PYTHONPATH=str(work/'dags')+':'+str(work),
+           PATH=str(root/'.venv-airflow/bin')+':'+env['PATH'],
+           OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+
+def redact(text):
+    for key in ['postgres_password','metadata_password','jwt_secret']:
+        text=text.replace(state[key], '<redacted>')
+    password_file=work/'runtime/airflow/simple_auth_manager_passwords.json.generated'
+    if password_file.exists():
+        for password in json.loads(password_file.read_text()).values():
+            if isinstance(password,str):
+                text=text.replace(password,'<redacted-local-admin-password>')
+    return text
+
+def run(label,args, *, cwd=work, timeout=1800, input=None):
+    start=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    started=time.monotonic()
+    samples=[]
+    log=evidence/(label+'.txt')
+    with log.open('w') as out:
+        p=subprocess.Popen(args,cwd=cwd,env=env,stdin=subprocess.PIPE if input is not None else subprocess.DEVNULL,stdout=out,stderr=subprocess.STDOUT,text=True)
+        if input is not None:
+            p.stdin.write(input); p.stdin.close()
+        while p.poll() is None:
+            samples.append({'seconds':round(time.monotonic()-started,2),'memory_current_bytes':int(Path('/sys/fs/cgroup/memory.current').read_text())})
+            if time.monotonic()-started>timeout:
+                p.terminate()
+                try: p.wait(timeout=15)
+                except subprocess.TimeoutExpired: p.kill();p.wait()
+                break
+            time.sleep(1)
+    output=redact(log.read_text());log.write_text(output)
+    record={'command':args,'cwd':str(cwd),'started_at_utc':start,'finished_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exit_code':p.returncode,'seconds':round(time.monotonic()-started,2),'samples':samples,'output_file':log.name}
+    (evidence/(label+'.json')).write_text(json.dumps(record,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in record.items() if k!='samples'},indent=2),flush=True)
+    print(output[-14000:],flush=True)
+    return p.returncode
+
+if __name__=='__main__':
+    label,*args=sys.argv[1:]
+    if args and args[0]=='@stdin-init':
+        args=['docker','compose','exec','-T','postgres','sh','-c','exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1']
+        result=run(label,args,input=(work/'infra/init.sql').read_text())
+    else:
+        result=run(label,args)
+    sys.exit(result)

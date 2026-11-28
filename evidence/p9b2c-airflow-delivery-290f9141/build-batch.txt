@@ -1,0 +1,62 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.batch
+#1 transferring dockerfile: 991B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11.18-slim-bookworm
+#2 DONE 1.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 98B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 173.38kB done
+#4 DONE 0.0s
+
+#5 [batch-base 1/3] FROM docker.io/library/python:3.11.18-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#5 resolve docker.io/library/python:3.11.18-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 0.0s done
+#5 sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 6.55kB / 6.55kB done
+#5 sha256:0f6686ddd2ccdb042d2b5b15f1cc6f015b2fdf5dc159fcccd9d4ad9d70904898 1.75kB / 1.75kB done
+#5 sha256:85ce4c600e8721508cc659765cd58560e8174678ea504d6f7120a4b04b031578 5.50kB / 5.50kB done
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0B / 28.25MB 0.1s
+#5 sha256:8d82ec0e4d818d454196a1e725a781ab6a8cc1376863196d844974d49f5941b9 0B / 3.34MB 0.1s
+#5 sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625 0B / 16.04MB 0.1s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 2.10MB / 28.25MB 0.3s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 9.44MB / 28.25MB 0.4s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 17.83MB / 28.25MB 0.6s
+#5 sha256:8d82ec0e4d818d454196a1e725a781ab6a8cc1376863196d844974d49f5941b9 3.34MB / 3.34MB 0.5s done
+#5 sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625 1.05MB / 16.04MB 0.6s
+#5 sha256:18915d37c41d89026b566365a91cf358602418cb1d113d4b98e653dd1a59d8a7 0B / 247B 0.6s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 25.17MB / 28.25MB 0.8s
+#5 sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625 7.34MB / 16.04MB 0.8s
+#5 sha256:18915d37c41d89026b566365a91cf358602418cb1d113d4b98e653dd1a59d8a7 247B / 247B 0.8s done
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.9s done
+#5 sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625 12.58MB / 16.04MB 0.9s
+#5 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+#5 sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625 16.04MB / 16.04MB 1.0s done
+#5 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 1.3s done
+#5 extracting sha256:8d82ec0e4d818d454196a1e725a781ab6a8cc1376863196d844974d49f5941b9
+#5 extracting sha256:8d82ec0e4d818d454196a1e725a781ab6a8cc1376863196d844974d49f5941b9 0.5s done
+#5 extracting sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625
+#5 extracting sha256:9636b28553ca78dd7a5a1e5fed01d9eb3953ac3a4018c924884ab00912f85625 1.3s done
+#5 extracting sha256:18915d37c41d89026b566365a91cf358602418cb1d113d4b98e653dd1a59d8a7 done
+#5 DONE 4.4s
+
+#6 [batch-base 2/3] RUN --mount=type=secret,id=proxy_ca,required=true sed -i 's|http://|https://|g' /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca update     && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca install -y --no-install-recommends openjdk-17-jre-headless     && rm -rf /var/lib/apt/lists/*
+#6 0.449 Ign:1 https://deb.debian.org/debian bookworm InRelease
+#6 5.456 Ign:2 https://deb.debian.org/debian bookworm-updates InRelease
+#6 5.459 Ign:3 https://deb.debian.org/debian-security bookworm-security InRelease
+#6 10.47 Ign:1 https://deb.debian.org/debian bookworm InRelease
+#6 15.48 Ign:2 https://deb.debian.org/debian bookworm-updates InRelease
+#6 20.48 Ign:3 https://deb.debian.org/debian-security bookworm-security InRelease
+#6 20.49 Ign:1 https://deb.debian.org/debian bookworm InRelease
+#6 25.50 Ign:2 https://deb.debian.org/debian bookworm-updates InRelease
+#6 30.50 Ign:3 https://deb.debian.org/debian-security bookworm-security InRelease
+#6 30.51 Err:1 https://deb.debian.org/debian bookworm InRelease
+#6 30.51   Temporary failure resolving 'proxy'
+#6 35.51 Err:2 https://deb.debian.org/debian bookworm-updates InRelease
+#6 35.51   Temporary failure resolving 'proxy'
+#6 CANCELED
+ERROR: failed to build: failed to solve: Canceled: context canceled

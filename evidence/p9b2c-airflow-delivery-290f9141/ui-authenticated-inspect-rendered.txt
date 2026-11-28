@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:38080/",
+  "body": "nav.home\nnav.dags\nnav.assets\nnav.docs\n+02:00\nuser\nwelcome\nstats.stats\nhealth.health\npoolSlots\nhistory\ntimeRange.last24Hours\n\n2026-11-27 20:52:00 - 2026-11-28 20:52:00\n\nassetEvent\nsortBy.newestFirst",
+  "links": [
+    {
+      "text": "Dags",
+      "href": "/dags"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/telco_execution_preflight.py", line 11, in <module>
+    assert effective_headroom>3*1024**3, 'Need three GiB excluding reclaimable inactive file cache'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Need three GiB excluding reclaimable inactive file cache

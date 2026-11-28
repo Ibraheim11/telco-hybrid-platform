@@ -1,0 +1,10 @@
+{
+  "source_tool": "mcp__codex_apps__github_get_repo",
+  "arguments": {
+    "repository_full_name": "Ibraheim11/telco-hybrid-platform"
+  },
+  "observed_default_branch": "feature/phase7c-streamlit",
+  "local_branch": "work",
+  "local_head": "cb5e521742bbe70797de438bf322b713067308b4",
+  "no_remote_mutation": true
+}

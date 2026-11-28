@@ -1,0 +1,9 @@
+ Volume delivery-290f9141_airflow_metadata  Creating
+ Volume delivery-290f9141_airflow_metadata  Created
+time="2026-11-28T20:45:19+02:00" level=warning msg="Found orphan containers ([delivery-290f9141-postgres-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container delivery-290f9141-airflow-metadata-1  Creating
+ Container delivery-290f9141-airflow-metadata-1  Created
+ Container delivery-290f9141-airflow-metadata-1  Starting
+ Container delivery-290f9141-airflow-metadata-1  Started
+ Container delivery-290f9141-airflow-metadata-1  Waiting
+ Container delivery-290f9141-airflow-metadata-1  Healthy

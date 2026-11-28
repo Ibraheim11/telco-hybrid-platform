@@ -1,0 +1,28 @@
+{
+  "command": [
+    "airflow",
+    "dags",
+    "unpause",
+    "telco_batch_pipeline"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform/runtime/delivery-290f9141/checkout",
+  "started_at_utc": "2026-11-28T18:47:12.620606+00:00",
+  "finished_at_utc": "2026-11-28T18:47:15.627393+00:00",
+  "exit_code": 0,
+  "seconds": 3.01,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "memory_current_bytes": 7905669120
+    },
+    {
+      "seconds": 1.0,
+      "memory_current_bytes": 7973675008
+    },
+    {
+      "seconds": 2.0,
+      "memory_current_bytes": 8014647296
+    }
+  ],
+  "output_file": "batch-unpause.txt"
+}

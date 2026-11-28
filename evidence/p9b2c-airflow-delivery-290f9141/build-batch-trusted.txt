@@ -1,0 +1,507 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.batch
+#1 transferring dockerfile: 1.02kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11.18-slim-bookworm
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 98B done
+#3 DONE 0.0s
+
+#4 [batch-base 1/3] FROM docker.io/library/python:3.11.18-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 64B done
+#5 DONE 0.0s
+
+#6 [batch-base 2/3] RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 sed -i 's|http://|https://|g' /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca update     && apt-get -o Acquire::https::CaInfo=/run/secrets/proxy_ca install -y --no-install-recommends openjdk-17-jre-headless     && rm -rf /var/lib/apt/lists/*
+#6 1.573 Get:1 https://deb.debian.org/debian bookworm InRelease [151 kB]
+#6 1.606 Get:2 https://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#6 1.627 Get:3 https://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#6 1.654 Get:4 https://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#6 1.816 Get:5 https://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#6 1.831 Get:6 https://deb.debian.org/debian-security bookworm-security/main amd64 Packages [383 kB]
+#6 2.508 Fetched 9422 kB in 1s (9082 kB/s)
+#6 2.508 Reading package lists...
+#6 2.907 Reading package lists...
+#6 3.323 Building dependency tree...
+#6 3.439 Reading state information...
+#6 3.553 The following additional packages will be installed:
+#6 3.554   ca-certificates-java fontconfig-config fonts-dejavu-core java-common
+#6 3.554   libasound2 libasound2-data libavahi-client3 libavahi-common-data
+#6 3.554   libavahi-common3 libbrotli1 libcups2 libdbus-1-3 libexpat1 libfontconfig1
+#6 3.554   libfreetype6 libglib2.0-0 libgraphite2-3 libharfbuzz0b libjpeg62-turbo
+#6 3.555   liblcms2-2 libnspr4 libnss3 libpcsclite1 libpng16-16
+#6 3.556 Suggested packages:
+#6 3.556   default-jre libasound2-plugins alsa-utils cups-common low-memory-monitor
+#6 3.556   liblcms2-utils pcscd libnss-mdns fonts-dejavu-extra fonts-ipafont-gothic
+#6 3.556   fonts-ipafont-mincho fonts-wqy-microhei | fonts-wqy-zenhei fonts-indic
+#6 3.556 Recommended packages:
+#6 3.556   alsa-ucm-conf alsa-topology-conf dbus libglib2.0-data shared-mime-info
+#6 3.556   xdg-user-dirs
+#6 3.604 The following NEW packages will be installed:
+#6 3.605   ca-certificates-java fontconfig-config fonts-dejavu-core java-common
+#6 3.605   libasound2 libasound2-data libavahi-client3 libavahi-common-data
+#6 3.605   libavahi-common3 libbrotli1 libcups2 libdbus-1-3 libexpat1 libfontconfig1
+#6 3.605   libfreetype6 libglib2.0-0 libgraphite2-3 libharfbuzz0b libjpeg62-turbo
+#6 3.605   liblcms2-2 libnspr4 libnss3 libpcsclite1 libpng16-16 openjdk-17-jre-headless
+#6 3.663 0 upgraded, 25 newly installed, 0 to remove and 5 not upgraded.
+#6 3.663 Need to get 53.1 MB of archives.
+#6 3.663 After this operation, 217 MB of additional disk space will be used.
+#6 3.663 Get:1 https://deb.debian.org/debian bookworm/main amd64 ca-certificates-java all 20230710~deb12u1 [11.9 kB]
+#6 3.681 Get:2 https://deb.debian.org/debian bookworm/main amd64 fonts-dejavu-core all 2.37-6 [1068 kB]
+#6 3.716 Get:3 https://deb.debian.org/debian bookworm/main amd64 fontconfig-config amd64 2.14.1-4 [315 kB]
+#6 3.733 Get:4 https://deb.debian.org/debian bookworm/main amd64 java-common all 0.74 [6388 B]
+#6 3.756 Get:5 https://deb.debian.org/debian bookworm/main amd64 libasound2-data all 1.2.8-1 [20.5 kB]
+#6 3.771 Get:6 https://deb.debian.org/debian bookworm/main amd64 libasound2 amd64 1.2.8-1+b1 [362 kB]
+#6 3.789 Get:7 https://deb.debian.org/debian bookworm/main amd64 libavahi-common-data amd64 0.8-10+deb12u1 [107 kB]
+#6 3.810 Get:8 https://deb.debian.org/debian bookworm/main amd64 libavahi-common3 amd64 0.8-10+deb12u1 [42.1 kB]
+#6 3.829 Get:9 https://deb.debian.org/debian bookworm/main amd64 libdbus-1-3 amd64 1.14.10-1~deb12u1 [201 kB]
+#6 3.841 Get:10 https://deb.debian.org/debian bookworm/main amd64 libavahi-client3 amd64 0.8-10+deb12u1 [45.8 kB]
+#6 3.863 Get:11 https://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#6 3.881 Get:12 https://deb.debian.org/debian bookworm/main amd64 libcups2 amd64 2.4.2-3+deb12u9 [245 kB]
+#6 3.909 Get:13 https://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+#6 3.926 Get:14 https://deb.debian.org/debian-security bookworm-security/main amd64 libpng16-16 amd64 1.6.39-2+deb12u6 [277 kB]
+#6 3.947 Get:15 https://deb.debian.org/debian bookworm/main amd64 libfreetype6 amd64 2.12.1+dfsg-5+deb12u4 [398 kB]
+#6 3.967 Get:16 https://deb.debian.org/debian bookworm/main amd64 libfontconfig1 amd64 2.14.1-4 [386 kB]
+#6 4.014 Get:17 https://deb.debian.org/debian bookworm/main amd64 libglib2.0-0 amd64 2.74.6-2+deb12u9 [1403 kB]
+#6 4.047 Get:18 https://deb.debian.org/debian bookworm/main amd64 libgraphite2-3 amd64 1.3.14-1+deb12u1 [74.6 kB]
+#6 4.062 Get:19 https://deb.debian.org/debian bookworm/main amd64 libharfbuzz0b amd64 6.0.0+dfsg-3 [1945 kB]
+#6 4.105 Get:20 https://deb.debian.org/debian bookworm/main amd64 libjpeg62-turbo amd64 1:2.1.5-2 [166 kB]
+#6 4.123 Get:21 https://deb.debian.org/debian bookworm/main amd64 liblcms2-2 amd64 2.14-2+deb12u1 [154 kB]
+#6 4.141 Get:22 https://deb.debian.org/debian bookworm/main amd64 libnspr4 amd64 2:4.35-1 [113 kB]
+#6 4.166 Get:23 https://deb.debian.org/debian-security bookworm-security/main amd64 libnss3 amd64 2:3.87.1-1+deb12u4 [1331 kB]
+#6 4.193 Get:24 https://deb.debian.org/debian bookworm/main amd64 libpcsclite1 amd64 1.9.9-2 [49.7 kB]
+#6 4.214 Get:25 https://deb.debian.org/debian-security bookworm-security/main amd64 openjdk-17-jre-headless amd64 17.0.21.1+2-1~deb12u1 [44.0 MB]
+#6 4.904 debconf: delaying package configuration, since apt-utils is not installed
+#6 4.927 Fetched 53.1 MB in 1s (44.2 MB/s)
+#6 4.952 Selecting previously unselected package ca-certificates-java.
+#6 4.952 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6701 files and directories currently installed.)
+#6 4.956 Preparing to unpack .../00-ca-certificates-java_20230710~deb12u1_all.deb ...
+#6 4.960 Unpacking ca-certificates-java (20230710~deb12u1) ...
+#6 4.978 Selecting previously unselected package fonts-dejavu-core.
+#6 4.978 Preparing to unpack .../01-fonts-dejavu-core_2.37-6_all.deb ...
+#6 4.980 Unpacking fonts-dejavu-core (2.37-6) ...
+#6 5.058 Selecting previously unselected package fontconfig-config.
+#6 5.058 Preparing to unpack .../02-fontconfig-config_2.14.1-4_amd64.deb ...
+#6 5.155 Unpacking fontconfig-config (2.14.1-4) ...
+#6 5.188 Selecting previously unselected package java-common.
+#6 5.188 Preparing to unpack .../03-java-common_0.74_all.deb ...
+#6 5.189 Unpacking java-common (0.74) ...
+#6 5.204 Selecting previously unselected package libasound2-data.
+#6 5.204 Preparing to unpack .../04-libasound2-data_1.2.8-1_all.deb ...
+#6 5.205 Unpacking libasound2-data (1.2.8-1) ...
+#6 5.235 Selecting previously unselected package libasound2:amd64.
+#6 5.235 Preparing to unpack .../05-libasound2_1.2.8-1+b1_amd64.deb ...
+#6 5.236 Unpacking libasound2:amd64 (1.2.8-1+b1) ...
+#6 5.278 Selecting previously unselected package libavahi-common-data:amd64.
+#6 5.278 Preparing to unpack .../06-libavahi-common-data_0.8-10+deb12u1_amd64.deb ...
+#6 5.279 Unpacking libavahi-common-data:amd64 (0.8-10+deb12u1) ...
+#6 5.305 Selecting previously unselected package libavahi-common3:amd64.
+#6 5.305 Preparing to unpack .../07-libavahi-common3_0.8-10+deb12u1_amd64.deb ...
+#6 5.306 Unpacking libavahi-common3:amd64 (0.8-10+deb12u1) ...
+#6 5.329 Selecting previously unselected package libdbus-1-3:amd64.
+#6 5.329 Preparing to unpack .../08-libdbus-1-3_1.14.10-1~deb12u1_amd64.deb ...
+#6 5.331 Unpacking libdbus-1-3:amd64 (1.14.10-1~deb12u1) ...
+#6 5.364 Selecting previously unselected package libavahi-client3:amd64.
+#6 5.364 Preparing to unpack .../09-libavahi-client3_0.8-10+deb12u1_amd64.deb ...
+#6 5.366 Unpacking libavahi-client3:amd64 (0.8-10+deb12u1) ...
+#6 5.385 Selecting previously unselected package libbrotli1:amd64.
+#6 5.387 Preparing to unpack .../10-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#6 5.389 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#6 5.427 Selecting previously unselected package libcups2:amd64.
+#6 5.427 Preparing to unpack .../11-libcups2_2.4.2-3+deb12u9_amd64.deb ...
+#6 5.428 Unpacking libcups2:amd64 (2.4.2-3+deb12u9) ...
+#6 5.460 Selecting previously unselected package libexpat1:amd64.
+#6 5.461 Preparing to unpack .../12-libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+#6 5.462 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#6 5.486 Selecting previously unselected package libpng16-16:amd64.
+#6 5.486 Preparing to unpack .../13-libpng16-16_1.6.39-2+deb12u6_amd64.deb ...
+#6 5.489 Unpacking libpng16-16:amd64 (1.6.39-2+deb12u6) ...
+#6 5.516 Selecting previously unselected package libfreetype6:amd64.
+#6 5.518 Preparing to unpack .../14-libfreetype6_2.12.1+dfsg-5+deb12u4_amd64.deb ...
+#6 5.519 Unpacking libfreetype6:amd64 (2.12.1+dfsg-5+deb12u4) ...
+#6 5.556 Selecting previously unselected package libfontconfig1:amd64.
+#6 5.557 Preparing to unpack .../15-libfontconfig1_2.14.1-4_amd64.deb ...
+#6 5.559 Unpacking libfontconfig1:amd64 (2.14.1-4) ...
+#6 5.584 Selecting previously unselected package libglib2.0-0:amd64.
+#6 5.584 Preparing to unpack .../16-libglib2.0-0_2.74.6-2+deb12u9_amd64.deb ...
+#6 5.586 Unpacking libglib2.0-0:amd64 (2.74.6-2+deb12u9) ...
+#6 5.674 Selecting previously unselected package libgraphite2-3:amd64.
+#6 5.674 Preparing to unpack .../17-libgraphite2-3_1.3.14-1+deb12u1_amd64.deb ...
+#6 5.676 Unpacking libgraphite2-3:amd64 (1.3.14-1+deb12u1) ...
+#6 5.694 Selecting previously unselected package libharfbuzz0b:amd64.
+#6 5.694 Preparing to unpack .../18-libharfbuzz0b_6.0.0+dfsg-3_amd64.deb ...
+#6 5.695 Unpacking libharfbuzz0b:amd64 (6.0.0+dfsg-3) ...
+#6 5.743 Selecting previously unselected package libjpeg62-turbo:amd64.
+#6 5.743 Preparing to unpack .../19-libjpeg62-turbo_1%3a2.1.5-2_amd64.deb ...
+#6 5.744 Unpacking libjpeg62-turbo:amd64 (1:2.1.5-2) ...
+#6 5.772 Selecting previously unselected package liblcms2-2:amd64.
+#6 5.774 Preparing to unpack .../20-liblcms2-2_2.14-2+deb12u1_amd64.deb ...
+#6 5.774 Unpacking liblcms2-2:amd64 (2.14-2+deb12u1) ...
+#6 5.799 Selecting previously unselected package libnspr4:amd64.
+#6 5.799 Preparing to unpack .../21-libnspr4_2%3a4.35-1_amd64.deb ...
+#6 5.800 Unpacking libnspr4:amd64 (2:4.35-1) ...
+#6 5.823 Selecting previously unselected package libnss3:amd64.
+#6 5.823 Preparing to unpack .../22-libnss3_2%3a3.87.1-1+deb12u4_amd64.deb ...
+#6 5.823 Unpacking libnss3:amd64 (2:3.87.1-1+deb12u4) ...
+#6 5.922 Selecting previously unselected package libpcsclite1:amd64.
+#6 5.922 Preparing to unpack .../23-libpcsclite1_1.9.9-2_amd64.deb ...
+#6 5.924 Unpacking libpcsclite1:amd64 (1.9.9-2) ...
+#6 5.947 Selecting previously unselected package openjdk-17-jre-headless:amd64.
+#6 5.947 Preparing to unpack .../24-openjdk-17-jre-headless_17.0.21.1+2-1~deb12u1_amd64.deb ...
+#6 5.948 Unpacking openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~deb12u1) ...
+#6 7.771 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#6 7.774 Setting up libgraphite2-3:amd64 (1.3.14-1+deb12u1) ...
+#6 7.778 Setting up liblcms2-2:amd64 (2.14-2+deb12u1) ...
+#6 7.782 Setting up java-common (0.74) ...
+#6 7.791 Setting up libglib2.0-0:amd64 (2.74.6-2+deb12u9) ...
+#6 7.797 No schema files found: doing nothing.
+#6 7.801 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#6 7.804 Setting up libasound2-data (1.2.8-1) ...
+#6 7.806 Setting up libjpeg62-turbo:amd64 (1:2.1.5-2) ...
+#6 7.810 Setting up libnspr4:amd64 (2:4.35-1) ...
+#6 7.813 Setting up libavahi-common-data:amd64 (0.8-10+deb12u1) ...
+#6 7.815 Setting up libdbus-1-3:amd64 (1.14.10-1~deb12u1) ...
+#6 7.819 Setting up libpng16-16:amd64 (1.6.39-2+deb12u6) ...
+#6 7.821 Setting up fonts-dejavu-core (2.37-6) ...
+#6 7.839 Setting up libpcsclite1:amd64 (1.9.9-2) ...
+#6 7.843 Setting up libasound2:amd64 (1.2.8-1+b1) ...
+#6 7.846 Setting up ca-certificates-java (20230710~deb12u1) ...
+#6 7.855 No JRE found. Skipping Java certificates setup.
+#6 7.856 Setting up fontconfig-config (2.14.1-4) ...
+#6 7.910 debconf: unable to initialize frontend: Dialog
+#6 7.910 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 7.910 debconf: falling back to frontend: Readline
+#6 7.910 debconf: unable to initialize frontend: Readline
+#6 7.910 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#6 7.910 debconf: falling back to frontend: Teletype
+#6 8.026 Setting up libavahi-common3:amd64 (0.8-10+deb12u1) ...
+#6 8.029 Setting up libnss3:amd64 (2:3.87.1-1+deb12u4) ...
+#6 8.032 Setting up libfreetype6:amd64 (2.12.1+dfsg-5+deb12u4) ...
+#6 8.035 Setting up libharfbuzz0b:amd64 (6.0.0+dfsg-3) ...
+#6 8.039 Setting up libfontconfig1:amd64 (2.14.1-4) ...
+#6 8.043 Setting up libavahi-client3:amd64 (0.8-10+deb12u1) ...
+#6 8.047 Setting up libcups2:amd64 (2.4.2-3+deb12u9) ...
+#6 8.051 Setting up openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~deb12u1) ...
+#6 8.084 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/bin/java to provide /usr/bin/java (java) in auto mode
+#6 8.086 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/bin/jpackage to provide /usr/bin/jpackage (jpackage) in auto mode
+#6 8.092 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/bin/keytool to provide /usr/bin/keytool (keytool) in auto mode
+#6 8.094 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/bin/rmiregistry to provide /usr/bin/rmiregistry (rmiregistry) in auto mode
+#6 8.097 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/lib/jexec to provide /usr/bin/jexec (jexec) in auto mode
+#6 8.104 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#6 8.112 Processing triggers for ca-certificates-java (20230710~deb12u1) ...
+#6 8.284 Adding debian:ACCVRAIZ1.pem
+#6 8.285 Adding debian:AC_RAIZ_FNMT-RCM.pem
+#6 8.300 Adding debian:AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem
+#6 8.300 Adding debian:ANF_Secure_Server_Root_CA.pem
+#6 8.300 Adding debian:Actalis_Authentication_Root_CA.pem
+#6 8.301 Adding debian:AffirmTrust_Commercial.pem
+#6 8.302 Adding debian:AffirmTrust_Networking.pem
+#6 8.303 Adding debian:AffirmTrust_Premium.pem
+#6 8.304 Adding debian:AffirmTrust_Premium_ECC.pem
+#6 8.305 Adding debian:Amazon_Root_CA_1.pem
+#6 8.306 Adding debian:Amazon_Root_CA_2.pem
+#6 8.307 Adding debian:Amazon_Root_CA_3.pem
+#6 8.307 Adding debian:Amazon_Root_CA_4.pem
+#6 8.308 Adding debian:Atos_TrustedRoot_2011.pem
+#6 8.309 Adding debian:Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem
+#6 8.313 Adding debian:Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem
+#6 8.315 Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem
+#6 8.316 Adding debian:BJCA_Global_Root_CA1.pem
+#6 8.317 Adding debian:BJCA_Global_Root_CA2.pem
+#6 8.318 Adding debian:Baltimore_CyberTrust_Root.pem
+#6 8.319 Adding debian:Buypass_Class_2_Root_CA.pem
+#6 8.321 Adding debian:Buypass_Class_3_Root_CA.pem
+#6 8.322 Adding debian:CA_Disig_Root_R2.pem
+#6 8.324 Adding debian:CFCA_EV_ROOT.pem
+#6 8.325 Adding debian:COMODO_Certification_Authority.pem
+#6 8.325 Adding debian:COMODO_ECC_Certification_Authority.pem
+#6 8.327 Adding debian:COMODO_RSA_Certification_Authority.pem
+#6 8.327 Adding debian:Certainly_Root_E1.pem
+#6 8.328 Adding debian:Certainly_Root_R1.pem
+#6 8.330 Adding debian:Certigna.pem
+#6 8.331 Adding debian:Certigna_Root_CA.pem
+#6 8.332 Adding debian:Certum_EC-384_CA.pem
+#6 8.333 Adding debian:Certum_Trusted_Network_CA.pem
+#6 8.336 Adding debian:Certum_Trusted_Network_CA_2.pem
+#6 8.336 Adding debian:Certum_Trusted_Root_CA.pem
+#6 8.336 Adding debian:CommScope_Public_Trust_ECC_Root-01.pem
+#6 8.337 Adding debian:CommScope_Public_Trust_ECC_Root-02.pem
+#6 8.339 Adding debian:CommScope_Public_Trust_RSA_Root-01.pem
+#6 8.341 Adding debian:CommScope_Public_Trust_RSA_Root-02.pem
+#6 8.342 Adding debian:D-TRUST_BR_Root_CA_1_2020.pem
+#6 8.344 Adding debian:D-TRUST_BR_Root_CA_2_2023.pem
+#6 8.345 Adding debian:D-TRUST_EV_Root_CA_1_2020.pem
+#6 8.346 Adding debian:D-TRUST_EV_Root_CA_2_2023.pem
+#6 8.347 Adding debian:D-TRUST_Root_Class_3_CA_2_2009.pem
+#6 8.348 Adding debian:D-TRUST_Root_Class_3_CA_2_EV_2009.pem
+#6 8.349 Adding debian:DigiCert_Assured_ID_Root_CA.pem
+#6 8.350 Adding debian:DigiCert_Assured_ID_Root_G2.pem
+#6 8.350 Adding debian:DigiCert_Assured_ID_Root_G3.pem
+#6 8.351 Adding debian:DigiCert_Global_Root_CA.pem
+#6 8.352 Adding debian:DigiCert_Global_Root_G2.pem
+#6 8.352 Adding debian:DigiCert_Global_Root_G3.pem
+#6 8.353 Adding debian:DigiCert_High_Assurance_EV_Root_CA.pem
+#6 8.354 Adding debian:DigiCert_TLS_ECC_P384_Root_G5.pem
+#6 8.354 Adding debian:DigiCert_TLS_RSA4096_Root_G5.pem
+#6 8.355 Adding debian:DigiCert_Trusted_Root_G4.pem
+#6 8.356 Adding debian:Entrust.net_Premium_2048_Secure_Server_CA.pem
+#6 8.358 Adding debian:Entrust_Root_Certification_Authority.pem
+#6 8.358 Adding debian:Entrust_Root_Certification_Authority_-_EC1.pem
+#6 8.358 Adding debian:Entrust_Root_Certification_Authority_-_G2.pem
+#6 8.358 Adding debian:FIRMAPROFESIONAL_CA_ROOT-A_WEB.pem
+#6 8.359 Adding debian:GDCA_TrustAUTH_R5_ROOT.pem
+#6 8.361 Adding debian:GLOBALTRUST_2020.pem
+#6 8.361 Adding debian:GTS_Root_R1.pem
+#6 8.362 Adding debian:GTS_Root_R2.pem
+#6 8.363 Adding debian:GTS_Root_R3.pem
+#6 8.363 Adding debian:GTS_Root_R4.pem
+#6 8.366 Adding debian:GlobalSign_ECC_Root_CA_-_R4.pem
+#6 8.366 Adding debian:GlobalSign_ECC_Root_CA_-_R5.pem
+#6 8.366 Adding debian:GlobalSign_Root_CA.pem
+#6 8.366 Adding debian:GlobalSign_Root_CA_-_R3.pem
+#6 8.366 Adding debian:GlobalSign_Root_CA_-_R6.pem
+#6 8.366 Adding debian:GlobalSign_Root_E46.pem
+#6 8.367 Adding debian:GlobalSign_Root_R46.pem
+#6 8.368 Adding debian:Go_Daddy_Class_2_CA.pem
+#6 8.369 Adding debian:Go_Daddy_Root_Certificate_Authority_-_G2.pem
+#6 8.369 Adding debian:HARICA_TLS_ECC_Root_CA_2021.pem
+#6 8.370 Adding debian:HARICA_TLS_RSA_Root_CA_2021.pem
+#6 8.371 Adding debian:Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem
+#6 8.372 Adding debian:Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem
+#6 8.372 Adding debian:HiPKI_Root_CA_-_G1.pem
+#6 8.373 Adding debian:Hongkong_Post_Root_CA_3.pem
+#6 8.374 Adding debian:ISRG_Root_X1.pem
+#6 8.375 Adding debian:ISRG_Root_X2.pem
+#6 8.380 Adding debian:IdenTrust_Commercial_Root_CA_1.pem
+#6 8.380 Adding debian:IdenTrust_Public_Sector_Root_CA_1.pem
+#6 8.380 Adding debian:Izenpe.com.pem
+#6 8.380 Adding debian:Microsec_e-Szigno_Root_CA_2009.pem
+#6 8.380 Adding debian:Microsoft_ECC_Root_Certificate_Authority_2017.pem
+#6 8.380 Adding debian:Microsoft_RSA_Root_Certificate_Authority_2017.pem
+#6 8.380 Adding debian:NAVER_Global_Root_Certification_Authority.pem
+#6 8.384 Adding debian:NetLock_Arany_=Class_Gold=_Főtanúsítvány.pem
+#6 8.385 Adding debian:OISTE_WISeKey_Global_Root_GB_CA.pem
+#6 8.386 Adding debian:OISTE_WISeKey_Global_Root_GC_CA.pem
+#6 8.387 Adding debian:QuoVadis_Root_CA_1_G3.pem
+#6 8.392 Adding debian:QuoVadis_Root_CA_2.pem
+#6 8.392 Adding debian:QuoVadis_Root_CA_2_G3.pem
+#6 8.392 Adding debian:QuoVadis_Root_CA_3.pem
+#6 8.392 Adding debian:QuoVadis_Root_CA_3_G3.pem
+#6 8.392 Adding debian:SSL.com_EV_Root_Certification_Authority_ECC.pem
+#6 8.393 Adding debian:SSL.com_EV_Root_Certification_Authority_RSA_R2.pem
+#6 8.393 Adding debian:SSL.com_Root_Certification_Authority_ECC.pem
+#6 8.394 Adding debian:SSL.com_Root_Certification_Authority_RSA.pem
+#6 8.395 Adding debian:SSL.com_TLS_ECC_Root_CA_2022.pem
+#6 8.396 Adding debian:SSL.com_TLS_RSA_Root_CA_2022.pem
+#6 8.396 Adding debian:SZAFIR_ROOT_CA2.pem
+#6 8.396 Adding debian:Sectigo_Public_Server_Authentication_Root_E46.pem
+#6 8.397 Adding debian:Sectigo_Public_Server_Authentication_Root_R46.pem
+#6 8.400 Adding debian:SecureSign_Root_CA12.pem
+#6 8.400 Adding debian:SecureSign_Root_CA14.pem
+#6 8.400 Adding debian:SecureSign_Root_CA15.pem
+#6 8.400 Adding debian:SecureTrust_CA.pem
+#6 8.400 Adding debian:Secure_Global_CA.pem
+#6 8.401 Adding debian:Security_Communication_ECC_RootCA1.pem
+#6 8.402 Adding debian:Security_Communication_RootCA2.pem
+#6 8.402 Adding debian:Starfield_Class_2_CA.pem
+#6 8.404 Adding debian:Starfield_Root_Certificate_Authority_-_G2.pem
+#6 8.404 Adding debian:Starfield_Services_Root_Certificate_Authority_-_G2.pem
+#6 8.404 Adding debian:SwissSign_Gold_CA_-_G2.pem
+#6 8.404 Adding debian:T-TeleSec_GlobalRoot_Class_2.pem
+#6 8.405 Adding debian:T-TeleSec_GlobalRoot_Class_3.pem
+#6 8.405 Adding debian:TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem
+#6 8.406 Adding debian:TWCA_CYBER_Root_CA.pem
+#6 8.407 Adding debian:TWCA_Global_Root_CA.pem
+#6 8.408 Adding debian:TWCA_Root_Certification_Authority.pem
+#6 8.408 Adding debian:Telekom_Security_TLS_ECC_Root_2020.pem
+#6 8.409 Adding debian:Telekom_Security_TLS_RSA_Root_2023.pem
+#6 8.410 Adding debian:TeliaSonera_Root_CA_v1.pem
+#6 8.411 Adding debian:Telia_Root_CA_v2.pem
+#6 8.411 Adding debian:TrustAsia_Global_Root_CA_G3.pem
+#6 8.412 Adding debian:TrustAsia_Global_Root_CA_G4.pem
+#6 8.413 Adding debian:Trustwave_Global_Certification_Authority.pem
+#6 8.413 Adding debian:Trustwave_Global_ECC_P256_Certification_Authority.pem
+#6 8.413 Adding debian:Trustwave_Global_ECC_P384_Certification_Authority.pem
+#6 8.415 Adding debian:TunTrust_Root_CA.pem
+#6 8.415 Adding debian:UCA_Extended_Validation_Root.pem
+#6 8.416 Adding debian:UCA_Global_G2_Root.pem
+#6 8.420 Adding debian:USERTrust_ECC_Certification_Authority.pem
+#6 8.420 Adding debian:USERTrust_RSA_Certification_Authority.pem
+#6 8.420 Adding debian:XRamp_Global_CA_Root.pem
+#6 8.420 Adding debian:certSIGN_ROOT_CA.pem
+#6 8.426 Adding debian:certSIGN_Root_CA_G2.pem
+#6 8.427 Adding debian:e-Szigno_Root_CA_2017.pem
+#6 8.428 Adding debian:ePKI_Root_Certification_Authority.pem
+#6 8.429 Adding debian:emSign_ECC_Root_CA_-_C3.pem
+#6 8.430 Adding debian:emSign_Root_CA_-_C1.pem
+#6 8.430 Adding debian:emSign_Root_CA_-_G1.pem
+#6 8.431 Adding debian:vTrus_ECC_Root_CA.pem
+#6 8.432 Adding debian:vTrus_Root_CA.pem
+#6 8.451 done.
+#6 DONE 8.5s
+
+#7 [batch-base 3/3] RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir uv==0.13.7
+#7 2.944 Collecting uv==0.13.7
+#7 3.056   Downloading uv-0.13.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#7 3.081 Downloading uv-0.13.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.2 MB)
+#7 3.513    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.2/17.2 MB 67.9 MB/s eta 0:00:00
+#7 3.590 Installing collected packages: uv
+#7 3.790 Successfully installed uv-0.13.7
+#7 3.791 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 3.932 
+#7 3.932 [notice] A new release of pip is available: 24.0 -> 26.3
+#7 3.932 [notice] To update, run: pip install --upgrade pip
+#7 DONE 4.1s
+
+#8 [stage-1 1/4] WORKDIR /opt/deps
+#8 DONE 0.4s
+
+#9 [stage-1 2/4] COPY pyproject.toml uv.lock ./
+#9 DONE 0.4s
+
+#10 [stage-1 3/4] RUN --mount=type=secret,id=proxy_ca,required=true,mode=0444 SSL_CERT_FILE=/run/secrets/proxy_ca uv sync --locked --group batch --link-mode copy
+#10 0.613 Using CPython 3.11.18 interpreter at: /usr/local/bin/python3
+#10 0.613 Creating virtual environment at: .venv
+#10 0.616 Resolved 102 packages in 1ms
+#10 1.225 Downloading scikit-learn (9.3MiB)
+#10 1.239 Downloading numpy (16.1MiB)
+#10 1.239 Downloading ruff (10.2MiB)
+#10 1.239 Downloading pandas (12.2MiB)
+#10 1.247 Downloading virtualenv (5.5MiB)
+#10 1.276 Downloading streamlit (10.7MiB)
+#10 1.323 Downloading pyarrow (52.5MiB)
+#10 1.323 Downloading pillow (6.8MiB)
+#10 1.323 Downloading pydeck (10.9MiB)
+#10 1.323 Downloading pydantic-core (2.2MiB)
+#10 1.323 Downloading pygments (1.2MiB)
+#10 1.328 Downloading psycopg-binary (3.8MiB)
+#10 1.328 Downloading black (1.7MiB)
+#10 1.433 Downloading scipy (33.7MiB)
+#10 2.523  Downloaded numpy
+#10 2.603  Downloaded pandas
+#10 2.935  Downloaded pydeck
+#10 3.229  Downloaded streamlit
+#10 3.658  Downloaded ruff
+#10 3.780  Downloaded scikit-learn
+#10 3.952  Downloaded pillow
+#10 4.145  Downloaded virtualenv
+#10 4.171  Downloaded psycopg-binary
+#10 4.208  Downloaded pydantic-core
+#10 4.238  Downloaded black
+#10 4.242  Downloaded pygments
+#10 4.271  Downloaded pyarrow
+#10 5.366  Downloaded scipy
+#10 8.546    Building pyspark==3.5.3
+#10 18.00       Built pyspark==3.5.3
+#10 18.48 Prepared 72 packages in 17.86s
+#10 19.23 Installed 72 packages in 745ms
+#10 19.23  + altair==6.3.0
+#10 19.23  + annotated-doc==0.0.7
+#10 19.23  + annotated-types==0.8.0
+#10 19.23  + anyio==4.16.0
+#10 19.23  + attrs==26.1.0
+#10 19.23  + black==25.12.0
+#10 19.23  + certifi==2026.11.20
+#10 19.23  + cfgv==3.5.0
+#10 19.23  + charset-normalizer==3.5.3
+#10 19.23  + click==8.5.1
+#10 19.23  + distlib==0.4.4
+#10 19.23  + fastapi==0.165.0
+#10 19.23  + filelock==4.3.0
+#10 19.23  + h11==0.16.0
+#10 19.23  + httpcore==1.0.9
+#10 19.23  + httpx==0.28.1
+#10 19.23  + identify==2.6.20
+#10 19.23  + idna==3.20
+#10 19.23  + iniconfig==2.3.1
+#10 19.23  + itsdangerous==2.2.0
+#10 19.23  + jinja2==3.1.6
+#10 19.23  + joblib==1.5.2
+#10 19.23  + jsonschema==4.26.0
+#10 19.23  + jsonschema-specifications==2025.9.1
+#10 19.23  + markupsafe==3.0.4
+#10 19.23  + mypy-extensions==1.2.0
+#10 19.23  + narwhals==2.29.0
+#10 19.23  + nodeenv==1.12.0
+#10 19.23  + numpy==2.4.6
+#10 19.23  + opentelemetry-api==1.45.2
+#10 19.23  + packaging==26.3
+#10 19.23  + pandas==2.3.3
+#10 19.23  + pathspec==0.12.1
+#10 19.23  + pillow==13.0.0
+#10 19.23  + platformdirs==4.14.8
+#10 19.23  + pluggy==1.7.0
+#10 19.23  + pre-commit==4.7.0
+#10 19.23  + protobuf==6.33.6
+#10 19.23  + psycopg==3.3.9
+#10 19.23  + psycopg-binary==3.3.9
+#10 19.23  + py4j==0.10.9.7
+#10 19.23  + pyarrow==26.0.1
+#10 19.23  + pydantic==2.14.4
+#10 19.23  + pydantic-core==2.50.5
+#10 19.23  + pydeck==0.9.3
+#10 19.23  + pygments==2.21.0
+#10 19.23  + pyspark==3.5.3
+#10 19.23  + pytest==9.2.0
+#10 19.23  + python-dateutil==2.9.0.post0
+#10 19.23  + python-discovery==1.9.6
+#10 19.23  + python-multipart==0.0.34
+#10 19.23  + pytokens==0.4.1
+#10 19.23  + pytz==2026.6
+#10 19.23  + pyyaml==6.0.4
+#10 19.23  + referencing==0.37.0
+#10 19.23  + requests==2.34.2
+#10 19.23  + rpds-py==2026.9.1
+#10 19.23  + ruff==0.17.6
+#10 19.23  + scikit-learn==1.7.2
+#10 19.23  + scipy==1.17.1
+#10 19.23  + six==1.17.0
+#10 19.23  + starlette==1.10.0
+#10 19.23  + streamlit==1.67.0
+#10 19.23  + threadpoolctl==3.6.0
+#10 19.23  + typing-extensions==4.16.0
+#10 19.23  + typing-inspection==0.4.5
+#10 19.23  + tzdata==2026.6
+#10 19.23  + urllib3==2.8.0
+#10 19.23  + uvicorn==0.54.0
+#10 19.23  + virtualenv==21.15.12
+#10 19.23  + watchdog==7.1.1
+#10 19.23  + websockets==17.4
+#10 DONE 19.2s
+
+#11 [stage-1 4/4] WORKDIR /workspace
+#11 DONE 3.4s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 8.4s done
+#12 writing image sha256:1b9caceb7bf085b56406b8f27c3beb2f7120536e08354f236dd53f1619744d42 done
+#12 naming to docker.io/library/telco-delivery-batch:delivery-290f9141 done
+#12 DONE 8.4s

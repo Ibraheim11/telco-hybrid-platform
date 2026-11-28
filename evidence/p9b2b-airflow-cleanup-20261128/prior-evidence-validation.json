@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python",
+    "/tmp/telco_prior_evidence.py"
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:35:53.667089+00:00",
+  "finished_at_utc": "2026-11-28T18:35:53.711165+00:00",
+  "exit_code": 0,
+  "output": "{\n  \"verified_inventory_entries\": 29,\n  \"inventory_sha256\": \"dce0eb32936d700bd9f981b750e5d7149ae4ed3d6f7d313fd6dfcfb9737c3816\",\n  \"unmodified_provenance_addendum_outside_original_inventory\": \"PROVENANCE.md\",\n  \"secret_pattern_findings\": [],\n  \"scope\": \"limited recognizable secret patterns; no claim of exhaustive secret detection\",\n  \"missing_failure_directories\": \"All four p9b2b directories named in request are absent and cannot be reviewed or recovered here\",\n  \"reused_results\": {\n    \"raw_customers\": 80,\n    \"raw_daily_activity\": 160,\n    \"gold_features\": 80,\n    \"dbt_build\": \"43/43\",\n    \"dbt_tests\": \"40/40\",\n    \"scope\": \"previous committed synthetic integration only; no new SQL/dbt/model execution\"\n  }\n}\n"
+}

@@ -1,0 +1,228 @@
+..................s..................FF..............FF................. [ 17%]
+..F...............................................................s..... [ 35%]
+....................................s................................... [ 52%]
+............................................ssss........s...........ssss [ 70%]
+ss..............s....................................................... [ 87%]
+...................................................                      [100%]
+=================================== FAILURES ===================================
+__________________ test_launch_consumes_overall_budget[False] __________________
+
+runner = <module 'telco_airflow.runner' from '/workspace/telco-hybrid-platform/dags/telco_airflow/runner.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0bac094590>
+exhausted = False
+
+    @pytest.mark.parametrize("exhausted", [False, True])
+    def test_launch_consumes_overall_budget(runner, monkeypatch, exhausted):
+        clock = [0.0]
+        cid = "b" * 64
+        monkeypatch.setattr(runner.time, "monotonic", lambda: clock[0])
+        monkeypatch.setattr(runner, "preflight", Mock(return_value="engine"))
+        monkeypatch.setattr(runner, "workload_container", Mock(return_value=cid))
+        cleanup = Mock()
+        monkeypatch.setattr(runner, "cleanup_workload", cleanup)
+        launches, executions = [], []
+    
+        def command(args, **kwargs):
+            if "--images" in args:
+                return "image"
+            if "run" in args:
+                launches.append(kwargs["timeout"])
+                clock[0] = 90 if exhausted else 40
+                return cid
+            if "exec" in args:
+                executions.append(kwargs["timeout"])
+    
+        monkeypatch.setattr(runner, "command", command)
+        if exhausted:
+            with pytest.raises(TimeoutError, match="deadline"):
+                runner.run_workload(
+                    "ml",
+                    "ml",
+                    ("python", "-m", "ml.train"),
+                    timeout=90,
+                    lifecycle=runner.WorkloadLifecycle(),
+                )
+            assert runner.lease_path().exists()
+            cleanup.assert_not_called()
+            assert not executions
+        else:
+            runner.run_workload(
+                "ml",
+                "ml",
+                ("python", "-m", "ml.train"),
+                timeout=90,
+                lifecycle=runner.WorkloadLifecycle(),
+            )
+            assert executions == [50]
+            assert not runner.lease_path().exists()
+>       assert launches == [60]
+E       assert [90.0] == [60]
+E         
+E         At index 0 diff: 90.0 != 60
+E         Use -v to get more diff
+
+tests/test_airflow_orchestration.py:444: AssertionError
+__________________ test_launch_consumes_overall_budget[True] ___________________
+
+runner = <module 'telco_airflow.runner' from '/workspace/telco-hybrid-platform/dags/telco_airflow/runner.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0bac094110>
+exhausted = True
+
+    @pytest.mark.parametrize("exhausted", [False, True])
+    def test_launch_consumes_overall_budget(runner, monkeypatch, exhausted):
+        clock = [0.0]
+        cid = "b" * 64
+        monkeypatch.setattr(runner.time, "monotonic", lambda: clock[0])
+        monkeypatch.setattr(runner, "preflight", Mock(return_value="engine"))
+        monkeypatch.setattr(runner, "workload_container", Mock(return_value=cid))
+        cleanup = Mock()
+        monkeypatch.setattr(runner, "cleanup_workload", cleanup)
+        launches, executions = [], []
+    
+        def command(args, **kwargs):
+            if "--images" in args:
+                return "image"
+            if "run" in args:
+                launches.append(kwargs["timeout"])
+                clock[0] = 90 if exhausted else 40
+                return cid
+            if "exec" in args:
+                executions.append(kwargs["timeout"])
+    
+        monkeypatch.setattr(runner, "command", command)
+        if exhausted:
+            with pytest.raises(TimeoutError, match="deadline"):
+                runner.run_workload(
+                    "ml",
+                    "ml",
+                    ("python", "-m", "ml.train"),
+                    timeout=90,
+                    lifecycle=runner.WorkloadLifecycle(),
+                )
+            assert runner.lease_path().exists()
+            cleanup.assert_not_called()
+            assert not executions
+        else:
+            runner.run_workload(
+                "ml",
+                "ml",
+                ("python", "-m", "ml.train"),
+                timeout=90,
+                lifecycle=runner.WorkloadLifecycle(),
+            )
+            assert executions == [50]
+            assert not runner.lease_path().exists()
+>       assert launches == [60]
+E       assert [90.0] == [60]
+E         
+E         At index 0 diff: 90.0 != 60
+E         Use -v to get more diff
+
+tests/test_airflow_orchestration.py:444: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    root:runner.py:446 Launch outcome uncertain; workload ownership retained
+_____________ test_timed_out_removal_observes_without_retry[False] _____________
+
+runner = <module 'telco_airflow.runner' from '/workspace/telco-hybrid-platform/dags/telco_airflow/runner.py'>
+cleanup_engine = ({'engine': 'engine', 'project': 'fixture', 'named': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...bbbbbbb', ...}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb')
+late = False
+
+    @pytest.mark.parametrize("late", [False, True])
+    def test_timed_out_removal_observes_without_retry(runner, cleanup_engine, late):
+        state, token, cid = cleanup_engine
+        state.update(remove="timeout", late=late)
+        if late:
+            runner.recover_workload()
+            assert not runner.lease_path().exists()
+        else:
+            with pytest.raises(subprocess.TimeoutExpired):
+                runner.recover_workload()
+            assert runner.lease_path().exists()
+        assert sum(args[1] == "rm" for args, _ in state["calls"]) == 1
+        removal_index = next(
+            i for i, (args, _) in enumerate(state["calls"]) if args[1] == "rm"
+        )
+        assert all(0 < timeout <= 2 for _, timeout in state["calls"][removal_index + 1 :])
+>       assert state["clock"] <= 130
+E       assert 243.0 <= 130
+
+tests/test_airflow_orchestration.py:590: AssertionError
+_____________ test_timed_out_removal_observes_without_retry[True] ______________
+
+runner = <module 'telco_airflow.runner' from '/workspace/telco-hybrid-platform/dags/telco_airflow/runner.py'>
+cleanup_engine = ({'engine': 'engine', 'project': 'fixture', 'named': '', 'exact': '', ...}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb')
+late = True
+
+    @pytest.mark.parametrize("late", [False, True])
+    def test_timed_out_removal_observes_without_retry(runner, cleanup_engine, late):
+        state, token, cid = cleanup_engine
+        state.update(remove="timeout", late=late)
+        if late:
+            runner.recover_workload()
+            assert not runner.lease_path().exists()
+        else:
+            with pytest.raises(subprocess.TimeoutExpired):
+                runner.recover_workload()
+            assert runner.lease_path().exists()
+        assert sum(args[1] == "rm" for args, _ in state["calls"]) == 1
+        removal_index = next(
+            i for i, (args, _) in enumerate(state["calls"]) if args[1] == "rm"
+        )
+        assert all(0 < timeout <= 2 for _, timeout in state["calls"][removal_index + 1 :])
+>       assert state["clock"] <= 130
+E       assert 241.0 <= 130
+
+tests/test_airflow_orchestration.py:590: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  root:runner.py:289 Late workload removal verified for bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+_____________ test_reconciliation_deadline_bounds_metadata_queries _____________
+
+runner = <module 'telco_airflow.runner' from '/workspace/telco-hybrid-platform/dags/telco_airflow/runner.py'>
+cleanup_engine = ({'engine': 'engine', 'project': 'fixture', 'named': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...bbbbbbb', ...}, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0babe86810>
+
+    def test_reconciliation_deadline_bounds_metadata_queries(
+        runner, cleanup_engine, monkeypatch
+    ):
+        state, token, cid = cleanup_engine
+        state["remove"] = "timeout"
+        original = runner.command
+    
+        def slow_query(args, *, timeout=20):
+            if args[1] != "rm" and state["clock"] >= 120:
+                state["clock"] += timeout
+            return original(args, timeout=timeout)
+    
+        monkeypatch.setattr(runner, "command", slow_query)
+        with pytest.raises(TimeoutError, match="deadline"):
+            runner.recover_workload()
+>       assert state["clock"] == 130
+E       assert 250.0 == 130
+
+tests/test_airflow_orchestration.py:731: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /workspace/telco-hybrid-platform/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_airflow_orchestration.py:240: could not import 'airflow': No module named 'airflow'
+SKIPPED [1] tests/test_api.py:294: Requires fresh disposable PostgreSQL with explicit settings
+SKIPPED [1] tests/test_foundation.py:113: Instructor inputs distributed separately; restore locally first
+SKIPPED [1] tests/test_raw_ingestion.py:19: Set TELCO_TEST_POSTGRES=1 with explicit database settings
+SKIPPED [1] tests/test_raw_ingestion.py:33: Set TELCO_TEST_POSTGRES=1 with explicit database settings
+SKIPPED [1] tests/test_raw_ingestion.py:45: Set TELCO_TEST_POSTGRES=1 with explicit database settings
+SKIPPED [1] tests/test_raw_ingestion.py:56: Set TELCO_TEST_POSTGRES=1 with explicit database settings
+SKIPPED [1] tests/test_scoring_worker.py:217: Enable only with a fresh disposable PostgreSQL database
+SKIPPED [1] tests/test_spark_batch.py:26: Set TELCO_TEST_SPARK=1 in a Java/PySpark environment
+SKIPPED [1] tests/test_spark_batch.py:41: Set TELCO_TEST_SPARK=1 in a Java/PySpark environment
+SKIPPED [3] tests/test_spark_batch.py:50: Set TELCO_TEST_SPARK=1 in a Java/PySpark environment
+SKIPPED [1] tests/test_spark_batch.py:59: Set TELCO_TEST_SPARK=1 in a Java/PySpark environment
+SKIPPED [1] tests/test_spark_streaming.py:107: Requires a disposable Kafka topic and pristine PostgreSQL database
+FAILED tests/test_airflow_orchestration.py::test_launch_consumes_overall_budget[False]
+FAILED tests/test_airflow_orchestration.py::test_launch_consumes_overall_budget[True]
+FAILED tests/test_airflow_orchestration.py::test_timed_out_removal_observes_without_retry[False]
+FAILED tests/test_airflow_orchestration.py::test_timed_out_removal_observes_without_retry[True]
+FAILED tests/test_airflow_orchestration.py::test_reconciliation_deadline_bounds_metadata_queries
+5 failed, 391 passed, 15 skipped, 1 warning in 8.25s

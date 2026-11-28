@@ -1,0 +1,32 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--group",
+    "streaming",
+    "--group",
+    "ml",
+    "python",
+    "-m",
+    "black",
+    "--check",
+    "."
+  ],
+  "cwd": "/workspace/telco-hybrid-platform",
+  "started_at_utc": "2026-11-28T18:52:04.239923+00:00",
+  "finished_at_utc": "2026-11-28T18:52:06.254602+00:00",
+  "exit_code": 0,
+  "seconds": 2.01,
+  "samples": [
+    {
+      "seconds": 0.01,
+      "memory_current_bytes": 6429609984
+    },
+    {
+      "seconds": 1.01,
+      "memory_current_bytes": 6569533440
+    }
+  ],
+  "output_file": "black.txt"
+}
