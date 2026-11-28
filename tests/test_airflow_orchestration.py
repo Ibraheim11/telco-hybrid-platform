@@ -1,6 +1,7 @@
 """Phase 5 tests use isolated files and never run data containers."""
 
 import importlib
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -152,6 +153,7 @@ def test_detached_launch_and_cleanup_preserve_outcome(runner, monkeypatch, failu
 def test_uncertain_launch_retains_ownership_even_if_cleanup_succeeds(
     runner, monkeypatch
 ):
+    monkeypatch.setattr(runner, "reconcile_launch", Mock())
     monkeypatch.setattr(runner, "preflight", Mock(return_value="fixture-engine"))
     monkeypatch.setattr(runner, "cleanup_workload", Mock())
     monkeypatch.setattr(
@@ -176,6 +178,9 @@ def test_uncertain_launch_retains_ownership_even_if_cleanup_succeeds(
     with pytest.raises(RuntimeError, match="Unresolved"):
         runner.ml_pipeline()
     assert runner.lease_path().is_file()
+    runner.cleanup_workload.assert_not_called()
+    runner.reconcile_launch.assert_called_once()
+    assert runner.command.call_count == 3
 
 
 def test_failed_cleanup_and_recovery_hold_admission(runner, monkeypatch):
@@ -300,3 +305,177 @@ def test_airflow_host_config_keeps_global_concurrency_one(tmp_path):
         "LocalExecutor|1|postgresql+psycopg2://"
         "airflow:fixture%23%2F%3F@127.0.0.1:15434/airflow"
     )
+
+
+@pytest.mark.parametrize("value,expected", [("1", 1), ("60", 60), ("300", 300)])
+def test_launch_timeout_bounds(runner, monkeypatch, value, expected):
+    monkeypatch.setenv("TELCO_DOCKER_LAUNCH_TIMEOUT_SECONDS", value)
+    assert runner.launch_timeout() == expected
+
+
+@pytest.mark.parametrize("value", ["0", "301", "-1", "1.5", "", "true", " 60"])
+def test_invalid_launch_timeout(runner, monkeypatch, value):
+    monkeypatch.setenv("TELCO_DOCKER_LAUNCH_TIMEOUT_SECONDS", value)
+    with pytest.raises(ValueError):
+        runner.launch_timeout()
+
+
+@pytest.mark.parametrize(
+    "state",
+    ["created", "running", None, "wrong-token", "wrong-engine", "wrong-project"],
+)
+def test_timeout_reconciliation_never_mutates(runner, monkeypatch, caplog, state):
+    token = "a" * 32
+    cid = "b" * 64
+    runner.write_lease("engine", token)
+    original = runner.lease_path().read_bytes()
+    monkeypatch.setattr(runner.time, "sleep", Mock())
+    calls = []
+
+    def query(args, **kwargs):
+        calls.append(args)
+        assert 0 < kwargs["timeout"] <= 2
+        if args[:2] == ("docker", "info"):
+            return "other" if state == "wrong-engine" else "engine"
+        if "config" in args:
+            return json.dumps({"name": "fixture-project"})
+        if args[:2] == ("docker", "ps"):
+            return cid if state is not None else ""
+        if args[:2] == ("docker", "inspect"):
+            return json.dumps(
+                {
+                    "Id": cid,
+                    "Name": "/" + runner.WORKLOAD_CONTAINER,
+                    "Config": {
+                        "Labels": {
+                            runner.WORKLOAD_LABEL: (
+                                "foreign" if state == "wrong-token" else token
+                            ),
+                            "com.docker.compose.project": (
+                                "foreign"
+                                if state == "wrong-project"
+                                else "fixture-project"
+                            ),
+                        }
+                    },
+                    "State": {"Status": state},
+                }
+            )
+        pytest.fail(str(args))
+
+    monkeypatch.setattr(runner, "command", query)
+    found = runner.reconcile_launch("engine", token, runner.time.monotonic() + 30)
+    assert found == (cid if state in ("created", "running") else None)
+    assert runner.lease_path().read_bytes() == original
+    assert all("exec" not in a and "run" not in a and "rm" not in a for a in calls)
+    with pytest.raises(RuntimeError, match="Unresolved"):
+        runner.ml_pipeline()
+
+
+def test_late_creation_is_observed_without_retry(runner, monkeypatch):
+    token = "a" * 32
+    cid = "b" * 64
+    clock = [0.0]
+    monkeypatch.setattr(runner.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(
+        runner.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds)
+    )
+    queries = Mock(
+        side_effect=[
+            "engine",
+            json.dumps({"name": "fixture"}),
+            "",
+            cid,
+            json.dumps(
+                {
+                    "Id": cid,
+                    "Name": "/" + runner.WORKLOAD_CONTAINER,
+                    "Config": {
+                        "Labels": {
+                            runner.WORKLOAD_LABEL: token,
+                            "com.docker.compose.project": "fixture",
+                        }
+                    },
+                    "State": {"Status": "created"},
+                }
+            ),
+        ]
+    )
+    monkeypatch.setattr(runner, "command", queries)
+    assert runner.reconcile_launch("engine", token, 5) == cid
+    assert clock[0] == 1
+    assert queries.call_count == 5
+
+
+@pytest.mark.parametrize("exhausted", [False, True])
+def test_launch_consumes_overall_budget(runner, monkeypatch, exhausted):
+    clock = [0.0]
+    cid = "b" * 64
+    monkeypatch.setattr(runner.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(runner, "preflight", Mock(return_value="engine"))
+    monkeypatch.setattr(runner, "workload_container", Mock(return_value=cid))
+    cleanup = Mock()
+    monkeypatch.setattr(runner, "cleanup_workload", cleanup)
+    launches, executions = [], []
+
+    def command(args, **kwargs):
+        if "--images" in args:
+            return "image"
+        if "run" in args:
+            launches.append(kwargs["timeout"])
+            clock[0] = 90 if exhausted else 40
+            return cid
+        if "exec" in args:
+            executions.append(kwargs["timeout"])
+
+    monkeypatch.setattr(runner, "command", command)
+    if exhausted:
+        with pytest.raises(TimeoutError, match="deadline"):
+            runner.run_workload(
+                "ml",
+                "ml",
+                ("python", "-m", "ml.train"),
+                timeout=90,
+                lifecycle=runner.WorkloadLifecycle(),
+            )
+        assert runner.lease_path().exists()
+        cleanup.assert_not_called()
+        assert not executions
+    else:
+        runner.run_workload(
+            "ml",
+            "ml",
+            ("python", "-m", "ml.train"),
+            timeout=90,
+            lifecycle=runner.WorkloadLifecycle(),
+        )
+        assert executions == [50]
+        assert not runner.lease_path().exists()
+    assert launches == [60]
+
+
+def test_reconciliation_exhausted_budget_keeps_lease(runner, monkeypatch):
+    runner.write_lease("engine", "a" * 32)
+    query = Mock()
+    monkeypatch.setattr(runner, "command", query)
+    assert runner.reconcile_launch("engine", "a" * 32, 0) is None
+    query.assert_not_called()
+    assert runner.lease_path().exists()
+
+
+@pytest.mark.parametrize("container_state", ["created", "running"])
+def test_preexisting_container_blocks_launch(runner, monkeypatch, container_state):
+    monkeypatch.setattr(runner, "engine_id", Mock(return_value="engine"))
+    monkeypatch.setattr(runner, "workload_container", Mock(return_value="b" * 64))
+    query = Mock()
+    monkeypatch.setattr(runner, "command", query)
+    with pytest.raises(RuntimeError, match="leftover"):
+        runner.run_workload(
+            "ml",
+            "ml",
+            ("python", "-m", "ml.train"),
+            timeout=90,
+            lifecycle=runner.WorkloadLifecycle(),
+        )
+    query.assert_not_called()
+    assert not runner.lease_path().exists()

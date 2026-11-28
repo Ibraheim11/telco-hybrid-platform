@@ -78,7 +78,7 @@ def available_memory():
             raise RuntimeError("Need at least 1.5 GiB available Windows memory")
 
 
-def workload_container(launch_id=None):
+def workload_container(launch_id=None, *, timeout=20):
     args = (
         "docker",
         "ps",
@@ -89,7 +89,7 @@ def workload_container(launch_id=None):
     )
     if launch_id is not None:
         args += ("--filter", f"label={WORKLOAD_LABEL}={launch_id}")
-    container = command(args)
+    container = command(args, timeout=timeout)
     if container and not re.fullmatch(r"[0-9a-f]{64}", container):
         raise RuntimeError("Unexpected Docker workload ID")
     return container
@@ -218,7 +218,85 @@ def cleanup_workload(engine, token):
         raise RuntimeError("Workload removal could not be verified")
 
 
+def launch_timeout():
+    value = os.environ.get("TELCO_DOCKER_LAUNCH_TIMEOUT_SECONDS", "60")
+    if not re.fullmatch(r"[0-9]+", value) or not 1 <= int(value) <= 300:
+        raise ValueError("TELCO_DOCKER_LAUNCH_TIMEOUT_SECONDS must be 1–300 seconds")
+    return int(value)
+
+
+def remaining_budget(deadline):
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError("Overall workload deadline exhausted")
+    return remaining
+
+
+def reconcile_launch(engine, token, deadline):
+    """Read-only, bounded observation; absence never authorizes retry or cleanup."""
+    end = min(deadline, time.monotonic() + 10)
+
+    def query(args):
+        return command(args, timeout=min(2, remaining_budget(end)))
+
+    try:
+        if query(("docker", "info", "--format", "{{.ID}}")) != engine:
+            raise RuntimeError("Docker engine changed")
+        config = json.loads(query((*COMPOSE, "config", "--format", "json")))
+        project = config["name"]
+        if not isinstance(project, str) or not project:
+            raise ValueError("Missing Compose project")
+        # A daemon create may finish after the client is killed. All observations
+        # stay inside this small budget and cannot start, remove or reuse it.
+        for attempt in range(4):
+            ids = query(
+                (
+                    "docker",
+                    "ps",
+                    "-aq",
+                    "--no-trunc",
+                    "--filter",
+                    f"name=^/{WORKLOAD_CONTAINER}$",
+                )
+            )
+            if ids:
+                if not re.fullmatch(r"[0-9a-f]{64}", ids):
+                    raise ValueError("Unexpected container ID")
+                data = json.loads(
+                    query(("docker", "inspect", "--format", "{{json .}}", ids))
+                )
+                labels = data["Config"]["Labels"]
+                if (
+                    data["Id"] != ids
+                    or data["Name"] != "/" + WORKLOAD_CONTAINER
+                    or labels.get(WORKLOAD_LABEL) != token
+                    or labels.get("com.docker.compose.project") != project
+                ):
+                    raise RuntimeError("Container ownership mismatch")
+                logging.error(
+                    "Uncertain launch: observed owned container %s; "
+                    "state=%s; lease retained",
+                    ids,
+                    data["State"]["Status"],
+                )
+                return ids
+            if attempt < 3:
+                time.sleep(min(1, remaining_budget(end)))
+    except (
+        RuntimeError,
+        TimeoutError,
+        subprocess.TimeoutExpired,
+        ValueError,
+        KeyError,
+        TypeError,
+    ):
+        logging.exception("Launch reconciliation incomplete; lease retained")
+    logging.error("Creation remains unresolved; lease retained; do not retry")
+    return None
+
+
 def run_workload(service, profile, args, *, timeout, lifecycle):
+    startup_timeout = launch_timeout()
     engine = preflight()
     compose = (*COMPOSE, "-f", f"docker-compose.{service}.yml", "--profile", profile)
     image = command((*compose, "config", "--images", service))
@@ -258,22 +336,31 @@ def run_workload(service, profile, args, *, timeout, lifecycle):
                 service,
                 str(timeout + 30),
             ),
-            timeout=min(timeout, 20),
+            timeout=min(startup_timeout, remaining_budget(deadline)),
         )
-        if not container or workload_container(token) != container:
+        remaining_budget(deadline)
+        if (
+            not container
+            or workload_container(token, timeout=min(20, remaining_budget(deadline)))
+            != container
+        ):
             raise RuntimeError("Cannot confirm detached workload ownership")
         confirmed = True
         lifecycle.check_cancelled()
         command(
             ("docker", "exec", container, *args),
-            timeout=max(0, deadline - time.monotonic()),
+            timeout=remaining_budget(deadline),
             capture=False,
         )
+    except subprocess.TimeoutExpired:
+        if not confirmed:
+            reconcile_launch(engine, token, deadline)
+        raise
     finally:
         lifecycle.cleaning = True
         try:
-            cleanup_workload(engine, token)
             if confirmed:
+                cleanup_workload(engine, token)
                 clear_lease()
             else:
                 logging.error("Launch outcome uncertain; workload ownership retained")

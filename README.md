@@ -410,14 +410,32 @@ metadata with `docker compose -f docker-compose.airflow.yml stop airflow-metadat
   the whole stack fits on an 8 GB Windows host. Keep the batch paused until
   WSL interop and memory headroom are confirmed on that host.
 
+### Docker launch timeout
+
+`TELCO_DOCKER_LAUNCH_TIMEOUT_SECONDS` sets the container-launch budget (default
+60 seconds; integer range 1–300). Ordinary Docker metadata queries retain their
+20-second default. Launch and workload execution share the existing overall
+stage deadline: slow launch reduces the time remaining for execution.
+
+A client launch timeout does not cancel a daemon-side create. The launcher
+performs at most ten seconds of read-only reconciliation, further limited by
+the remaining stage budget. It verifies engine identity, exact container name,
+Compose project and launch token and logs a discovered owned container ID.
+It never executes, removes, reuses or retries an uncertain launch. Absence during
+reconciliation is inconclusive; the lease remains and blocks subsequent runs.
+Recovery requires quiescent launch clients and the ownership checks below.
+Cleanup of confirmed workloads retains its existing separate bounded checks.
+
 ### Cancellation and orphan recovery
 
 The launcher records ownership in `$AIRFLOW_HOME/telco-workload-owner.json`
 before Docker creation. It starts an idle, labeled container, verifies its ID,
 and then runs the workload inside it. An independent container lifetime is
-set to the stage timeout plus 30 seconds. On cancellation, timeout, or normal
-exit, cleanup verifies the Docker engine, label and container ID, terminates
-the container, and verifies its removal before clearing the ownership record.
+set to the stage timeout plus 30 seconds. For confirmed launches, cancellation,
+workload timeout and normal exit run cleanup that verifies the Docker engine,
+label and container ID, terminates the container, and verifies its removal before
+clearing the ownership record. Unconfirmed launches retain their lease without
+automatic container removal.
 Cancellation does not undo a model that was already published.
 
 If Docker refuses cleanup, the launch outcome is uncertain, or Airflow is
