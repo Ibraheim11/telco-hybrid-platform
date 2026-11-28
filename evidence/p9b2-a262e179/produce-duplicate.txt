@@ -1,0 +1,3 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:20:40.091079+00:00", "command": ["/tmp/phase9b2-runtime/bin/python", "-m", "kafka_demo.producer", "runtime/event.jsonl", "--max-events", "1"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+INFO Broker acknowledged 1 events
+{"ended_utc": "2026-11-28T12:20:41.093183+00:00", "exit": 0, "status": "PASS", "sampled_cgroup_peak_bytes": 7150297088}

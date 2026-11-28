@@ -1,0 +1,253 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:18:43.375990+00:00", "command": ["/tmp/phase9b2-runtime/bin/python", "-m", "ml.train"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+{
+  "metadata": {
+    "format_version": 1,
+    "model_version": "churn-61bfb02f33624597a66e69f567a00774",
+    "trained_at_utc": "2026-11-28T12:18:48.018415+00:00",
+    "seed": 42,
+    "features": [
+      "region",
+      "plan_type",
+      "contract_type",
+      "age",
+      "tenure_months",
+      "monthly_fee",
+      "autopay",
+      "avg_daily_minutes",
+      "avg_daily_data_gb",
+      "support_calls_30d",
+      "late_payments_30d",
+      "days_since_last_activity"
+    ],
+    "prediction_threshold": 0.5,
+    "risk_boundaries": {
+      "Low": "p < 0.30",
+      "Medium": "0.30 <= p < 0.70",
+      "High": "p >= 0.70"
+    },
+    "versions": {
+      "scikit-learn": "1.7.2",
+      "pandas": "2.3.3",
+      "numpy": "2.4.6",
+      "joblib": "1.5.2",
+      "threadpoolctl": "3.6.0",
+      "psycopg": "3.3.9"
+    },
+    "gold": {
+      "rows": 80,
+      "features": [
+        "region",
+        "plan_type",
+        "contract_type",
+        "age",
+        "tenure_months",
+        "monthly_fee",
+        "autopay",
+        "avg_daily_minutes",
+        "avg_daily_data_gb",
+        "support_calls_30d",
+        "late_payments_30d",
+        "days_since_last_activity"
+      ],
+      "snapshot_date": "2026-11-27",
+      "class_counts": {
+        "0": 60,
+        "1": 20
+      },
+      "missing_values": 0,
+      "categories": {
+        "region": [
+          "Alex",
+          "Cairo",
+          "Delta",
+          "UpperEgypt"
+        ],
+        "plan_type": [
+          "Basic",
+          "Plus",
+          "Premium"
+        ],
+        "contract_type": [
+          "Annual",
+          "Monthly"
+        ]
+      },
+      "recency_sentinel": 30,
+      "caveat": "Loaded Gold only; sentinel 30 is ambiguous with actual 30-day recency."
+    },
+    "gold_fingerprint": "5b45fdf284d25809a64d7f8b62212dedfc5bff568edea2e6671078d260371ea1",
+    "selected_method": "filter",
+    "selection": {
+      "selected_numeric_original_features": [
+        "age",
+        "tenure_months",
+        "autopay",
+        "avg_daily_minutes",
+        "avg_daily_data_gb"
+      ],
+      "selected_original_features": [
+        "region",
+        "plan_type",
+        "contract_type",
+        "age",
+        "tenure_months",
+        "autopay",
+        "avg_daily_minutes",
+        "avg_daily_data_gb"
+      ],
+      "encoded_feature_columns": [
+        "numeric__age",
+        "numeric__tenure_months",
+        "numeric__autopay",
+        "numeric__avg_daily_minutes",
+        "numeric__avg_daily_data_gb",
+        "categorical__region_Alex",
+        "categorical__region_Cairo",
+        "categorical__region_Delta",
+        "categorical__region_UpperEgypt",
+        "categorical__plan_type_Basic",
+        "categorical__plan_type_Plus",
+        "categorical__plan_type_Premium",
+        "categorical__contract_type_Annual",
+        "categorical__contract_type_Monthly"
+      ],
+      "categorical_encoded_columns": [
+        "region_Alex",
+        "region_Cairo",
+        "region_Delta",
+        "region_UpperEgypt",
+        "plan_type_Basic",
+        "plan_type_Plus",
+        "plan_type_Premium",
+        "contract_type_Annual",
+        "contract_type_Monthly"
+      ],
+      "categorical_original_features": [
+        "region",
+        "plan_type",
+        "contract_type"
+      ]
+    },
+    "split": {
+      "strategy": "stratified shuffled 80/20 customer split; sorted input; seed fixed",
+      "train_rows": 64,
+      "test_rows": 16,
+      "train_classes": {
+        "0": 48,
+        "1": 16
+      },
+      "test_classes": {
+        "0": 12,
+        "1": 4
+      },
+      "train_customer_ids": [
+        68,
+        41,
+        26,
+        40,
+        44,
+        53,
+        73,
+        61,
+        55,
+        20,
+        37,
+        42,
+        2,
+        22,
+        7,
+        67,
+        21,
+        6,
+        64,
+        52,
+        71,
+        72,
+        18,
+        8,
+        16,
+        49,
+        33,
+        11,
+        54,
+        62,
+        24,
+        15,
+        36,
+        50,
+        47,
+        17,
+        45,
+        29,
+        1,
+        80,
+        13,
+        59,
+        34,
+        4,
+        78,
+        12,
+        63,
+        23,
+        58,
+        39,
+        46,
+        76,
+        65,
+        70,
+        31,
+        35,
+        5,
+        43,
+        77,
+        74,
+        3,
+        75,
+        9,
+        56
+      ],
+      "test_customer_ids": [
+        51,
+        57,
+        19,
+        25,
+        27,
+        14,
+        60,
+        28,
+        69,
+        10,
+        38,
+        79,
+        66,
+        30,
+        32,
+        48
+      ]
+    },
+    "scope": "Loaded Gold subset only; not full-dataset/production or temporal generalization evidence",
+    "model": "balanced L2 logistic regression; liblinear; C=1; max_iter=1000; single native thread"
+  },
+  "heldout": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "average_precision": 1.0,
+    "confusion_matrix": [
+      [
+        12,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "metric_notes": "PR-AUC is trapezoidal precision-recall area; average precision is separate. ROC/PR areas null without both classes; undefined precision/recall/F1 use zero."
+  },
+  "reload_verified": true
+}
+{"ended_utc": "2026-11-28T12:18:48.395745+00:00", "exit": 0, "status": "PASS", "sampled_cgroup_peak_bytes": 7836884992}

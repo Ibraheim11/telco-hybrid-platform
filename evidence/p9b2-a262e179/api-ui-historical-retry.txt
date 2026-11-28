@@ -1,0 +1,585 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:19:28.395654+00:00", "command": ["/tmp/phase9b2-runtime/bin/python", "/tmp/phase9b2_verify.py"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+{"sql": "SELECT count(*) FROM raw.customers", "result": [[80]]}
+{"sql": "SELECT count(*) FROM raw.daily_activity", "result": [[160]]}
+{"sql": "SELECT count(*) FROM analytics.customer_churn_features", "result": [[80]]}
+{"sql": "SELECT * FROM analytics.customer_churn_features ORDER BY customer_id LIMIT 2", "result": [[1, "2026-11-27", "Alex", "Plus", "Monthly", 26, 2, "101.00", 1, 11.0, 1.1, 0, 0, 0, 0], [2, "2026-11-27", "Delta", "Premium", "Annual", 27, 3, "102.00", 0, 12.0, 2.1, 0, 0, 0, 0]]}
+{"sql": "SELECT * FROM raw.live_events ORDER BY event_id", "result": []}
+{"sql": "SELECT * FROM serving.predictions ORDER BY customer_id", "result": []}
+{"source": "activity_2026-11-26.csv", "sha256": "cffafe06caf4f0f1cfe1175773057ec47fa1b53153abb19c0227d656de8daa98", "bronze_unchanged": true}
+{"source": "activity_2026-11-27.csv", "sha256": "12af70172a057a22effd47379a5ec8a00f71fdd16e197fc655dbac2705ba0bbd", "bronze_unchanged": true}
+{"source": "customer_profiles.csv", "sha256": "547f5a4a2477db17316ecb6b94fb8289579ae96fd665ce902badf613316ce828", "bronze_unchanged": true}
+model_manifest {"format_version": 1, "run": "run-f09c2fd4aa004d4d93167f5c4c130512", "model_version": "churn-61bfb02f33624597a66e69f567a00774", "files": {"churn_model.joblib": "9730bb048afd80bcc4418e761daf066e48f0f3c12e010574fa3da0d29ddbf571", "metrics.json": "06e08c7525eb0dd5ce36f8afbb955bdfc4d00c714a11791b846be28f1faba482", "feature_selection.json": "da6b145b8b3d848ae9fb88885274c2eab7b4db29ed2540e762e0b2b1507bb2e6"}}
+selected_features {
+  "seed": 42,
+  "folds": 3,
+  "criterion": "highest mean train-CV average precision; ties use Filter, Wrapper, Embedded order",
+  "categorical_policy": "All three categoricals retained; vocabulary fixed by source contract",
+  "numeric_policy": "Select five of nine numeric features; scaling and selectors refitted in every training fold",
+  "methods": [
+    {
+      "method": "filter",
+      "cv_average_precision_mean": 1.0,
+      "cv_average_precision_std": 0.0,
+      "cv_roc_auc_mean": 1.0,
+      "cv_f1_mean": 1.0,
+      "fold_average_precision": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fold_selected_features": [
+        {
+          "selected_numeric_original_features": [
+            "monthly_fee",
+            "autopay",
+            "avg_daily_minutes",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "selected_original_features": [
+            "region",
+            "plan_type",
+            "contract_type",
+            "monthly_fee",
+            "autopay",
+            "avg_daily_minutes",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "encoded_feature_columns": [
+            "numeric__monthly_fee",
+            "numeric__autopay",
+            "numeric__avg_daily_minutes",
+            "numeric__support_calls_30d",
+            "numeric__late_payments_30d",
+            "categorical__region_Alex",
+            "categorical__region_Cairo",
+            "categorical__region_Delta",
+            "categorical__region_UpperEgypt",
+            "categorical__plan_type_Basic",
+            "categorical__plan_type_Plus",
+            "categorical__plan_type_Premium",
+            "categorical__contract_type_Annual",
+            "categorical__contract_type_Monthly"
+          ],
+          "categorical_encoded_columns": [
+            "region_Alex",
+            "region_Cairo",
+            "region_Delta",
+            "region_UpperEgypt",
+            "plan_type_Basic",
+            "plan_type_Plus",
+            "plan_type_Premium",
+            "contract_type_Annual",
+            "contract_type_Monthly"
+          ],
+          "categorical_original_features": [
+            "region",
+            "plan_type",
+            "contract_type"
+          ]
+        },
+        {
+          "selected_numeric_original_features": [
+            "autopay",
+            "avg_daily_minutes",
+            "avg_daily_data_gb",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "selected_original_features": [
+            "region",
+            "plan_type",
+            "contract_type",
+            "autopay",
+            "avg_daily_minutes",
+            "avg_daily_data_gb",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "encoded_feature_columns": [
+            "numeric__autopay",
+            "numeric__avg_daily_minutes",
+            "numeric__avg_daily_data_gb",
+            "numeric__support_calls_30d",
+            "numeric__late_payments_30d",
+            "categorical__region_Alex",
+            "categorical__region_Cairo",
+            "categorical__region_Delta",
+            "categorical__region_UpperEgypt",
+            "categorical__plan_type_Basic",
+            "categorical__plan_type_Plus",
+            "categorical__plan_type_Premium",
+            "categorical__contract_type_Annual",
+            "categorical__contract_type_Monthly"
+          ],
+          "categorical_encoded_columns": [
+            "region_Alex",
+            "region_Cairo",
+            "region_Delta",
+            "region_UpperEgypt",
+            "plan_type_Basic",
+            "plan_type_Plus",
+            "plan_type_Premium",
+            "contract_type_Annual",
+            "contract_type_Monthly"
+          ],
+          "categorical_original_features": [
+            "region",
+            "plan_type",
+            "contract_type"
+          ]
+        },
+        {
+          "selected_numeric_original_features": [
+            "age",
+            "tenure_months",
+            "autopay",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "selected_original_features": [
+            "region",
+            "plan_type",
+            "contract_type",
+            "age",
+            "tenure_months",
+            "autopay",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "encoded_feature_columns": [
+            "numeric__age",
+            "numeric__tenure_months",
+            "numeric__autopay",
+            "numeric__support_calls_30d",
+            "numeric__late_payments_30d",
+            "categorical__region_Alex",
+            "categorical__region_Cairo",
+            "categorical__region_Delta",
+            "categorical__region_UpperEgypt",
+            "categorical__plan_type_Basic",
+            "categorical__plan_type_Plus",
+            "categorical__plan_type_Premium",
+            "categorical__contract_type_Annual",
+            "categorical__contract_type_Monthly"
+          ],
+          "categorical_encoded_columns": [
+            "region_Alex",
+            "region_Cairo",
+            "region_Delta",
+            "region_UpperEgypt",
+            "plan_type_Basic",
+            "plan_type_Plus",
+            "plan_type_Premium",
+            "contract_type_Annual",
+            "contract_type_Monthly"
+          ],
+          "categorical_original_features": [
+            "region",
+            "plan_type",
+            "contract_type"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "wrapper",
+      "cv_average_precision_mean": 1.0,
+      "cv_average_precision_std": 0.0,
+      "cv_roc_auc_mean": 1.0,
+      "cv_f1_mean": 1.0,
+      "fold_average_precision": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fold_selected_features": [
+        {
+          "selected_numeric_original_features": [
+            "monthly_fee",
+            "autopay",
+            "avg_daily_data_gb",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "selected_original_features": [
+            "region",
+            "plan_type",
+            "contract_type",
+            "monthly_fee",
+            "autopay",
+            "avg_daily_data_gb",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "encoded_feature_columns": [
+            "numeric__monthly_fee",
+            "numeric__autopay",
+            "numeric__avg_daily_data_gb",
+            "numeric__support_calls_30d",
+            "numeric__late_payments_30d",
+            "categorical__region_Alex",
+            "categorical__region_Cairo",
+            "categorical__region_Delta",
+            "categorical__region_UpperEgypt",
+            "categorical__plan_type_Basic",
+            "categorical__plan_type_Plus",
+            "categorical__plan_type_Premium",
+            "categorical__contract_type_Annual",
+            "categorical__contract_type_Monthly"
+          ],
+          "categorical_encoded_columns": [
+            "region_Alex",
+            "region_Cairo",
+            "region_Delta",
+            "region_UpperEgypt",
+            "plan_type_Basic",
+            "plan_type_Plus",
+            "plan_type_Premium",
+            "contract_type_Annual",
+            "contract_type_Monthly"
+          ],
+          "categorical_original_features": [
+            "region",
+            "plan_type",
+            "contract_type"
+          ]
+        },
+        {
+          "selected_numeric_original_features": [
+            "tenure_months",
+            "autopay",
+            "avg_daily_minutes",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "selected_original_features": [
+            "region",
+            "plan_type",
+            "contract_type",
+            "tenure_months",
+            "autopay",
+            "avg_daily_minutes",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "encoded_feature_columns": [
+            "numeric__tenure_months",
+            "numeric__autopay",
+            "numeric__avg_daily_minutes",
+            "numeric__support_calls_30d",
+            "numeric__late_payments_30d",
+            "categorical__region_Alex",
+            "categorical__region_Cairo",
+            "categorical__region_Delta",
+            "categorical__region_UpperEgypt",
+            "categorical__plan_type_Basic",
+            "categorical__plan_type_Plus",
+            "categorical__plan_type_Premium",
+            "categorical__contract_type_Annual",
+            "categorical__contract_type_Monthly"
+          ],
+          "categorical_encoded_columns": [
+            "region_Alex",
+            "region_Cairo",
+            "region_Delta",
+            "region_UpperEgypt",
+            "plan_type_Basic",
+            "plan_type_Plus",
+            "plan_type_Premium",
+            "contract_type_Annual",
+            "contract_type_Monthly"
+          ],
+          "categorical_original_features": [
+            "region",
+            "plan_type",
+            "contract_type"
+          ]
+        },
+        {
+          "selected_numeric_original_features": [
+            "age",
+            "tenure_months",
+            "autopay",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "selected_original_features": [
+            "region",
+            "plan_type",
+            "contract_type",
+            "age",
+            "tenure_months",
+            "autopay",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "encoded_feature_columns": [
+            "numeric__age",
+            "numeric__tenure_months",
+            "numeric__autopay",
+            "numeric__support_calls_30d",
+            "numeric__late_payments_30d",
+            "categorical__region_Alex",
+            "categorical__region_Cairo",
+            "categorical__region_Delta",
+            "categorical__region_UpperEgypt",
+            "categorical__plan_type_Basic",
+            "categorical__plan_type_Plus",
+            "categorical__plan_type_Premium",
+            "categorical__contract_type_Annual",
+            "categorical__contract_type_Monthly"
+          ],
+          "categorical_encoded_columns": [
+            "region_Alex",
+            "region_Cairo",
+            "region_Delta",
+            "region_UpperEgypt",
+            "plan_type_Basic",
+            "plan_type_Plus",
+            "plan_type_Premium",
+            "contract_type_Annual",
+            "contract_type_Monthly"
+          ],
+          "categorical_original_features": [
+            "region",
+            "plan_type",
+            "contract_type"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "embedded",
+      "cv_average_precision_mean": 1.0,
+      "cv_average_precision_std": 0.0,
+      "cv_roc_auc_mean": 1.0,
+      "cv_f1_mean": 1.0,
+      "fold_average_precision": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fold_selected_features": [
+        {
+          "selected_numeric_original_features": [
+            "age",
+            "tenure_months",
+            "monthly_fee",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "selected_original_features": [
+            "region",
+            "plan_type",
+            "contract_type",
+            "age",
+            "tenure_months",
+            "monthly_fee",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "encoded_feature_columns": [
+            "numeric__age",
+            "numeric__tenure_months",
+            "numeric__monthly_fee",
+            "numeric__support_calls_30d",
+            "numeric__late_payments_30d",
+            "categorical__region_Alex",
+            "categorical__region_Cairo",
+            "categorical__region_Delta",
+            "categorical__region_UpperEgypt",
+            "categorical__plan_type_Basic",
+            "categorical__plan_type_Plus",
+            "categorical__plan_type_Premium",
+            "categorical__contract_type_Annual",
+            "categorical__contract_type_Monthly"
+          ],
+          "categorical_encoded_columns": [
+            "region_Alex",
+            "region_Cairo",
+            "region_Delta",
+            "region_UpperEgypt",
+            "plan_type_Basic",
+            "plan_type_Plus",
+            "plan_type_Premium",
+            "contract_type_Annual",
+            "contract_type_Monthly"
+          ],
+          "categorical_original_features": [
+            "region",
+            "plan_type",
+            "contract_type"
+          ]
+        },
+        {
+          "selected_numeric_original_features": [
+            "age",
+            "tenure_months",
+            "monthly_fee",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "selected_original_features": [
+            "region",
+            "plan_type",
+            "contract_type",
+            "age",
+            "tenure_months",
+            "monthly_fee",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "encoded_feature_columns": [
+            "numeric__age",
+            "numeric__tenure_months",
+            "numeric__monthly_fee",
+            "numeric__support_calls_30d",
+            "numeric__late_payments_30d",
+            "categorical__region_Alex",
+            "categorical__region_Cairo",
+            "categorical__region_Delta",
+            "categorical__region_UpperEgypt",
+            "categorical__plan_type_Basic",
+            "categorical__plan_type_Plus",
+            "categorical__plan_type_Premium",
+            "categorical__contract_type_Annual",
+            "categorical__contract_type_Monthly"
+          ],
+          "categorical_encoded_columns": [
+            "region_Alex",
+            "region_Cairo",
+            "region_Delta",
+            "region_UpperEgypt",
+            "plan_type_Basic",
+            "plan_type_Plus",
+            "plan_type_Premium",
+            "contract_type_Annual",
+            "contract_type_Monthly"
+          ],
+          "categorical_original_features": [
+            "region",
+            "plan_type",
+            "contract_type"
+          ]
+        },
+        {
+          "selected_numeric_original_features": [
+            "age",
+            "tenure_months",
+            "monthly_fee",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "selected_original_features": [
+            "region",
+            "plan_type",
+            "contract_type",
+            "age",
+            "tenure_months",
+            "monthly_fee",
+            "support_calls_30d",
+            "late_payments_30d"
+          ],
+          "encoded_feature_columns": [
+            "numeric__age",
+            "numeric__tenure_months",
+            "numeric__monthly_fee",
+            "numeric__support_calls_30d",
+            "numeric__late_payments_30d",
+            "categorical__region_Alex",
+            "categorical__region_Cairo",
+            "categorical__region_Delta",
+            "categorical__region_UpperEgypt",
+            "categorical__plan_type_Basic",
+            "categorical__plan_type_Plus",
+            "categorical__plan_type_Premium",
+            "categorical__contract_type_Annual",
+            "categorical__contract_type_Monthly"
+          ],
+          "categorical_encoded_columns": [
+            "region_Alex",
+            "region_Cairo",
+            "region_Delta",
+            "region_UpperEgypt",
+            "plan_type_Basic",
+            "plan_type_Plus",
+            "plan_type_Premium",
+            "contract_type_Annual",
+            "contract_type_Monthly"
+          ],
+          "categorical_original_features": [
+            "region",
+            "plan_type",
+            "contract_type"
+          ]
+        }
+      ]
+    }
+  ],
+  "winner": "filter",
+  "model_version": "churn-61bfb02f33624597a66e69f567a00774",
+  "final_selected_features": {
+    "selected_numeric_original_features": [
+      "age",
+      "tenure_months",
+      "autopay",
+      "avg_daily_minutes",
+      "avg_daily_data_gb"
+    ],
+    "selected_original_features": [
+      "region",
+      "plan_type",
+      "contract_type",
+      "age",
+      "tenure_months",
+      "autopay",
+      "avg_daily_minutes",
+      "avg_daily_data_gb"
+    ],
+    "encoded_feature_columns": [
+      "numeric__age",
+      "numeric__tenure_months",
+      "numeric__autopay",
+      "numeric__avg_daily_minutes",
+      "numeric__avg_daily_data_gb",
+      "categorical__region_Alex",
+      "categorical__region_Cairo",
+      "categorical__region_Delta",
+      "categorical__region_UpperEgypt",
+      "categorical__plan_type_Basic",
+      "categorical__plan_type_Plus",
+      "categorical__plan_type_Premium",
+      "categorical__contract_type_Annual",
+      "categorical__contract_type_Monthly"
+    ],
+    "categorical_encoded_columns": [
+      "region_Alex",
+      "region_Cairo",
+      "region_Delta",
+      "region_UpperEgypt",
+      "plan_type_Basic",
+      "plan_type_Plus",
+      "plan_type_Premium",
+      "contract_type_Annual",
+      "contract_type_Monthly"
+    ],
+    "categorical_original_features": [
+      "region",
+      "plan_type",
+      "contract_type"
+    ]
+  },
+  "train_rows": 64,
+  "test_used_for_selection": false
+}2026-11-28 14:19:40.350 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+
+metrics {"accuracy": 1.0, "precision": 1.0, "recall": 1.0, "f1": 1.0, "roc_auc": 1.0, "pr_auc": 1.0, "average_precision": 1.0, "confusion_matrix": [[12, 0], [0, 4]], "metric_notes": "PR-AUC is trapezoidal precision-recall area; average precision is separate. ROC/PR areas null without both classes; undefined precision/recall/F1 use zero."}
+GET /health 200 {"status":"ready","model":"ready","database":"ready"}
+POST /predict input {"region": "Alex", "plan_type": "Plus", "contract_type": "Monthly", "age": 26, "tenure_months": 2, "monthly_fee": 101.0, "autopay": 1, "avg_daily_minutes": 11.0, "avg_daily_data_gb": 1.1, "support_calls_30d": 0, "late_payments_30d": 0, "days_since_last_activity": 0} response {"prediction":0,"churn_probability":0.05137431876968437,"risk_level":"Low"} matches_ModelService True
+GET /predictions/recent []
+Streamlit AppTest real API exceptions 0 selectboxes 4 numeric_inputs 8 metrics []
+Streamlit real API form submit metrics []
+PASS actual API/Streamlit fixture verification
+{"ended_utc": "2026-11-28T12:19:42.409501+00:00", "exit": 0, "status": "PASS", "sampled_cgroup_peak_bytes": 7804604416}

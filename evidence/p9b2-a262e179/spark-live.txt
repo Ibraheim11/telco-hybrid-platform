@@ -1,0 +1,58 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:18:57.388844+00:00", "command": ["timeout", "--signal=TERM", "100", "/tmp/phase9b2-runtime/bin/python", "-m", "spark.streaming_processor", "--checkpoint", "runtime/live-checkpoint"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xss512k
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xss512k
+:: loading settings :: file = /workspace/telco-hybrid-platform/runtime/p9b2-a262e179/spark/ivysettings.xml
+:: loading settings :: url = jar:file:/tmp/phase9b2-runtime/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/agent/.ivy2/cache
+The jars for the packages stored in: /home/agent/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-1353403f-9b06-408c-918d-c2086e3ef9fc;1.0
+	confs: [default]
+You probably access the destination server through a proxy server that is not well configured.
+You probably access the destination server through a proxy server that is not well configured.
+Exception in thread "main" java.io.FileNotFoundException: /home/agent/.ivy2/cache/resolved-org.apache.spark-spark-submit-parent-1353403f-9b06-408c-918d-c2086e3ef9fc-1.0.xml (No such file or directory)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:289)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:230)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:179)
+	at org.apache.ivy.plugins.parser.xml.XmlModuleDescriptorWriter.write(XmlModuleDescriptorWriter.java:71)
+	at org.apache.ivy.plugins.parser.xml.XmlModuleDescriptorWriter.write(XmlModuleDescriptorWriter.java:63)
+	at org.apache.ivy.core.module.descriptor.DefaultModuleDescriptor.toIvyFile(DefaultModuleDescriptor.java:553)
+	at org.apache.ivy.core.cache.DefaultResolutionCacheManager.saveResolvedModuleDescriptor(DefaultResolutionCacheManager.java:184)
+	at org.apache.ivy.core.resolve.ResolveEngine.resolve(ResolveEngine.java:259)
+	at org.apache.ivy.Ivy.resolve(Ivy.java:522)
+	at org.apache.spark.deploy.SparkSubmitUtils$.resolveMavenCoordinates(SparkSubmit.scala:1580)
+	at org.apache.spark.util.DependencyUtils$.resolveMavenDependencies(DependencyUtils.scala:185)
+	at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:334)
+	at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:964)
+	at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+	at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179/spark/streaming_processor.py", line 150, in <module>
+    main()
+  File "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179/spark/streaming_processor.py", line 128, in main
+    session = make_spark()
+              ^^^^^^^^^^^^
+  File "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179/spark/streaming_processor.py", line 79, in make_spark
+    .getOrCreate()
+     ^^^^^^^^^^^^^
+  File "/tmp/phase9b2-runtime/lib/python3.11/site-packages/pyspark/sql/session.py", line 497, in getOrCreate
+    sc = SparkContext.getOrCreate(sparkConf)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase9b2-runtime/lib/python3.11/site-packages/pyspark/context.py", line 515, in getOrCreate
+    SparkContext(conf=conf or SparkConf())
+  File "/tmp/phase9b2-runtime/lib/python3.11/site-packages/pyspark/context.py", line 201, in __init__
+    SparkContext._ensure_initialized(self, gateway=gateway, conf=conf)
+  File "/tmp/phase9b2-runtime/lib/python3.11/site-packages/pyspark/context.py", line 436, in _ensure_initialized
+    SparkContext._gateway = gateway or launch_gateway(conf)
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase9b2-runtime/lib/python3.11/site-packages/pyspark/java_gateway.py", line 107, in launch_gateway
+    raise PySparkRuntimeError(
+pyspark.errors.exceptions.base.PySparkRuntimeError: [JAVA_GATEWAY_EXITED] Java gateway process exited before sending its port number.
+{"ended_utc": "2026-11-28T12:19:01.397663+00:00", "exit": 1, "status": "FAIL", "sampled_cgroup_peak_bytes": 7910293504}

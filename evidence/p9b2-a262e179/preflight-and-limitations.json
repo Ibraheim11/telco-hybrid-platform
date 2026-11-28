@@ -1,0 +1,34 @@
+{
+  "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+  "timestamp_utc": "2026-11-28T12:23:45.888462+00:00",
+  "scope": "synthetic only",
+  "status": "PASS",
+  "commands": [
+    "git rev-parse HEAD",
+    "git status --short --branch",
+    "docker ps -a",
+    "docker volume ls",
+    "free -h",
+    "df -h /workspace",
+    "cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/cpu.max",
+    "java -version"
+  ],
+  "observed": {
+    "initial_clean_checkout": true,
+    "effective_ram_bytes": 8589934592,
+    "effective_cpus": 2,
+    "swap": 0,
+    "initial_disk_available_GiB": 59,
+    "host_java": "21.0.13",
+    "pyspark": "3.5.3",
+    "dbt_core": "1.9.10",
+    "dbt_postgres": "1.9.1",
+    "preserved_original_volume": "telco-hybrid-platform_postgres_data",
+    "project": "p9b2-a262e179",
+    "source_export": "git archive HEAD",
+    "original_artifacts": "not located",
+    "Airflow_DAGs": "NOT TESTED: required workload images unavailable; container TLS build blocker unresolved",
+    "root_Dockerfile": "NOT TESTED this phase; previous certificate-chain failure unresolved",
+    "cgroup_memory_events": "low 0\nhigh 0\nmax 1656\noom 0\noom_kill 0\noom_group_kill 0\n"
+  }
+}

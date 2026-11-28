@@ -1,0 +1,6 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:19:20.690693+00:00", "command": ["/tmp/phase9b2-runtime/bin/python", "/tmp/phase9b2_verify.py"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+Traceback (most recent call last):
+  File "/tmp/phase9b2_verify.py", line 3, in <module>
+    from app.config import DatabaseSettings,FEATURES
+ModuleNotFoundError: No module named 'app'
+{"ended_utc": "2026-11-28T12:19:21.692336+00:00", "exit": 1, "status": "FAIL", "sampled_cgroup_peak_bytes": 7506370560}

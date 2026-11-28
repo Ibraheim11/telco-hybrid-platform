@@ -1,0 +1,12 @@
+Recipe executed by /tmp/phase9b2_setup.py; source=isolated data/source. Header schemas and 80 synthetic records per file:
+from datetime import date,timedelta
+source=work/'data/source'
+with (source/'customer_profiles.csv').open('w') as f:
+ w=csv.writer(f);w.writerow(['customer_id','age','region','plan_type','contract_type','tenure_months','monthly_fee','autopay','churned'])
+ for i in range(1,81):w.writerow([i,25+i%40,['Cairo','Alex','Delta','UpperEgypt'][i%4],['Basic','Plus','Premium'][i%3],['Annual','Monthly'][i%2],1+i%24,100+i%50,i%2,int(i%4==0)])
+for offset in [2,1]:
+ day=date.today()-timedelta(days=offset)
+ with (source/f'activity_{day}.csv').open('w') as f:
+  w=csv.writer(f);w.writerow(['event_id','customer_id','activity_date','usage_minutes','data_gb','support_call','late_payment'])
+  for i in range(1,81):w.writerow([f'synthetic-{offset}-{i}',i,day,10+i%20,0.1+i%7,int(i%4==0),int(i%4==0)])
+print(tag,work,evidence)

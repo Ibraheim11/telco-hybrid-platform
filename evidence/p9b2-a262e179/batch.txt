@@ -1,0 +1,99 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:17:32.882134+00:00", "command": ["/tmp/phase9b2-runtime/bin/python", "-m", "spark.batch_etl", "--load"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xss512k
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xss512k
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/28 14:17:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+[Stage 0:>                                                          (0 + 1) / 1]
+
+                                                                                
+26/11/28 14:17:50 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+
+[Stage 44:>                                                         (0 + 1) / 2]
+
+[Stage 44:=============================>                            (1 + 1) / 2]
+
+                                                                                
+{
+  "bronze": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179/data/bronze/1836b4d135e2b51004784975114df63ad29b16b6f5ce5c085ca283f6c48cc5e0",
+  "silver": {
+    "attempt": "attempt-e0985b36c5864a9da54ca95f62d89993",
+    "counts": {
+      "customers": 80,
+      "customer_days": 160,
+      "events": 160,
+      "usage_minutes": 3120.0,
+      "data_gb": 489.99999999999943,
+      "support_call": 40,
+      "late_payment": 40
+    },
+    "validation": {
+      "valid": true,
+      "error_count": 0,
+      "errors": [],
+      "files": {
+        "customer_profiles.csv": {
+          "rows": 80,
+          "sha256": "547f5a4a2477db17316ecb6b94fb8289579ae96fd665ce902badf613316ce828",
+          "size_bytes": 3153
+        },
+        "activity_2026-11-26.csv": {
+          "rows": 80,
+          "sha256": "cffafe06caf4f0f1cfe1175773057ec47fa1b53153abb19c0227d656de8daa98",
+          "size_bytes": 3346
+        },
+        "activity_2026-11-27.csv": {
+          "rows": 80,
+          "sha256": "12af70172a057a22effd47379a5ec8a00f71fdd16e197fc655dbac2705ba0bbd",
+          "size_bytes": 3346
+        }
+      },
+      "profile_rows": 80,
+      "activity_rows": 160,
+      "unique_events": 160,
+      "identical_duplicate_events": 0,
+      "conflicting_duplicate_events": 0,
+      "activity_files": 2,
+      "observed_dates": [
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "unique_event_totals": {
+        "usage_minutes": "3120",
+        "data_gb": "490.0",
+        "support_call": "40",
+        "late_payment": "40"
+      },
+      "snapshot_date": "2026-11-27",
+      "lookback_start": "2026-10-29",
+      "lookback_calendar_days": 30,
+      "observed_dates_in_window": [
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "daily_average_denominator": 2,
+      "unobserved_window_days": 28,
+      "daily_average_rule": "sum in inclusive 30-day window / observed date count"
+    },
+    "parquet_files": {
+      "customers/part-00000-0cfe2e31-9ca4-4f09-8a62-682a3550e34d-c000.snappy.parquet": "1cd4dd8672ecfb8cc1b87290e96aa5317eac2785de245657b1c89ad65c509f6b",
+      "customers/part-00001-0cfe2e31-9ca4-4f09-8a62-682a3550e34d-c000.snappy.parquet": "8ab32148b63ea75610ab4d831225fc38b36b639920cc5b473a918038f89fd3f5",
+      "daily_activity/part-00000-7a9c4f0d-0eac-4090-a029-61b52eddcf55-c000.snappy.parquet": "054a5f3c204a53938ce46182c68a43e3d34bb37d2b212b54f622dfa3e483ca75",
+      "daily_activity/part-00001-7a9c4f0d-0eac-4090-a029-61b52eddcf55-c000.snappy.parquet": "0cbfd8b6ca7e6bb136db8031405fef848930be79b6326e1353c08117baf0ec64",
+      "daily_activity/part-00002-7a9c4f0d-0eac-4090-a029-61b52eddcf55-c000.snappy.parquet": "80eb3cfec3b5d0b4d6ce26e3f3993d8e192122584702f810a2db763d963bec4a",
+      "daily_activity/part-00003-7a9c4f0d-0eac-4090-a029-61b52eddcf55-c000.snappy.parquet": "f7ce0a0dc3a2f4fb4238928b46f050cb4b8ea3b0685f8a933eee246fa0d14d48",
+      "daily_activity/part-00004-7a9c4f0d-0eac-4090-a029-61b52eddcf55-c000.snappy.parquet": "6bf2cf91264da29eeb9690ac65e94dccdc266fe7379a884d33d8c3a16557d770",
+      "daily_activity/part-00005-7a9c4f0d-0eac-4090-a029-61b52eddcf55-c000.snappy.parquet": "ff0e9e636e65817299c985e75e86c5113817ae04fd27e2c4bf9653e873cb9fe2",
+      "daily_activity/part-00006-7a9c4f0d-0eac-4090-a029-61b52eddcf55-c000.snappy.parquet": "4ef408ffe725480d23955f778e042ee20e52c05fa6e60fca83130ee988d4c5b9",
+      "daily_activity/part-00007-7a9c4f0d-0eac-4090-a029-61b52eddcf55-c000.snappy.parquet": "cbd7034740afb068c9075a5bcda26ed3103390dd4754e1bdcb4bbf89e1b44cac"
+    }
+  },
+  "database": {
+    "customers_input": 80,
+    "customers_inserted": 80,
+    "daily_activity_input": 160,
+    "daily_activity_inserted": 160
+  }
+}
+{"ended_utc": "2026-11-28T12:17:56.920068+00:00", "exit": 0, "status": "PASS", "sampled_cgroup_peak_bytes": 6126202880}

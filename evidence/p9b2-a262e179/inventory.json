@@ -1,0 +1,292 @@
+[
+  {
+    "file": "README.md",
+    "bytes": 2867,
+    "sha256": "aaa48190a3cb713d463310a068bb4c33a3bafd7d7205b7acf2fdd04f18a8eb6c",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.888812+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "api-ui-historical-retry.txt",
+    "bytes": 20375,
+    "sha256": "36fb9055398d1c6cecdf58902121d4c97654091b405f02e7579a07b83fef38e7",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.885637+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "api-ui-historical.txt",
+    "bytes": 633,
+    "sha256": "827196725761d12f137782be51335568db0188ad345017412761825e45ccd0e7",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.887001+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "api-ui-live.txt",
+    "bytes": 20801,
+    "sha256": "c2cea486dd3890e4990a8ada8fe746f4d577392288a965eaaf3141dbe9966a5f",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.884181+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "batch-replay.txt",
+    "bytes": 5282,
+    "sha256": "0656474eda0b75e78b80b630d82a7252c8cc74dad5ab5300ad61a77a3beff17a",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.886477+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "batch.txt",
+    "bytes": 5203,
+    "sha256": "07146ef568377dbaaf93e6ec43ddbd330123c87838f2345a53bb9aa77c89231d",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.883140+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "connector-download.txt",
+    "bytes": 1172,
+    "sha256": "58ce134eed77e90342435ce7eea276b96cf8db6683852080710b6c411e60d5d2",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.884398+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "dbt-build.txt",
+    "bytes": 10844,
+    "sha256": "150cdec4db465509f4258ce4b423d549a08a7f31442f718cca12cfc1de96ee20",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.881732+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "dbt-test.txt",
+    "bytes": 10025,
+    "sha256": "6ef41459f08a057572ea09fabb6ea1853ba3051cc575d38ae10fd7703dcff7c9",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.884801+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "final-assertions.txt",
+    "bytes": 2578,
+    "sha256": "3688a7c53fe9173756eb4fc63a8b3dd5e73d7d357ccf6ce964208771ae95e2fb",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.883437+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "fixture-recipe.txt",
+    "bytes": 933,
+    "sha256": "0e0ade9c5bf4756093e6d76dd85159f118a5367ae0696c062cb21d7a4999204f",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.888409+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "kafka-start.txt",
+    "bytes": 31047,
+    "sha256": "243fdbb60002653097b0f458a8d6da003bf7c9e4b99fb85549c392586ff812e2",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.882447+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "phase9b2_assert.py",
+    "bytes": 1358,
+    "sha256": "86355f6ca377d93362c855921d83c08b6d4211eed84b3dcd6039460a3fa97ae7",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.887908+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "phase9b2_jars.py",
+    "bytes": 854,
+    "sha256": "e588613a1f3786c4c8f1fe9c5d34edd5c8621029c5f6f07fe5d6eefe32e2d314",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.888163+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "phase9b2_verify.py",
+    "bytes": 3134,
+    "sha256": "f064e8027e41fa1872b54b3437f58544709f0d1f851071db9a6a7de370d15675",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.887811+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "postgres-start.txt",
+    "bytes": 884,
+    "sha256": "79d0cf7f8650fd26835f2726fe1f8255bb1450ca65ca5e958a18c3e98a3e77f8",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.885003+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "preflight-and-limitations.json",
+    "bytes": 1174,
+    "sha256": "4febe7768248302aeee7f098a9616e8b4115afee48b7c0eb7eb33af58b253e3f",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.888721+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "produce-duplicate.txt",
+    "bytes": 528,
+    "sha256": "9045851c5ad2cf0278487b75230eae2fed8e275c5c4b4b3f12774baad8cbab34",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.883510+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "produce.txt",
+    "bytes": 698,
+    "sha256": "c3cfc685d8f9c4f8edc5db95f32e515eb4aca9e8b3c59d13d8fbfa1569ed5cfa",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.883826+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "score-repeat.txt",
+    "bytes": 725,
+    "sha256": "3fb9f87c30ef431a55ce1cf0be8ca251e8e2156b6fcd00218965ef3a7bcdccfb",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.886072+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "score.txt",
+    "bytes": 725,
+    "sha256": "062c140b99e2d0ac5cc10552ed4bcbc80398fcb1ab65ae539b6397ae7dbfa12c",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.886172+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "spark-checkpoint-replay.txt",
+    "bytes": 1557,
+    "sha256": "98f9843507b2837fbbd06508fbadf90823bd1bcff1e398e732c04c42d807bcab",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.885289+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "spark-live-retry.txt",
+    "bytes": 1557,
+    "sha256": "2c1d140b9fa4fb4b026398d4780fa02ec802a70423249c5258018e3417ce22f2",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.884486+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "spark-live.txt",
+    "bytes": 4908,
+    "sha256": "ff15afe084494e7ce49c9f67a2608d4a8ca891e264515972cf3b3fe1fa36c74f",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.885945+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "stop-isolated.txt",
+    "bytes": 703,
+    "sha256": "93ae8d74b2ddc7d459220e52614780f56a46ff963c0b69e8395f5681f4f9c45c",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.883940+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "streamlit-manual.jpg",
+    "bytes": 50545,
+    "sha256": "991c827b94585d32cc9c3fbbf749ca5403e7357797909acd779cbe1c9a96ffa9",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.887383+00:00",
+    "status": "PASS capture",
+    "command": "browser screenshot via cua tab.getScreenshot"
+  },
+  {
+    "file": "streamlit-stored.jpg",
+    "bytes": 42541,
+    "sha256": "6960dc5433f3293a7bdf8e32f2a63df3485752e3db505ca38bd5e1faccdcd21f",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.887203+00:00",
+    "status": "PASS capture",
+    "command": "browser screenshot via cua tab.getScreenshot"
+  },
+  {
+    "file": "topic-setup.txt",
+    "bytes": 466,
+    "sha256": "6919d2e3fa8cacc0a169bc12e7a137fef239fe26a34a4e0ff47d299c9bb6093d",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.886896+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  },
+  {
+    "file": "train.txt",
+    "bytes": 5708,
+    "sha256": "47527766df12687f5a4ef1106b6bea9f03472defbb4d7ba40edf3722665d84a5",
+    "commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219",
+    "scope": "synthetic fixture only",
+    "timestamp_utc": "2026-11-28T12:23:45.883313+00:00",
+    "status": "see transcript or README",
+    "command": "see transcript header / auxiliary recipe"
+  }
+]

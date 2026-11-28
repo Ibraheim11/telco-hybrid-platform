@@ -1,0 +1,6 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:23:09.330364+00:00", "command": ["docker", "compose", "-f", "docker-compose.yml", "-f", "docker-compose.streaming.yml", "--profile", "streaming", "stop", "kafka", "postgres"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+ Container p9b2-a262e179-kafka-1  Stopping
+ Container p9b2-a262e179-postgres-1  Stopping
+ Container p9b2-a262e179-postgres-1  Stopped
+ Container p9b2-a262e179-kafka-1  Stopped
+{"ended_utc": "2026-11-28T12:23:11.333243+00:00", "exit": 0, "status": "PASS", "sampled_cgroup_peak_bytes": 6052294656}

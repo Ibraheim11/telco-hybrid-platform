@@ -1,0 +1,18 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:20:41.137918+00:00", "command": ["timeout", "--signal=TERM", "100", "/tmp/phase9b2-runtime/bin/python", "-m", "spark.streaming_processor", "--checkpoint", "runtime/live-checkpoint"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xss512k
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xss512k
+26/11/28 14:20:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+INFO Callback Server Starting
+INFO Socket listening on ('127.0.0.1', 39223)
+26/11/28 14:20:48 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+INFO Python Server ready to receive messages
+INFO Received command c on object id p0
+
+[Stage 0:>                                                          (0 + 1) / 1]
+
+[Stage 0:===========================================================(1 + 0) / 1]
+INFO PostgreSQL transaction committed for Spark batch 1
+INFO Closing down clientserver connection
+{"ended_utc": "2026-11-28T12:20:53.207058+00:00", "exit": 0, "status": "PASS", "sampled_cgroup_peak_bytes": 7265062912}

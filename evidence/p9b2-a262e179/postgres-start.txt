@@ -1,0 +1,12 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:17:12.829160+00:00", "command": ["docker", "compose", "up", "-d", "--wait", "postgres"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+ Network p9b2-a262e179_default  Creating
+ Network p9b2-a262e179_default  Created
+ Volume p9b2-a262e179_postgres_data  Creating
+ Volume p9b2-a262e179_postgres_data  Created
+ Container p9b2-a262e179-postgres-1  Creating
+ Container p9b2-a262e179-postgres-1  Created
+ Container p9b2-a262e179-postgres-1  Starting
+ Container p9b2-a262e179-postgres-1  Started
+ Container p9b2-a262e179-postgres-1  Waiting
+ Container p9b2-a262e179-postgres-1  Healthy
+{"ended_utc": "2026-11-28T12:17:27.867218+00:00", "exit": 0, "status": "PASS", "sampled_cgroup_peak_bytes": 4678316032}

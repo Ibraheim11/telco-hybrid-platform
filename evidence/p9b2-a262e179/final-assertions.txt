@@ -1,0 +1,27 @@
+{"commit": "972d7c29d4a66435e829cc6d7a01bd399fa9b219", "started_utc": "2026-11-28T12:23:08.281963+00:00", "command": ["/tmp/phase9b2-runtime/bin/python", "/tmp/phase9b2_assert.py"], "scope": "80 synthetic profiles, 160 historical events; isolated fixture model", "cwd": "/workspace/telco-hybrid-platform/runtime/p9b2-a262e179"}
+{"sql": "SELECT count(*) FROM raw.customers", "observed": 80, "expected": 80, "status": "PASS"}
+{"sql": "SELECT count(*) FROM raw.daily_activity", "observed": 160, "expected": 160, "status": "PASS"}
+{"sql": "SELECT count(*) FROM analytics.customer_churn_features", "observed": 80, "expected": 80, "status": "PASS"}
+{"sql": "SELECT count(*) FROM raw.live_events WHERE event_id='p9b2-live-001'", "observed": 1, "expected": 1, "status": "PASS"}
+{"sql": "SELECT count(*) FROM serving.predictions WHERE customer_id=1", "observed": 1, "expected": 1, "status": "PASS"}
+joined_model_event_gold ["churn-61bfb02f33624597a66e69f567a00774", 0.05312796268706688, "Low", "2026-11-28 12:18:55.291686+00:00", "2026-11-27"]
+checkpoint runtime/live-checkpoint/.metadata.crc 4924cae6203134fc2a6b19e713320d9ad0f3359b41ee8da34890f4f74afa88d8
+checkpoint runtime/live-checkpoint/commits/.0.crc 14ec6e87331e6a8e80272a00a46cdd63a836f7917375c4728a750e3ce601c6ca
+checkpoint runtime/live-checkpoint/commits/.1.crc 14ec6e87331e6a8e80272a00a46cdd63a836f7917375c4728a750e3ce601c6ca
+checkpoint runtime/live-checkpoint/commits/0 e03ead7f1597d288754d29e9b5a074314bc908309db0ead6f6768071d41c41a7
+checkpoint runtime/live-checkpoint/commits/1 e03ead7f1597d288754d29e9b5a074314bc908309db0ead6f6768071d41c41a7
+checkpoint runtime/live-checkpoint/metadata 7b3f02ec8aafc72fcc75f304e5c4de103f1542cacb50313e7bb1f1c31b90ff6b
+checkpoint runtime/live-checkpoint/offsets/.0.crc 414eeede01cfed9abb1a1683c2c67f1ce23c2ca84c6f2a1bb6bd9fc7b7a2cc84
+checkpoint runtime/live-checkpoint/offsets/.1.crc ab077f23f494033703da89cfa1a4fca9a9d114c5bc0c018fea128a117de65efb
+checkpoint runtime/live-checkpoint/offsets/0 74960dd26f9498bed12caefc7456cd6abebddefeb3504308f35c6766098420bd
+checkpoint runtime/live-checkpoint/offsets/1 0422673e71dc64fd466e2dd08e98d85f2ed6cb00d555f6b97a3f666cc530be04
+checkpoint runtime/live-checkpoint/sources/0/.0.crc f0b22f7ba500583944c17ba4d630e012d798a38add0f8979f5d0caa83b0a245b
+checkpoint runtime/live-checkpoint/sources/0/0 7ed7b64e94003fdc4ff0c63228082064eb8672a9b0510f72e1a8178fd66d43ac
+memory.events low 0
+high 0
+max 1656
+oom 0
+oom_kill 0
+oom_group_kill 0
+
+{"ended_utc": "2026-11-28T12:23:09.285434+00:00", "exit": 0, "status": "PASS", "sampled_cgroup_peak_bytes": 6052454400}
