@@ -10,6 +10,7 @@ from dataclasses import asdict
 import psycopg
 
 from app.config import DatabaseSettings
+from kafka_demo.config import topic_name
 from kafka_demo.events import MAX_EVENT_BYTES, InvalidEvent, decode, encode
 from kafka_demo.persistence import ConflictingEvent, persist_with_retry
 
@@ -118,7 +119,7 @@ def record_limit(value):
     return count
 
 
-def main():
+def main(argv=None):
     from confluent_kafka import Consumer, KafkaException, Producer
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -134,7 +135,7 @@ def main():
         action="store_true",
         help="start from the first retained offset when no usable offset exists",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.command == "consume" and args.from_earliest and args.max_events is None:
         parser.error("--from-earliest requires --max-events")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -145,7 +146,7 @@ def main():
 
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, request_stop)
-    topic = os.environ.get("KAFKA_TOPIC", "telco.live-events.v1")
+    topic = topic_name()
     settings = kafka_settings()
 
     try:

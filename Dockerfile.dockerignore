@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!uv.lock
+!app/
+!app/*.py
+!ml/
+!ml/*.py
+!scripts/
+!scripts/__init__.py
+!scripts/validate_dataset.py

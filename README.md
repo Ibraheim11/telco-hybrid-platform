@@ -150,7 +150,7 @@ schemas and do not insert into production raw tables. infra/verify.sql remains
 available for the Phase 1 relational checks.
 
 See [validation results](docs/validation.md) for commands actually run and remaining
-limits. CI is prepared locally and has not run on GitHub. Git hooks are provided
+limits. Baseline GitHub CI succeeded; see the final acceptance section. Git hooks are provided
 but not installed automatically; run `uv run --locked pre-commit install` when desired.
 
 Later work includes real-model and end-to-end evidence.
@@ -822,3 +822,188 @@ loopback and do not expose them through internet tunnels or public deployment.
 Run `uv run --locked --group streaming --group ml python -m pytest -q tests/test_ui.py`
 for the dashboard tests. See [validation](docs/validation.md) for actual counts,
 fixture scope and missing real-model, database and end-to-end verification.
+
+## Final acceptance runbook (Phase 9B.2; not executed here)
+
+Restore the original PDF/ZIP through the approved private course channel and
+verify `docs/source-manifest.json`. Restore the trusted model bundle privately,
+including `current.json`, its immutable run directory and completion manifest.
+These inputs and fitted binaries are intentionally absent from Git. Never load
+an untrusted pickle. A small key-consistent development subset is permitted;
+label every output as subset/synthetic or original-data evidence.
+
+Use an isolated checkout and unique Compose project/unused ports for evidence.
+Budget 8 GiB RAM and two CPUs, run workloads sequentially, and preserve all old
+volumes and checkpoints. Export the PostgreSQL settings from a private environment
+file for host commands; Compose reads `.env` but Python does not. Set
+`KAFKA_TOPIC=telco.activity.raw`, `KAFKA_BOOTSTRAP_SERVERS`, and a separate
+`MODEL_ARTIFACT_DIR` for fixture inference. Existing `.env` files may contain the
+old topic: explicitly override it. Do not migrate or delete an existing topic.
+
+### A: historical CSV to model and API
+
+1. Prepare key-consistent CSVs in `data/source` (at least four customers per
+   class for training); install `uv sync --locked --group ml --group streaming`.
+2. Build the batch, dbt and ML images using the commands above. Start only
+   PostgreSQL: `docker compose up -d --wait postgres`.
+3. Run the Phase 2 batch command with `--load`; omit `--expect-supplied` for a
+   development subset. It preserves Bronze and publishes real Spark Silver.
+4. Run `dbt build --profiles-dir .` through the documented dbt overlay. Query
+   `raw.customers`, `raw.daily_activity` and
+   `analytics.customer_churn_features`: Gold count must equal profile count,
+   customer IDs must be unique, and all dbt tests must pass. Repeat the batch:
+   inserted counts must be zero. Repeat dbt: sorted Gold values must agree.
+5. For a newly fitted development model only, run the documented ML overlay
+   command `python -m ml.train`. Preserve existing artifacts in another checkout;
+   never use this command to replace the recovered original bundle. Verify
+   model, metrics, selection and completion hashes in the new immutable run.
+6. Start FastAPI using the Phase 7B command and the intended artifact directory.
+   Capture `/health`, `/predict` with exactly twelve valid features, and model
+   version/hash. Compare API inference with ModelService on the same record.
+   Report measured values only. A training command is a future acceptance step,
+   not authorization to retrain the original model.
+
+### B: event to stored prediction and dashboard
+
+1. Start PostgreSQL/Kafka using the Phase 6.5 commands. Run
+   `uv run --locked --group streaming python -m kafka_demo.setup_topics`.
+   Setup accepts an existing one-partition/one-replica topic and rejects an
+   incompatible topology; it never changes existing topic data or configuration.
+2. Choose an existing Gold/raw customer ID. Create one JSONL event using the
+   documented live schema, a unique event ID and an explicit UTC timestamp.
+   Its date must follow the Gold snapshot, fall within the current 30-day UTC
+   scoring window, and not be in the future. Gold itself must be in that window.
+3. Publish with `uv run --locked --group streaming python -m kafka_demo.producer
+   runtime/live-events.jsonl --max-events 1` (put the command on one shell line).
+   This uses the existing schema validation, event-ID key and broker acknowledgement.
+4. Run the Phase 6.5 bounded Spark command. Query `raw.live_events` by event ID:
+   exactly one matching row must exist. Replay the identical event, restart Spark
+   with the same checkpoint, and assert the row count remains one.
+5. Run `python -m workers.scoring_worker --artifact-dir "$MODEL_ARTIFACT_DIR"
+   --customer-id ID` in the locked environment (one shell line, replacing ID).
+   Query `serving.predictions`: exactly one row for that customer, probability
+   between zero and one, correct risk band and intended model version. Re-run:
+   one latest row remains. Capture the eligible event and feature provenance.
+6. Start FastAPI and Streamlit using Phase 7C instructions. Check health, recent
+   predictions and the displayed stored row; capture the twelve-input form and
+   one measured manual prediction. Manual API predictions do not write storage.
+
+Capture both successful Airflow DAG runs separately using Phase 5 setup and the
+same isolated development inputs. Do not describe mocked orchestration tests as
+successful DAG execution. See `evidence/README.md` for the capture checklist.
+Stop foreground API/UI/Airflow processes with Ctrl+C, then use the same Compose
+project/files to `stop` Kafka, data PostgreSQL and metadata PostgreSQL. Never use
+`down -v`, remove checkpoints or reset broker offsets to prepare evidence.
+
+The required Kafka files are functional module entry points; the original
+`python -m kafka_demo produce/consume` interface remains available. Dedicated
+`Dockerfile.batch`, `.dbt`, `.ml` and `.streaming` remain the meaningful build
+mapping. The root Dockerfile builds FastAPI; see the executable acceptance
+section for its build and runtime mapping.
+
+GitHub CI has run: the verified Phase 7C baseline run is
+https://github.com/Ibraheim11/telco-hybrid-platform/actions/runs/45457670971
+with successful Foundation and Airflow jobs. It does not prove either complete
+acceptance flow. Phase 9B.1 changes require new CI after future Git authorization.
+
+### Executable acceptance commands and pending prerequisites
+
+The following commands are a Phase 9B.2 procedure, not newly executed integration
+results. Prerequisites: a separate disposable checkout containing valid
+key-consistent CSV fixtures in `data/source` (at least four customers per class),
+a recent historical snapshot strictly before today's UTC date, and a private
+`.env` containing real database credentials. No fixture generator is provided.
+Do not run this against the recovered original artifact directory. The default
+ML overlay writes this checkout's `artifacts`; use the disposable checkout only.
+
+Run from that checkout in Bash. Choose unused ports and a unique project name.
+
+```bash
+set -a; . ./.env; set +a
+export COMPOSE_PROJECT_NAME=telco-9b2-example
+export POSTGRES_PORT=15433 KAFKA_PORT=19092
+export POSTGRES_HOST=127.0.0.1 KAFKA_BOOTSTRAP_SERVERS=127.0.0.1:19092
+export KAFKA_TOPIC=telco.activity.raw
+export MODEL_ARTIFACT_DIR="$PWD/artifacts"
+uv sync --locked --group streaming --group ml
+batch() { docker compose -f docker-compose.yml -f docker-compose.batch.yml "$@"; }
+gold() { docker compose -f docker-compose.yml -f docker-compose.dbt.yml "$@"; }
+model() { docker compose -f docker-compose.yml -f docker-compose.ml.yml "$@"; }
+live() { docker compose -f docker-compose.yml -f docker-compose.streaming.yml "$@"; }
+sql() { docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"; }
+mkdir -p runtime/acceptance
+batch build batch
+gold build dbt
+model build ml
+docker compose up -d --wait postgres
+batch run --rm batch python -m spark.batch_etl --load | tee runtime/acceptance/batch.log
+batch run --rm batch python -m spark.batch_etl --load | tee runtime/acceptance/batch-replay.log
+gold run --rm dbt dbt build --profiles-dir . | tee runtime/acceptance/dbt.log
+sql -c "SELECT count(*) AS customers FROM raw.customers; SELECT count(*) AS days FROM raw.daily_activity; SELECT count(*) AS gold FROM analytics.customer_churn_features;"
+sql -c "DO \$\$ BEGIN IF (SELECT count(*) FROM raw.customers)=0 OR (SELECT count(*) FROM raw.daily_activity)=0 OR (SELECT count(*) FROM analytics.customer_churn_features)<>(SELECT count(*) FROM raw.customers) THEN RAISE EXCEPTION 'historical counts invalid'; END IF; END \$\$;"
+# Future synthetic/subset training only, after Phase 9B.2 authorization:
+model run --rm ml python -m ml.train | tee runtime/acceptance/model.log
+sha256sum artifacts/runs/*/churn_model.joblib > runtime/acceptance/model-hashes.txt
+live --profile streaming up -d --wait postgres kafka
+uv run --locked --group streaming python -m kafka_demo.setup_topics
+```
+
+Batch replay must report zero inserted rows. dbt must pass all tests. Capture
+Gold fingerprints before/after rebuilding to prove repeatability. For the live
+flow choose an existing customer automatically; reject a snapshot that cannot
+contribute to today's hybrid window before publishing the event:
+
+```bash
+sql -c "DO \$\$ BEGIN IF (SELECT max(snapshot_date) FROM analytics.customer_churn_features) NOT BETWEEN (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date-29 AND (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date-1 THEN RAISE EXCEPTION 'fixture snapshot must precede today within scoring window'; END IF; END \$\$;"
+sql -At -c "SELECT json_build_object('event_id','phase9b2-event-001','customer_id',min(customer_id),'event_type','usage','usage_minutes',3.5,'data_gb',0.2,'created_at',to_char(CURRENT_TIMESTAMP AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"')) FROM raw.customers" > runtime/acceptance/event.jsonl
+uv run --locked --group streaming python -m kafka_demo.producer runtime/acceptance/event.jsonl --max-events 1
+live run --rm --build spark-streaming
+uv run --locked --group streaming python -m kafka_demo.producer runtime/acceptance/event.jsonl --max-events 1
+live run --rm spark-streaming
+sql -c "DO \$\$ BEGIN IF (SELECT count(*) FROM raw.live_events WHERE event_id='phase9b2-event-001')<>1 THEN RAISE EXCEPTION 'replay assertion failed'; END IF; END \$\$;"
+customer_id=$(sql -At -c 'SELECT min(customer_id) FROM raw.customers')
+uv run --locked python -m workers.scoring_worker --artifact-dir "$MODEL_ARTIFACT_DIR" --customer-id "$customer_id" | tee runtime/acceptance/score.log
+sql -c "SELECT * FROM serving.predictions WHERE customer_id=$customer_id" | tee runtime/acceptance/stored-score.txt
+sql -c "DO \$\$ BEGIN IF (SELECT count(*) FROM serving.predictions WHERE customer_id=$customer_id AND churn_probability BETWEEN 0 AND 1 AND model_version<>'')<>1 THEN RAISE EXCEPTION 'stored score invalid'; END IF; END \$\$;"
+uv run --locked python -m ml.check_gold --example runtime/acceptance/request.json
+# Separate terminal, same environment:
+uv run --locked python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+# Another terminal, same environment:
+uv run --locked python -m streamlit run ui/streamlit_app.py
+# Evidence terminal:
+curl --fail http://127.0.0.1:8000/health
+curl --fail http://127.0.0.1:8000/predict -H 'Content-Type: application/json' --data-binary @runtime/acceptance/request.json
+curl --fail 'http://127.0.0.1:8000/predictions/recent?limit=100'
+```
+
+Record the exact model version from `artifacts/current.json` and compare it with
+stored scores. Repeat the worker command and verify one row remains. Review
+outputs before copying sanitized evidence to `evidence/`; logs above are ignored
+local artifacts, not claimed captures. Obtain both Airflow DAG screenshots using
+the separate Phase 5 control-plane prerequisites; the direct commands above do
+not prove DAG execution. Original-model inference requires the privately restored
+bundle and must be labeled separately from this development training procedure.
+
+`KAFKA_TOPIC` selects the same source throughout producer, setup and Spark.
+Changing topics requires a separate uniquely named Spark checkpoint, for example
+append `python -m spark.streaming_processor --checkpoint /checkpoints/topic-demo-unique`
+to the `live run` command. Never reuse the old checkpoint for a different topic.
+Do not reset or automatically migrate offsets. Keep the old broker, database and
+checkpoint association intact.
+
+After Ctrl+C stops foreground API/UI/Airflow processes:
+
+```bash
+live --profile streaming stop kafka postgres
+# If the separate Airflow metadata service was started:
+docker compose -f docker-compose.airflow.yml stop airflow-metadata
+```
+
+The root `Dockerfile` now builds the existing FastAPI inference service. Build
+with `docker build -t telco-api .`; run with `docker run --rm -p
+127.0.0.1:8000:8000 --env-file .env -e MODEL_ARTIFACT_DIR=/models -v
+"$MODEL_ARTIFACT_DIR:/models:ro" telco-api` on one shell line. Supply a
+container-reachable PostgreSQL host (host loopback is not container loopback).
+The API can start without dependencies ready and returns 503 until configured.
+Specialized Spark/Java, dbt and ML images retain their separate purposes and
+Compose mappings; none are replaced by the root image.

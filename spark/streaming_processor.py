@@ -11,6 +11,7 @@ from pathlib import Path
 import psycopg
 
 from app.config import DatabaseSettings
+from kafka_demo.config import DEFAULT_TOPIC, topic_name
 from kafka_demo.events import InvalidEvent, decode
 from kafka_demo.persistence import (
     ConflictingEvent,
@@ -18,7 +19,7 @@ from kafka_demo.persistence import (
     write_event,
 )
 
-TOPIC = "telco.activity.raw"
+TOPIC = DEFAULT_TOPIC
 CONNECTOR = "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3"
 MAX_OFFSETS = 100
 LOG = logging.getLogger(__name__)
@@ -85,7 +86,7 @@ def start_query(session, brokers, checkpoint, sink, *, available_now):
     source = (
         session.readStream.format("kafka")
         .option("kafka.bootstrap.servers", brokers)
-        .option("subscribe", TOPIC)
+        .option("subscribe", topic_name())
         .option("startingOffsets", "earliest")
         .option("failOnDataLoss", "true")
         .option("maxOffsetsPerTrigger", MAX_OFFSETS)
